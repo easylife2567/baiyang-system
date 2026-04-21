@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        <!-- ===============================================-->
+        <!--    Document Title-->
+        <!-- ===============================================-->
+        <title>今日情感分析</title>
+
+        <!-- ===============================================-->
+        <!--    Stylesheets-->
+        <!-- ===============================================-->
+    </head>
+
+    <body>
+        <!-- ===============================================-->
+        <!--    Main Content-->
+        <!-- ===============================================-->
+        <!-- 上方导航栏 -->
+        <div class="card mb-3">
+            <div class="col">
+                <div class="card bg-100 shadow-none border">
+                    <div class="row gx-0 flex-between-center">
+                        <div class="col-sm-auto d-flex align-items-center">
+                            <img
+                                class="ms-n2 d-none d-lg-block"
+                                src="assets/img/illustrations/crm-bar-chart.png"
+                                alt=""
+                                width="90"
+                            />
+                            <div>
+                                <!-- <h6 class="text-primary fs--1 mb-0">Welcome to </h6> -->
+                                <h4 class="text-primary fw-bold mb-0 ms-3 mt-3 ms-lg-0 mt-md-0">
+                                    今日情感分析
+                                </h4>
+                            </div>
+                            <img
+                                class="ms-n4 d-md-none d-lg-block"
+                                src="assets/img/illustrations/crm-line-chart.png"
+                                alt=""
+                                width="150"
+                            />
+                        </div>
+                        <div class="col-md-4 p-3">
+                            <div class="col-auto">
+                                <h6 class="text-700 mb-1">选择时间范围:</h6>
+                            </div>
+                            <div
+                                class="col-auto pe-0 form-check form-check-inline me-6 me-md-2 me-lg-4"
+                            >
+                                <input
+                                    class="form-check-input"
+                                    id="inlineRadio1"
+                                    type="radio"
+                                    name="inlineRadioOptions"
+                                    value="option1"
+                                />
+                                <label class="form-check-label" for="inlineRadio1">6小时</label>
+                            </div>
+                            <div
+                                class="col-auto pe-0 form-check form-check-inline me-6 me-md-2 me-lg-4"
+                            >
+                                <input
+                                    class="form-check-input"
+                                    id="inlineRadio2"
+                                    type="radio"
+                                    name="inlineRadioOptions"
+                                    value="option2"
+                                    checked="true"
+                                />
+                                <label class="form-check-label" for="inlineRadio2">12小时</label>
+                            </div>
+                            <div
+                                class="col-auto pe-0 form-check form-check-inline me-6 me-md-2 me-lg-4"
+                            >
+                                <input
+                                    class="form-check-input"
+                                    id="inlineRadio3"
+                                    type="radio"
+                                    name="inlineRadioOptions"
+                                    value="option3"
+                                />
+                                <label class="form-check-label" for="inlineRadio3">24小时</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 主体 -->
+
+        <!--整体舆情情况-->
+
+        <div class="row mb-3 g-3">
+            <!--情感倾向占比-->
+            <div class="col-md-4 ps-md-2">
+                <div class="card echart-session-by-browser-card h-100">
+                    <div class="card-header d-flex flex-between-center bg-light py-2">
+                        <h6 class="mb-0">
+                            情感倾向占比：<span
+                                id="emotionNumOfMeida"
+                                class="badge badge-soft-secondary"
+                                >全部</span
+                            >
+                        </h6>
+                        <!-- 重置情感图片按钮 -->
+                        <!-- <div class="dropdown font-sans-serif btn-reveal-trigger">
+                        <button class="btn btn-link text-600 btn-sm  btn-reveal"
+                            type="button" id="dropdown-session-by-browser" 
+                            data-boundary="viewport" aria-haspopup="true" aria-expanded="false"><span
+                                class="fas fa-redo"></span></button>
+                    </div> -->
+                        <div class="dropdown font-sans-serif btn-reveal-trigger">
+                            <button
+                                id="reloadEmotionChart"
+                                class="btn btn-falcon-default btn-sm ms-sm-1"
+                                type="button"
+                            >
+                                <svg
+                                    class="svg-inline--fa fa-redo fa-w-16"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                    data-prefix="fas"
+                                    data-icon="redo"
+                                    role="img"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 512 512"
+                                    data-fa-i2svg=""
+                                >
+                                    <path
+                                        fill="currentColor"
+                                        d="M500.33 0h-47.41a12 12 0 0 0-12 12.57l4 82.76A247.42 247.42 0 0 0 256 8C119.34 8 7.9 119.53 8 256.19 8.1 393.07 119.1 504 256 504a247.1 247.1 0 0 0 166.18-63.91 12 12 0 0 0 .48-17.43l-34-34a12 12 0 0 0-16.38-.55A176 176 0 1 1 402.1 157.8l-101.53-4.87a12 12 0 0 0-12.57 12v47.41a12 12 0 0 0 12 12h200.33a12 12 0 0 0 12-12V12a12 12 0 0 0-12-12z"
+                                    ></path></svg
+                                ><!-- <span class="fas fa-redo"></span> Font Awesome fontawesome.com -->
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body d-flex flex-column justify-content-between py-0">
+                        <div class="my-auto py-5">
+                            <!-- Find the JS file for the following chart at: src/js/charts/echarts/session-by-browser.js-->
+                            <!-- If you are not using gulp based workflow, you can find the transpiled code at: public/assets/js/theme.js
+                                <div class="echart-session-by-browser h-100" data-echart-responsive="true"></div>-->
+                            <div
+                                class="echart-doughnut-chart-example-mod"
+                                style="min-height: 320px"
+                                data-echart-responsive="true"
+                            >
+                                <div
+                                    class="d-flex justify-content-center align-items-center"
+                                    style="height: 320px"
+                                >
+                                    <img src="./assets/img/loading.gif" width="42px" alt="" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--各媒体数量占比-->
+            <div class="col-md-8 ps-md-2">
+                <div class="card echart-session-by-browser-card h-100">
+                    <div class="card-header d-flex flex-between-center bg-light py-2">
+                        <h6 class="mb-0">
+                            媒体分布占比：<span
+                                id="mediaNumOfEmotion"
+                                class="badge badge-soft-secondary"
+                                >全部</span
+                            >
+                        </h6>
+                        <!-- 下载excle按钮 -->
+                        <div class="d-flex">
+                            <button
+                                class="btn btn-success me-1 mb-1"
+                                type="button"
+                                id="mediaDLToday"
+                                onclick="downloadMeidaChartToday()"
+                            >
+                                下载图表Excel
+                            </button>
+                        </div>
+                        <!--  -->
+                        <!-- 重置媒体图表按钮 -->
+                        <div class="dropdown font-sans-serif btn-reveal-trigger">
+                            <button
+                                id="reloadMediaChart"
+                                class="btn btn-falcon-default btn-sm ms-sm-1"
+                                type="button"
+                            >
+                                <svg
+                                    class="svg-inline--fa fa-redo fa-w-16"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                    data-prefix="fas"
+                                    data-icon="redo"
+                                    role="img"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 512 512"
+                                    data-fa-i2svg=""
+                                >
+                                    <path
+                                        fill="currentColor"
+                                        d="M500.33 0h-47.41a12 12 0 0 0-12 12.57l4 82.76A247.42 247.42 0 0 0 256 8C119.34 8 7.9 119.53 8 256.19 8.1 393.07 119.1 504 256 504a247.1 247.1 0 0 0 166.18-63.91 12 12 0 0 0 .48-17.43l-34-34a12 12 0 0 0-16.38-.55A176 176 0 1 1 402.1 157.8l-101.53-4.87a12 12 0 0 0-12.57 12v47.41a12 12 0 0 0 12 12h200.33a12 12 0 0 0 12-12V12a12 12 0 0 0-12-12z"
+                                    ></path></svg
+                                ><!-- <span class="fas fa-redo"></span> Font Awesome fontawesome.com -->
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body d-flex flex-column justify-content-between py-0">
+                        <div class="my-auto py-3">
+                            <!-- Find the JS file for the following chart at: src/js/charts/echarts/session-by-browser.js-->
+                            <!-- If you are not using gulp based workflow, you can find the transpiled code at: public/assets/js/theme.js
+                                  <div class="echart-session-by-browser h-100" data-echart-responsive="true"></div>-->
+                            <div
+                                class="echart-pie-chart-example-medianum"
+                                style="min-height: 320px"
+                                data-echart-responsive="true"
+                            >
+                                <div
+                                    class="d-flex justify-content-center align-items-center"
+                                    style="height: 320px"
+                                >
+                                    <img src="./assets/img/loading.gif" width="42px" alt="" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-3 g-3">
+            <div class="col ps-md-2">
+                <div class="card">
+                    <div class="card-header d-flex flex-between-center bg-light py-2">
+                        <h6 class="mb-0">舆情变换趋势</h6>
+
+                        <div class="dropdown font-sans-serif btn-reveal-trigger">
+                            <button
+                                class="btn btn-link text-600 btn-sm dropdown-toggle dropdown-caret-none btn-reveal"
+                                type="button"
+                                id="dropdown-traffic-channel"
+                                data-bs-toggle="dropdown"
+                                data-boundary="viewport"
+                                aria-haspopup="true"
+                                aria-expanded="false"
+                            >
+                                <svg
+                                    class="svg-inline--fa fa-ellipsis-h fa-w-16 fs--2"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                    data-prefix="fas"
+                                    data-icon="ellipsis-h"
+                                    role="img"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 512 512"
+                                    data-fa-i2svg=""
+                                >
+                                    <path
+                                        fill="currentColor"
+                                        d="M328 256c0 39.8-32.2 72-72 72s-72-32.2-72-72 32.2-72 72-72 72 32.2 72 72zm104-72c-39.8 0-72 32.2-72 72s32.2 72 72 72 72-32.2 72-72-32.2-72-72-72zm-352 0c-39.8 0-72 32.2-72 72s32.2 72 72 72 72-32.2 72-72-32.2-72-72-72z"
+                                    ></path>
+                                </svg>
+                                <!-- <span class="fas fa-ellipsis-h fs--2"></span> Font Awesome fontawesome.com -->
+                            </button>
+                            <div
+                                class="dropdown-menu dropdown-menu-end border py-2"
+                                aria-labelledby="dropdown-traffic-channel"
+                            >
+                                <a
+                                    class="dropdown-item"
+                                    href="#!"
+                                    id="save-linechart1"
+                                    onclick="downloadLineChartToday()"
+                                    >下载</a
+                                >
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body d-flex flex-column justify-content-between py-0">
+                        <!-- Find the JS file for the following chart at: src/js/charts/echarts/traffic-channels.js-->
+                        <!-- If you are not using gulp based workflow, you can find the transpiled code at: public/assets/js/theme.js-->
+                        <div
+                            class="echart-traffic-channels-emotionchange"
+                            data-echart-responsive="true"
+                            style="min-height: 340px"
+                        >
+                            <div
+                                class="d-flex justify-content-center align-items-center"
+                                style="height: 340px"
+                            >
+                                <img src="./assets/img/loading.gif" width="42px" alt="" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 新闻列表 -->
+        <div id="newsList"></div>
+        <!-- ===============================================-->
+        <!--    End of Main Content-->
+        <!-- ===============================================-->
+        <div class="outscript1">
+            <script src="assets/js/theme.js"></script>
+            <script src="assets/js/moment.js"></script>
+            <script src="assets/js/flatpickr.js"></script>
+            <script src="vendors/dayjs/dayjs.min.js"></script>
+            <script src="assets/overView/js/emotion_function.js"></script>
+            <script src="assets/overView/js/emotion_today.js"></script>
+        </div>
+
+        <!-- ===============================================-->
+        <!--    JavaScripts-->
+        <!-- ===============================================-->
+    </body>
+</html>

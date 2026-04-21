@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+    <head>
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        <!-- ===============================================-->
+        <!--    Document Title-->
+        <!-- ===============================================-->
+        <title>登录</title>
+
+        <!-- ===============================================-->
+        <!--    Favicons-->
+        <!-- ===============================================-->
+        <link
+            rel="apple-touch-icon"
+            sizes="180x180"
+            href="./assets/img/favicons/apple-touch-icon.png"
+        />
+        <link
+            rel="icon"
+            type="image/png"
+            sizes="32x32"
+            href="./assets/img/favicons/favicon-32x32.png"
+        />
+        <link
+            rel="icon"
+            type="image/png"
+            sizes="16x16"
+            href="./assets/img/favicons/favicon-16x16.png"
+        />
+        <link rel="shortcut icon" type="image/x-icon" href="./assets/img/favicons/favicon.ico" />
+        <link rel="manifest" href="./assets/img/favicons/manifest.json" />
+        <!-- <link type="text/css" rel="stylesheet" href="./assets/css/bootstrap.min.css"> -->
+        <link type="text/css" rel="stylesheet" href="./assets/css/bootstrapValidator.min.css" />
+        <!-- <meta name="msapplication-TileImage" content="./assets/img/favicons/mstile-150x150.png"> -->
+        <meta name="theme-color" content="#ffffff" />
+        <script src="./assets/js/config.js"></script>
+        <script src="./vendors/overlayscrollbars/OverlayScrollbars.min.js"></script>
+        <script type="text/javascript" src="./assets/js/jquery-3.6.0.min.js"></script>
+        <script type="text/javascript" src="./assets/js/jquery.cookie.js"></script>
+        <script type="text/javascript" src="./assets/js/bootstrap.min.js"></script>
+        <script type="text/javascript" src="./assets/js/bootstrapValidator.min.js"></script>
+        <!-- <script type="text/javascript" src="./assets/js/base.js"></script> -->
+        <!-- ===============================================-->
+        <!--    Stylesheets-->
+        <!-- ===============================================-->
+        <link rel="preconnect" href="https://fonts.gstatic.com" />
+        <link
+            href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,500,600,700%7cPoppins:300,400,500,600,700,800,900&amp;display=swap"
+            rel="stylesheet"
+        />
+        <link href="./vendors/overlayscrollbars/OverlayScrollbars.min.css" rel="stylesheet" />
+        <link href="./assets/css/theme-rtl.min.css" rel="stylesheet" id="style-rtl" />
+        <link href="./assets/css/theme.min.css" rel="stylesheet" id="style-default" />
+        <link href="./assets/css/user-rtl.min.css" rel="stylesheet" id="user-style-rtl" />
+        <link href="./assets/css/user.min.css" rel="stylesheet" id="user-style-default" />
+
+        <script>
+            var isRTL = JSON.parse(localStorage.getItem('isRTL'));
+            if (isRTL) {
+                var linkDefault = document.getElementById('style-default');
+                var userLinkDefault = document.getElementById('user-style-default');
+                linkDefault.setAttribute('disabled', true);
+                userLinkDefault.setAttribute('disabled', true);
+                document.querySelector('html').setAttribute('dir', 'rtl');
+            } else {
+                var linkRTL = document.getElementById('style-rtl');
+                var userLinkRTL = document.getElementById('user-style-rtl');
+                linkRTL.setAttribute('disabled', true);
+                userLinkRTL.setAttribute('disabled', true);
+            }
+        </script>
+
+        <script type="text/javascript">
+            var contextpath = '/yuqing-Toolkits-New';
+            var result = false;
+            var Valid = '';
+            var Sms = '';
+            var clock = '';
+            var nums = 10;
+            var btn;
+            var x;
+            var setTimeout;
+            var resData1 = 7;
+            var resData2 = 7;
+            function sendCode(thisBtn) {
+                var phone = $('#TelePhone').val();
+                var regexp =
+                    /^(13[0-9]|14[01456879]|15[0-35-9]|16[2567]|17[0-8]|18[0-9]|19[0-35-9])\d{8}$/;
+                var reg = regexp.test(phone);
+                if (!reg) {
+                    alert('请输入正确手机号');
+                } else {
+                    sendSms();
+                    btn = thisBtn;
+                    btn.disabled = true; //将按钮置为不可点击
+                    btn.value = nums + '秒重新获取';
+                    clock = setInterval(doLoop, 1000); //一秒执行一次
+                }
+            }
+            function doLoop() {
+                nums--;
+                if (nums > 0) {
+                    btn.value = nums + '秒重新获取';
+                } else {
+                    clearInterval(clock); //清除js定时器
+                    btn.disabled = false;
+                    btn.value = '发送验证码';
+                    nums = 10; //重置时间
+                }
+            }
+            $(function () {
+                mima();
+            });
+            function Login() {
+                if (document.getElementById('home-tab').className == 'nav-link active') {
+                    mima();
+                } else {
+                    //短信登录
+                    shouji();
+                }
+            }
+
+            function mima() {
+                /**
+                 * 校验
+                 */
+                $('#loginForm')
+                    .bootstrapValidator({
+                        message: 'This value is not valid',
+                        feedbackIcons: {
+                            valid: 'glyphicon glyphicon-ok',
+                            invalid: 'glyphicon glyphicon-remove',
+                            validating: 'glyphicon glyphicon-refresh',
+                        },
+                        fields: {
+                            UserName: {
+                                message: '用户名验证失败',
+                                validators: {
+                                    notEmpty: {
+                                        message: '用户名不能为空',
+                                    },
+                                    stringLength: {
+                                        min: 6,
+                                        max: 18,
+                                        message: '用户名长度必须在6到18位之间',
+                                    },
+                                    regexp: {
+                                        regexp: /^[a-zA-Z0-9_]+$/,
+                                        message: '用户名只能包含大写、小写、数字和下划线',
+                                    },
+                                },
+                            },
+                            PassWord: {
+                                validators: {
+                                    notEmpty: {
+                                        message: '密码不能为空',
+                                    },
+                                    stringLength: {
+                                        min: 6,
+                                        max: 18,
+                                        message: '密码长度必须在6到18位之间',
+                                    },
+                                },
+                            },
+                            Code: {
+                                validators: {
+                                    notEmpty: {
+                                        message: '验证码不能为空',
+                                    },
+                                    stringLength: {
+                                        min: 4,
+                                        max: 4,
+                                        message: '验证码长度为4位',
+                                    },
+                                    callback: {
+                                        message: '请输入正确的验证码',
+                                        callback: function (value, validator, $field) {
+                                            if (value.length < 4) return false;
+                                            var result = false;
+                                            $.ajax({
+                                                url:
+                                                    contextpath +
+                                                    '/jsonnew.asmx/getImageCode?token=12', //获取验证码,
+                                                type: 'get',
+                                                async: false,
+                                                dataType: 'json',
+                                                success: function (data) {
+                                                    //成功执行的方法
+
+                                                    var serverCode = data.data.valid.toLowerCase();
+                                                    var code = $('#Code').val().toLowerCase();
+                                                    result = serverCode == code;
+                                                },
+                                                error: function () {
+                                                    result = false;
+                                                },
+                                            });
+                                            return result;
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                    })
+                    .on('success.form.bv', function (e) {
+                        e.preventDefault(); // 阻止默认事件提交
+                        if (resData1 !== 0) {
+                            $.ajax({
+                                url: contextpath + '/jsonnew.asmx/login', //提交登录的链接,contextpath=/yuqing-Toolkits
+                                async: false, //请求方式为同步请求，true为异步方式
+                                type: 'post', //有post，get，put，delete等几种方式
+                                dataType: 'json',
+                                data: $('#loginForm').serialize(), //需要提交的字段
+                                success: function (data) {
+                                    //成功执行的方法
+                                    resData1 = data.code;
+                                    // console.log(resData1);
+                                    if (data.code !== 0) {
+                                        $('#loginForm').data('bootstrapValidator').resetForm(false);
+                                        $('#imgCode').attr(
+                                            'src',
+                                            contextpath + '/validateNum.aspx?v=' + Math.random()
+                                        );
+                                        $('#PassWord').val('');
+                                        alert(data.message);
+                                        return;
+                                    }
+                                    saveUserInfo(); //将登录信息放入 cookie
+                                    // window.location.href = './register.html';//调转值主页面
+                                    data.data.token = data.token;
+                                    localStorage.setItem('user', JSON.stringify(data.data)); //把登录信息存入localStorage中
+                                    console.log('登录成功');
+                                    window.location.replace('nav.html');
+                                }, //localStorage.getItem('user')取出用户信息
+                                error: function () {
+                                    $('#loginForm').data('bootstrapValidator').resetForm();
+                                    alert('登录失败，请刷新重试！');
+                                },
+                            });
+                        }
+                    });
+            }
+
+            function shouji() {
+                $('#PhoneLogin')
+                    .bootstrapValidator({
+                        message: 'This value is not valid',
+                        feedbackIcons: {
+                            valid: 'glyphicon glyphicon-ok',
+                            invalid: 'glyphicon glyphicon-remove',
+                            validating: 'glyphicon glyphicon-refresh',
+                        },
+                        fields: {
+                            TelePhone: {
+                                message: '手机号验证失败',
+                                validators: {
+                                    notEmpty: {
+                                        message: '手机号不能为空',
+                                    },
+                                    regexp: {
+                                        regexp: /^(13[0-9]|14[01456879]|15[0-35-9]|16[2567]|17[0-8]|18[0-9]|19[0-35-9])\d{8}$/,
+                                        message: '请输入正确的11位手机号',
+                                    },
+                                },
+                            },
+                            Identify: {
+                                validators: {
+                                    notEmpty: {
+                                        message: '验证码不能为空',
+                                    },
+                                    callback: {
+                                        message: '请输入正确的验证码',
+                                        callback: function (value, validator, $field) {
+                                            if (value.length < 5) return false;
+                                            result = false;
+                                            Sms = $('#Identify').val().toLowerCase();
+                                            if (Valid == Sms) {
+                                                result = true;
+                                            } else {
+                                                result = false;
+                                            }
+                                            return result;
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                    })
+                    .on('success.form.bv', function (e) {
+                        e.preventDefault(); // 阻止默认事件提交
+                        if (resData2 !== 0 && resData2 !== 1 && resData2 !== 2) {
+                            $.ajax({
+                                url: contextpath + '/jsonnew.asmx/phoneLogin', //提交手机登录的链接,
+                                async: false,
+                                type: 'post',
+                                dataType: 'json',
+                                data: {
+                                    token: 'F839C62A7D4DC7B3E243D69993',
+                                    phoneNumber: $('#TelePhone').val(),
+                                    SMScode: $('#Identify').val(),
+                                },
+                                success: function (data) {
+                                    //成功执行的方法
+                                    if (data.code !== 0) {
+                                        alert('未注册或已注册但需管理员授权！');
+                                        return;
+                                    }
+                                    alert('登录成功！');
+                                    data.data.token = data.token;
+                                    localStorage.setItem('user', JSON.stringify(data.data)); //把登录信息存入localStorage中
+                                    console.log('登录成功');
+                                    window.location.replace('nav.html');
+                                },
+                                error: function () {
+                                    $('#loginForm').data('bootstrapValidator').resetForm();
+                                    alert('登录失败，请刷新重试！');
+                                },
+                            });
+                        }
+                    });
+            }
+            jQuery(document).ready(function () {
+                if ($.cookie('rmbUser') == 'true') {
+                    $('#rmbUser').attr('checked', 'checked');
+                    $('#UserName').val($.cookie('userName'));
+                    $('#PassWord').val($.cookie('PassWord'));
+                }
+                $('#imgCode').attr('src', contextpath + '/validateNum.aspx?v=' + Math.random());
+                $('#imgCode').click(function () {
+                    $(this).attr('src', contextpath + '/validateNum.aspx?v=' + Math.random());
+                });
+            });
+            function saveUserInfo() {
+                if ($('#rmbUser').is(':checked')) {
+                    var userName = $('#UserName').val();
+                    var PassWord = $('#PassWord').val();
+                    $.cookie('rmbUser', 'true', {
+                        expires: 7,
+                    }); // 存储一个带7天期限的 cookie
+                    $.cookie('userName', userName, {
+                        expires: 7,
+                    }); // 存储一个带7天期限的 cookie
+                    $.cookie('PassWord', PassWord, {
+                        expires: 7,
+                    }); // 存储一个带7天期限的 cookie
+                } else {
+                    $.cookie('rmbUser', 'false', {
+                        expires: -1,
+                    }); // 删除 cookie
+                    $.cookie('userName', '', {
+                        expires: -1,
+                    });
+                    $.cookie('PassWord', '', {
+                        expires: -1,
+                    });
+                }
+            }
+
+            function sendSms() {
+                $.ajax({
+                    url: contextpath + '/jsonnew.asmx/sendSMS',
+                    type: 'post',
+                    dataType: 'json',
+                    data: {
+                        token: '1503@cuc',
+                        phone: $('#TelePhone').val(),
+                    },
+                    success: function (data) {
+                        //成功执行的方法
+                        Valid = data.data.toLowerCase();
+                    },
+                });
+            }
+        </script>
+    </head>
+
+    <body>
+        <!-- ===============================================-->
+        <!--    Main Content-->
+        <!-- ===============================================-->
+
+        <main class="main" id="top">
+            <div class="container-fluid">
+                <div class="row min-vh-100 bg-100">
+                    <div class="col-6 d-none d-lg-block position-relative">
+                        <div
+                            class="bg-holder"
+                            style="
+                                background-image: url(./assets/img/generic/14.jpg);
+                                background-position: 50% 20%;
+                            "
+                        ></div>
+                        <!--/.bg-holder-->
+                    </div>
+                    <div class="col-sm-10 col-md-6 px-sm-0 align-self-center mx-auto py-5">
+                        <div class="row justify-content-center g-0">
+                            <div class="col-lg-9 col-xl-8 col-xxl-6">
+                                <div class="card">
+                                    <div
+                                        class="card-header bg-circle-shape bg-shape text-center p-3"
+                                    >
+                                        <a
+                                            class="font-sans-serif fw-bolder fs-3 z-index-1 position-relative link-light light"
+                                            href="./login.html"
+                                            style="letter-spacing: 2px"
+                                            >白杨舆情系统</a
+                                        >
+                                    </div>
+                                    <div class="card-body p-4">
+                                        <div class="row flex-between-center">
+                                            <div class="col-auto">
+                                                <h3>账号登录</h3>
+                                            </div>
+                                            <div class="col-auto fs--1 text-600">
+                                                <span class="mb-0 fw-semi-bold">或</span>
+                                                <span><a href="./register.html">创建账号</a></span>
+                                            </div>
+                                        </div>
+
+                                        <ul
+                                            class="nav nav-tabs"
+                                            id="myTab"
+                                            role="tablist"
+                                            onclick="Login()"
+                                        >
+                                            <li class="nav-item">
+                                                <a
+                                                    class="nav-link active"
+                                                    id="home-tab"
+                                                    data-bs-toggle="tab"
+                                                    href="#tab-home"
+                                                    role="tab"
+                                                    aria-controls="tab-home"
+                                                    aria-selected="true"
+                                                    >密码登录</a
+                                                >
+                                            </li>
+                                            <li class="nav-item">
+                                                <a
+                                                    class="nav-link"
+                                                    id="profile-tab"
+                                                    data-bs-toggle="tab"
+                                                    href="#tab-profile"
+                                                    role="tab"
+                                                    aria-controls="tab-profile"
+                                                    aria-selected="false"
+                                                    >短信登录</a
+                                                >
+                                            </li>
+                                        </ul>
+
+                                        <div class="tab-content mt-4" id="myTabContent">
+                                            <div
+                                                class="tab-pane fade show active"
+                                                id="tab-home"
+                                                role="tabpanel"
+                                                aria-labelledby="home-tab"
+                                            >
+                                                <form
+                                                    id="loginForm"
+                                                    class="form-horizontal"
+                                                    method="post"
+                                                    action=""
+                                                >
+                                                    <div class="mb-3">
+                                                        <label class="form-label" for="UserName"
+                                                            >用户名</label
+                                                        >
+                                                        <input
+                                                            class="form-control"
+                                                            type="text"
+                                                            id="UserName"
+                                                            name="UserName"
+                                                            placeholder="用户名"
+                                                        />
+                                                    </div>
+                                                    <div class="mb-3">
+                                                        <div class="d-flex justify-content-between">
+                                                            <label class="form-label" for="PassWord"
+                                                                >密码</label
+                                                            >
+                                                        </div>
+                                                        <input
+                                                            class="form-control"
+                                                            type="password"
+                                                            id="PassWord"
+                                                            name="PassWord"
+                                                            placeholder="密码"
+                                                        />
+                                                    </div>
+                                                    <div class="mb-3">
+                                                        <label class="form-label" for="Code"
+                                                            >验证码</label
+                                                        >
+                                                        <div class="input-group">
+                                                            <input
+                                                                class="form-control"
+                                                                id="Code"
+                                                                type="text"
+                                                                placeholder="验证码"
+                                                                name="Code"
+                                                            />
+                                                            <span
+                                                                class="input-group-text p-0"
+                                                                style="
+                                                                    background: transparent !important;
+                                                                    border: none;
+                                                                    padding-left: 10px !important;
+                                                                "
+                                                            >
+                                                                <img
+                                                                    class="img-thumbnail cursor"
+                                                                    id="imgCode"
+                                                                    src=""
+                                                                    style="
+                                                                        height: 35px;
+                                                                        border: 1px solid #d8e2ef;
+                                                                    "
+                                                                />
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row flex-between-center">
+                                                        <div class="col-auto">
+                                                            <div class="form-check mb-0">
+                                                                <input
+                                                                    class="form-check-input"
+                                                                    type="checkbox"
+                                                                    id="rmbUser"
+                                                                    checked="checked"
+                                                                />
+                                                                <label
+                                                                    class="form-check-label mb-0"
+                                                                    for="rmbUser"
+                                                                    >记住账号</label
+                                                                >
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="mb-3">
+                                                        <button
+                                                            class="btn btn-primary d-block w-100 mt-3"
+                                                            id="button1"
+                                                            type="submit"
+                                                            name="submit"
+                                                        >
+                                                            登录
+                                                        </button>
+                                                    </div>
+                                                </form>
+                                            </div>
+
+                                            <div
+                                                class="tab-pane fade"
+                                                id="tab-profile"
+                                                role="tabpanel"
+                                                aria-labelledby="profile-tab"
+                                            >
+                                                <form
+                                                    id="PhoneLogin"
+                                                    class="form-horizontal"
+                                                    method="post"
+                                                    action=""
+                                                >
+                                                    <div class="mb-3">
+                                                        <label class="form-label" for="TelePhone"
+                                                            >手机号</label
+                                                        >
+                                                        <input
+                                                            class="form-control"
+                                                            type="text"
+                                                            id="TelePhone"
+                                                            name="TelePhone"
+                                                            placeholder="手机号"
+                                                        />
+                                                    </div>
+                                                    <div class="mb-3">
+                                                        <label class="form-label" for="Identify"
+                                                            >短信验证码</label
+                                                        >
+                                                        <div class="input-group">
+                                                            <input
+                                                                class="form-control"
+                                                                id="Identify"
+                                                                type="text"
+                                                                placeholder="短信验证码"
+                                                                name="Identify"
+                                                            />
+                                                            <button
+                                                                class="btn btn-primary"
+                                                                type="button"
+                                                                onclick="sendCode(this)"
+                                                            >
+                                                                发送验证码
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                    <div class="mb-3 mt-4">
+                                                        <button
+                                                            class="btn btn-primary d-block w-100"
+                                                            id="button2"
+                                                            type="submit"
+                                                            name="submit"
+                                                        >
+                                                            登录
+                                                        </button>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <!-- ===============================================-->
+        <!--    End of Main Content-->
+        <!-- ===============================================-->
+
+        <!-- ===============================================-->
+        <!--    JavaScripts-->
+        <!-- ===============================================-->
+        <script src="./vendors/popper/popper.min.js"></script>
+        <script src="./vendors/bootstrap/bootstrap.min.js"></script>
+        <script src="./vendors/anchorjs/anchor.min.js"></script>
+        <script src="./vendors/is/is.min.js"></script>
+        <script src="./vendors/fontawesome/all.min.js"></script>
+        <script src="./vendors/lodash/lodash.min.js"></script>
+        <script src="https://polyfill.io/v3/polyfill.min.js?features=window.scroll"></script>
+        <script src="./vendors/list.js/list.min.js"></script>
+        <script src="./assets/js/theme.js"></script>
+        <style>
+            .btn-outline-weixin {
+                border-color: #1aad19;
+                color: #1aad19;
+            }
+            .icons {
+                width: 25px;
+                height: 25px;
+            }
+            .help-block {
+                color: red;
+            }
+            .img {
+                border: 1px solid #d8e2ef;
+            }
+            .input-group-text {
+                background: #2c7be5 !important;
+            }
+            .icon {
+                color: #fff;
+            }
+            .img-code {
+                width: 16px;
+                height: 16px;
+            }
+        </style>
+    </body>
+</html>

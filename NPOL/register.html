@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+    <head>
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        <!-- ===============================================-->
+        <!--    Document Title-->
+        <!-- ===============================================-->
+        <title>注册</title>
+
+        <!-- ===============================================-->
+        <!--    Favicons-->
+        <!-- ===============================================-->
+        <link
+            rel="apple-touch-icon"
+            sizes="180x180"
+            href="./assets/img/favicons/apple-touch-icon.png"
+        />
+        <link
+            rel="icon"
+            type="image/png"
+            sizes="32x32"
+            href="./assets/img/favicons/favicon-32x32.png"
+        />
+        <link
+            rel="icon"
+            type="image/png"
+            sizes="16x16"
+            href="./assets/img/favicons/favicon-16x16.png"
+        />
+        <link rel="shortcut icon" type="image/x-icon" href="./assets/img/favicons/favicon.ico" />
+        <link rel="manifest" href="./assets/img/favicons/manifest.json" />
+        <link type="text/css" rel="stylesheet" href="./assets/css/bootstrapValidator.min.css" />
+        <meta name="msapplication-TileImage" content="./assets/img/favicons/mstile-150x150.png" />
+        <meta name="theme-color" content="#ffffff" />
+        <script src="./assets/js/config.js"></script>
+        <script src="./vendors/overlayscrollbars/OverlayScrollbars.min.js"></script>
+        <script type="text/javascript" src="./assets/js/jquery-3.6.0.min.js"></script>
+        <script type="text/javascript" src="./assets/js/jquery.cookie.js"></script>
+        <script type="text/javascript" src="./assets/js/bootstrap.min.js"></script>
+        <script type="text/javascript" src="./assets/js/bootstrapValidator.min.js"></script>
+
+        <!-- ===============================================-->
+        <!--    Stylesheets-->
+        <!-- ===============================================-->
+        <link rel="preconnect" href="https://fonts.gstatic.com" />
+        <link
+            href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,500,600,700%7cPoppins:300,400,500,600,700,800,900&amp;display=swap"
+            rel="stylesheet"
+        />
+        <link href="./vendors/overlayscrollbars/OverlayScrollbars.min.css" rel="stylesheet" />
+        <link href="./assets/css/theme-rtl.min.css" rel="stylesheet" id="style-rtl" />
+        <link href="./assets/css/theme.min.css" rel="stylesheet" id="style-default" />
+        <link href="./assets/css/user-rtl.min.css" rel="stylesheet" id="user-style-rtl" />
+        <link href="./assets/css/user.min.css" rel="stylesheet" id="user-style-default" />
+
+        <script>
+            var isRTL = JSON.parse(localStorage.getItem('isRTL'));
+            if (isRTL) {
+                var linkDefault = document.getElementById('style-default');
+                var userLinkDefault = document.getElementById('user-style-default');
+                linkDefault.setAttribute('disabled', true);
+                userLinkDefault.setAttribute('disabled', true);
+                document.querySelector('html').setAttribute('dir', 'rtl');
+            } else {
+                var linkRTL = document.getElementById('style-rtl');
+                var userLinkRTL = document.getElementById('user-style-rtl');
+                linkRTL.setAttribute('disabled', true);
+                userLinkRTL.setAttribute('disabled', true);
+            }
+        </script>
+        <script type="text/javascript">
+            var contextpath = '/yuqing-Toolkits-New';
+            /**
+             * 校验
+             */
+            var Valid = '';
+            var Sms = '';
+            var clock = '';
+            var nums = 10;
+            $(function () {
+                $('#registerForm').bootstrapValidator({
+                    message: 'This value is not valid',
+                    feedbackIcons: {
+                        valid: 'glyphicon glyphicon-ok',
+                        invalid: 'glyphicon glyphicon-remove',
+                        validating: 'glyphicon glyphicon-refresh',
+                    },
+                    fields: {
+                        UserName: {
+                            message: '用户名验证失败',
+                            validators: {
+                                notEmpty: {
+                                    message: '用户名不能为空',
+                                },
+                                stringLength: {
+                                    min: 6,
+                                    max: 18,
+                                    message: '用户名长度必须在6到18位之间',
+                                },
+                                regexp: {
+                                    regexp: /^[a-zA-Z0-9_]+$/,
+                                    message: '用户名只能包含大写、小写、数字和下划线',
+                                },
+                                different: {
+                                    field: 'PassWord,ConfirmPassword',
+                                    message: '用户名和密码不能一致',
+                                },
+                            },
+                        },
+                        Phone: {
+                            message: '手机号验证失败',
+                            validators: {
+                                notEmpty: {
+                                    message: '手机号不能为空',
+                                },
+                                regexp: {
+                                    regexp: /^(13[0-9]|14[01456879]|15[0-35-9]|16[2567]|17[0-8]|18[0-9]|19[0-35-9])\d{8}$/,
+                                    message: '请输入正确的11位手机号',
+                                },
+                            },
+                        },
+                        PassWord: {
+                            validators: {
+                                notEmpty: {
+                                    message: '密码不能为空',
+                                },
+                                stringLength: {
+                                    min: 6,
+                                    max: 18,
+                                    message: '密码长度必须在6到18位之间',
+                                },
+                                identical: {
+                                    field: 'ConfirmPassword',
+                                    message: '两次密码输入不一致',
+                                },
+                                different: {
+                                    field: 'UserName',
+                                    message: '密码不能与账号相同',
+                                },
+                            },
+                        },
+                        ConfirmPassword: {
+                            validators: {
+                                notEmpty: {
+                                    message: '确认密码不能为空',
+                                },
+                                stringLength: {
+                                    min: 6,
+                                    max: 18,
+                                    message: '密码长度必须在6到18位之间',
+                                },
+                                identical: {
+                                    field: 'PassWord',
+                                    message: '两次密码输入不一致',
+                                },
+                                different: {
+                                    field: 'UserName',
+                                    message: '账号和密码不能一致',
+                                },
+                            },
+                        },
+                        RealName: {
+                            validators: {
+                                notEmpty: {
+                                    message: '姓名不能为空',
+                                },
+                                regexp: {
+                                    regexp: /^[\u4e00-\u9fa5]{2,4}$/,
+                                    message: '请输入正确的姓名',
+                                },
+                            },
+                        },
+                        Email: {
+                            validators: {
+                                notEmpty: {
+                                    message: '邮箱不能为空',
+                                },
+                                emailAddress: {
+                                    message: '邮箱地址格式有误',
+                                },
+                            },
+                        },
+                        Identify: {
+                            validators: {
+                                notEmpty: {
+                                    message: '验证码不能为空',
+                                },
+                                callback: {
+                                    message: '请输入正确的验证码',
+                                    callback: function (value, validator, $field) {
+                                        if (value.length < 5) return false;
+                                        result = false;
+                                        Sms = $('#Identify').val().toLowerCase();
+                                        if (Valid == Sms) {
+                                            result = true;
+                                        } else {
+                                            result = false;
+                                        }
+                                        return result;
+                                    },
+                                },
+                            },
+                        },
+                        Code: {
+                            validators: {
+                                notEmpty: {
+                                    message: '验证码不能为空',
+                                },
+                                callback: {
+                                    message: '请输入正确的验证码',
+                                    callback: function (value, validator, $field) {
+                                        if (value.length < 4) return false;
+                                        var result = false;
+                                        $.ajax({
+                                            url: contextpath + '/jsonnew.asmx/getImageCode',
+                                            type: 'post',
+                                            async: false,
+                                            dataType: 'json',
+                                            success: function (data) {
+                                                //成功执行的方法
+                                                var serverCode = data.data.valid.toLowerCase();
+                                                var code = $('#Code').val().toLowerCase();
+                                                result = serverCode == code;
+                                            },
+                                            error: function () {
+                                                result = false;
+                                            },
+                                        });
+                                        return result;
+                                    },
+                                },
+                            },
+                        },
+                    },
+                });
+            });
+            function register() {
+                $.ajax({
+                    url: contextpath + '/jsonnew.asmx/registerUser', //提交注册的链接,
+                    type: 'post',
+                    dataType: 'json',
+                    data: {
+                        UserName: $('#UserName').val(),
+                        realName: $('#RealName').val(),
+                        PassWord: $('#PassWord').val(),
+                        confirmPassword: $('#ConfirmPassword').val(),
+                        Mail: $('#Email').val(),
+                        code: $('#Code').val(),
+                        phone: $('#Phone').val(),
+                        danwei: $('#changeDanWei option:selected').val(),
+                    },
+                    success: function (data) {
+                        //成功执行的方法
+                        console.log(data);
+                        console.log({
+                            UserName: $('#UserName').val(),
+                            realName: $('#RealName').val(),
+                            PassWord: $('#PassWord').val(),
+                            confirmPassword: $('#ConfirmPassword').val(),
+                            Mail: $('#Email').val(),
+                            code: $('#Code').val(),
+                            phone: $('#Phone').val(),
+                            danwei: $('#changeDanWei option:selected').val(),
+                        });
+                        if (!data.valid) {
+                            $('#registerForm').data('bootstrapValidator').resetForm(false);
+                            $('#imgCode').attr(
+                                'src',
+                                contextpath + '/validateNum.aspx?v=' + Math.random()
+                            );
+                            $('#PassWord, #ConfirmPassword').val('');
+                            alert('注册失败，请刷新重试');
+                            return;
+                        }
+                        alert('注册成功');
+                    },
+                    error: function () {
+                        $('#registerForm').data('bootstrapValidator').resetForm(false);
+                        alert('注册失败，请刷新重试！');
+                    },
+                });
+            }
+
+            jQuery(document).ready(function () {
+                $('#imgCode').attr('src', contextpath + '/validateNum.aspx?v=' + Math.random());
+                $('#imgCode').click(function () {
+                    $(this).attr('src', contextpath + '/validateNum.aspx?v=' + Math.random());
+                });
+            });
+
+            function sendCode(thisBtn) {
+                var phone = $('#Phone').val();
+                var regexp =
+                    /^(13[0-9]|14[01456879]|15[0-35-9]|16[2567]|17[0-8]|18[0-9]|19[0-35-9])\d{8}$/;
+                var reg = regexp.test(phone);
+                if (!reg) {
+                    alert('请输入正确手机号');
+                } else {
+                    sendSms();
+                    btn = thisBtn;
+                    btn.disabled = true; //将按钮置为不可点击
+                    btn.value = nums + '秒重新获取';
+                    clock = setInterval(doLoop, 1000); //一秒执行一次
+                }
+            }
+            function doLoop() {
+                nums--;
+                if (nums > 0) {
+                    btn.value = nums + '秒重新获取';
+                } else {
+                    clearInterval(clock); //清除js定时器
+                    btn.disabled = false;
+                    btn.value = '发送验证码';
+                    nums = 10; //重置时间
+                }
+            }
+            function sendSms() {
+                $.ajax({
+                    url: contextpath + '/jsonnew.asmx/sendSMS',
+                    type: 'post',
+                    dataType: 'json',
+                    data: {
+                        token: '1503@cuc',
+                        phone: $('#Phone').val(),
+                    },
+                    success: function (data) {
+                        //成功执行的方法
+                        Valid = data.data.toLowerCase();
+                    },
+                });
+            }
+        </script>
+    </head>
+
+    <body>
+        <!-- ===============================================-->
+        <!--    Main Content-->
+        <!-- ===============================================-->
+        <main class="main" id="top">
+            <div class="container-fluid">
+                <div class="row min-vh-100 bg-100">
+                    <div class="col-6 d-none d-lg-block position-relative">
+                        <div
+                            class="bg-holder"
+                            style="
+                                background-image: url(./assets/img/generic/14.jpg);
+                                background-position: 50% 20%;
+                            "
+                        ></div>
+                        <!--/.bg-holder-->
+                    </div>
+                    <div class="col-sm-10 col-md-6 px-sm-0 align-self-center mx-auto py-5">
+                        <div class="row justify-content-center g-0">
+                            <div class="col-lg-9 col-xl-8 col-xxl-6">
+                                <div class="card">
+                                    <div
+                                        class="card-header bg-circle-shape bg-shape text-center p-3"
+                                    >
+                                        <a
+                                            class="font-sans-serif fw-bolder fs-3 z-index-1 position-relative link-light light"
+                                            href="./login.html"
+                                            style="letter-spacing: 2px"
+                                            >白杨舆情系统</a
+                                        >
+                                    </div>
+                                    <div class="card-body p-4">
+                                        <div class="row flex-between-center mb-3">
+                                            <div class="col-auto">
+                                                <h3>账号注册</h3>
+                                            </div>
+                                            <div class="col-auto fs--1 text-600">
+                                                <span class="mb-0 fw-semi-bold">已有账户?</span>
+                                                <span><a href="./login.html">返回登录</a></span>
+                                            </div>
+                                        </div>
+
+                                        <form
+                                            id="registerForm"
+                                            class="form-horizontal"
+                                            method="post"
+                                            action=""
+                                        >
+                                            <div class="mb-3">
+                                                <label class="form-label" for="UserName"
+                                                    >用户名</label
+                                                >
+                                                <input
+                                                    class="form-control"
+                                                    type="text"
+                                                    id="UserName"
+                                                    name="UserName"
+                                                    placeholder="用户名"
+                                                />
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label class="form-label" for="RealName"
+                                                    >真实姓名</label
+                                                >
+                                                <input
+                                                    class="form-control"
+                                                    type="text"
+                                                    id="RealName"
+                                                    name="RealName"
+                                                    placeholder="真实姓名"
+                                                />
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label class="form-label" for="PassWord"
+                                                    >密码</label
+                                                >
+                                                <input
+                                                    class="form-control"
+                                                    type="password"
+                                                    id="PassWord"
+                                                    name="PassWord"
+                                                    placeholder="密码"
+                                                />
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label class="form-label" for="ConfirmPassword"
+                                                    >确认密码</label
+                                                >
+                                                <input
+                                                    class="form-control"
+                                                    type="password"
+                                                    id="ConfirmPassword"
+                                                    name="ConfirmPassword"
+                                                    placeholder="确认密码"
+                                                />
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label class="form-label" for="changeDanWei"
+                                                    >单位</label
+                                                >
+                                                <select
+                                                    id="changeDanWei"
+                                                    name="changeDanWei"
+                                                    class="form-select"
+                                                >
+                                                    <option selected="">
+                                                        ---------选择下列所属单位---------
+                                                    </option>
+                                                    <option value="社科工作热点">
+                                                        社科工作热点
+                                                    </option>
+                                                    <option value="北京广播电视台">
+                                                        北京广播电视台
+                                                    </option>
+                                                    <option value="教工委">教工委</option>
+                                                    <option value="锦州医科大学">
+                                                        锦州医科大学
+                                                    </option>
+                                                    <option value="留学生">留学生</option>
+                                                    <option value="民族司">民族司</option>
+                                                    <option value="普职分流">普职分流</option>
+                                                    <option value="双一流">双一流</option>
+                                                    <option value="思政课">思政课</option>
+                                                    <option value="中国传媒大学">
+                                                        中国传媒大学
+                                                    </option>
+                                                    <option value="重大专项">重大专项</option>
+                                                </select>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label class="form-label" for="Email">邮箱</label>
+                                                <input
+                                                    class="form-control"
+                                                    type="text"
+                                                    id="Email"
+                                                    name="Email"
+                                                    placeholder="邮箱"
+                                                />
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label class="form-label" for="Phone">手机号</label>
+                                                <input
+                                                    class="form-control"
+                                                    type="text"
+                                                    id="Phone"
+                                                    name="Phone"
+                                                    placeholder="手机号"
+                                                />
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label class="form-label" for="Identify"
+                                                    >短信验证码</label
+                                                >
+                                                <div class="input-group">
+                                                    <input
+                                                        class="form-control"
+                                                        id="Identify"
+                                                        type="text"
+                                                        placeholder="短信验证码"
+                                                        name="Identify"
+                                                    />
+                                                    <button
+                                                        class="btn btn-primary"
+                                                        type="button"
+                                                        onclick="sendCode(this)"
+                                                    >
+                                                        发送验证码
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label class="form-label" for="Code">验证码</label>
+                                                <div class="input-group">
+                                                    <input
+                                                        class="form-control"
+                                                        id="Code"
+                                                        type="text"
+                                                        placeholder="验证码"
+                                                        name="Code"
+                                                    />
+                                                    <span
+                                                        class="input-group-text p-0"
+                                                        style="
+                                                            background: transparent !important;
+                                                            border: none;
+                                                            padding-left: 10px !important;
+                                                        "
+                                                    >
+                                                        <img
+                                                            class="img-thumbnail cursor"
+                                                            id="imgCode"
+                                                            src=""
+                                                            style="
+                                                                height: 35px;
+                                                                border: 1px solid #d8e2ef;
+                                                            "
+                                                        />
+                                                    </span>
+                                                </div>
+                                            </div>
+
+                                            <div class="mb-3 mt-4">
+                                                <button
+                                                    class="btn btn-primary d-block w-100"
+                                                    type="submit"
+                                                    name="submit"
+                                                    onclick="register()"
+                                                >
+                                                    注册
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <!-- ===============================================-->
+        <!--    End of Main Content-->
+        <!-- ===============================================-->
+
+        <!-- ===============================================-->
+        <!--    JavaScripts-->
+        <!-- ===============================================-->
+        <script src="./vendors/popper/popper.min.js"></script>
+        <script src="./vendors/bootstrap/bootstrap.min.js"></script>
+        <script src="./vendors/anchorjs/anchor.min.js"></script>
+        <script src="./vendors/is/is.min.js"></script>
+        <script src="./vendors/fontawesome/all.min.js"></script>
+        <script src="./vendors/lodash/lodash.min.js"></script>
+        <script src="https://polyfill.io/v3/polyfill.min.js?features=window.scroll"></script>
+        <script src="./vendors/list.js/list.min.js"></script>
+        <script src="./assets/js/theme.js"></script>
+        <style>
+            .btn-outline-weixin {
+                border-color: #1aad19;
+                color: #1aad19;
+            }
+            .img {
+                border: 1px solid #d8e2ef;
+            }
+            .help-block {
+                color: red;
+            }
+            .input-group-text {
+                width: 52px;
+                background: #2c7be5 !important;
+            }
+            .icon {
+                color: #fff;
+            }
+            .img-code {
+                width: 16px;
+                height: 16px;
+            }
+        </style>
+    </body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .contain{
+            display: flex;
+        }
+        .functionBox {
+            margin: 5px;
+            width: 200px;
+            background-color: bisque;
+            padding: 10px;
+
+        }
+
+        .functionBox h3 {
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .functionBox h3 span {
+            margin-left: 10px;
+            color: crimson;
+        }
+
+        .functionBox input {
+            margin-bottom: 5px;
+            width: calc(100% - 10px);
+        }
+
+        .functionBox button {
+            height: 30px;
+            margin-bottom: 5px;
+            width: 100%;
+            border: 0px;
+            margin-top: 10px;
+            color: azure;
+            background-color: dodgerblue;
+        }
+
+        .functionBox button:hover {
+            background-color: #63b2ff;
+        }
+
+        .functionBox P {
+            border: 1px #aaaaaa solid;
+            color: azure;
+            background-color: #333333;
+            font-size: 10px;
+            word-wrap: break-word;
+
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="contain">
+        <div class="functionBox login">
+            <h1>login</h1>
+            <h3>UserName:</h3>
+            <input id="UserName" type="text">
+            <h3>PassWord</h3>
+            <input id="PassWord" type="text">
+    
+            <button>调用</button>
+    
+            <h3>结果 <span class="time">time</span></h3>
+    
+            <p class="result"></p>
+        </div>
+    
+        <div class="functionBox">
+            <h1>login</h1>
+            <h3>UserName:</h3>
+            <input id="UserName" type="text">
+            <h3>PassWord</h3>
+            <input id="PassWord" type="text">
+    
+            <button>调用</button>
+    
+            <h3>结果 <span class="time">time</span></h3>
+    
+            <p class="result"></p>
+        </div>
+    </div>
+    
+
+    <script src="./js/jquery-3.6.0.js"></script>
+    <script type="text/javascript" src="./js/jquery.cookie.js"></script>
+    <script>
+        var url = "/yuqing-Toolkits/jsonNew.asmx/";
+
+        function timeComp(leftTime) {
+            var m, s, ms;
+            var time;
+            m = Math.floor(leftTime / 1000 / 60 % 60);
+            s = Math.floor(leftTime / 1000 % 60);
+            ms = Math.floor(leftTime % 1000);
+
+            if(m > 0){
+                time = m + "m " + s + "s " + ms + "ms ";
+            }else if(s > 0){
+                time = s + "s " + ms + "ms ";
+            }else{
+                time = ms + "ms ";
+            }
+            
+            return time;
+        }
+
+
+        jQuery(document).ready(function () {
+            $("#UserName").val($.cookie("userName"));
+            $("#PassWord").val($.cookie("PassWord"));
+
+        });
+        function saveUserInfo() {
+
+            var userName = $("#UserName").val();
+            var PassWord = $("#PassWord").val();
+            $.cookie("userName", userName, {
+                expires: 7
+            }); // 存储一个带7天期限的 cookie
+            $.cookie("PassWord", PassWord, {
+                expires: 7
+            }); // 存储一个带7天期限的 cookie
+
+        }
+
+        $(".login button").click(() => {
+
+            var start = new Date().getTime();
+
+            $.ajax({
+                url: url + 'login',//提交登录的链接,contextpath=/yuqing-Toolkits
+                async: false,//请求方式为同步请求，true为异步方式
+                type: 'post',//有post，get，put，delete等几种方式
+                dataType: "json",
+                data: {
+                    UserName: $("#UserName").val(),
+                    PassWord: $("#PassWord").val()
+                },
+                success: function (data) {//成功执行的方法
+                    if (data.code !== 0) {
+                        alert(data.message);
+                        $(".login p").html(data.message)
+                        return;
+                    }
+                    saveUserInfo();//将登录信息放入 cookie
+                    // window.location.href = './register.html';//调转值主页面
+                    data.data.token = data.token;
+                    localStorage.setItem('user', JSON.stringify(data.data));//把登录信息存入localStorage中
+                    console.log(data);
+                    $(".login p").html("登录成功")
+                    $(".login p").append(JSON.stringify(data))
+                    var end = new Date().getTime();
+                    var leftTime = end - start;
+                    $(".login .time").html(timeComp(leftTime))
+                },//localStorage.getItem('user')取出用户信息
+                error: function () {
+
+                    alert("登录失败，请刷新重试！");
+                }
+            });
+
+
+
+        })
+    </script>
+</body>
+
+</html>

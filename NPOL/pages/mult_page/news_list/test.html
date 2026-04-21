@@ -1,0 +1,179 @@
+
+<!--原始模板 -->
+<div class="row border-bottom border-200 hover-actions-trigger hover-shadow py-2 px-1 mx-0 bg-white dark__bg-dark" data-href="../../app/email/email-detail.html">
+    <div class="btn-group btn-group-sm z-index-2 hover-actions end-0 me-3" style="width: 10rem;">
+      <button class="btn btn-light dark__btn-white" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="收藏" aria-label="收藏">
+        <span class="fas fa-star"></span>
+      </button>
+        <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="议题" aria-label="议题">
+        <span class="far fa-folder-open"></span>
+       </button>
+      <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="追踪" aria-label="追踪">
+        <span class="fab fa-hubspot"></span>
+      </button>
+      <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="下载" aria-label="下载">
+        <span class="fas fa-download"></span>
+      </button>
+    </div>
+  
+    <div class="col-auto d-none d-md-block">
+      <div class="d-flex bg-white dark__bg-dark">
+        <div class="form-check mb-0 fs-0">
+         <!-- 复选框 -->
+          <input class="form-check-input" type="checkbox" id="checkbox-2" data-bulk-select-row="data-bulk-select-row">
+        </div><!-- <span class="fas text-warning fa-star ms-1" data-fa-transform="down-4"></span> Font Awesome fontawesome.com -->
+      </div>
+    </div>
+    <div class="col col-md-9 col-xxl-10">
+      <div class="row">
+        <div class="col-md-4 col-xl-3 col-xxl-2 ps-md-0 mb-1 mb-md-0">
+          <div class="d-flex position-relative">
+            <!-- 媒体 -->
+            <div class="avatar avatar-s">
+              <!-- logo -->
+              <img class="rounded-soft" src="../../../assets/img/ico/bilibili.svg" alt="">
+            </div>
+            <!-- 媒体名 -->
+            <div class="flex-1 ms-2"><a id="platform" class="fw-bold inbox-link " href="../../app/email/email-detail.html">Bilibili</a>
+              <br class="d-none d-xl-block">
+              <!-- 标签 -->
+              <span id="hotValue" class="badge badge-soft-success badge-pill ms-auto" data-bs-toggle="tooltip" data-bs-placement="right" title="热度">123</span>
+              <span id="emoValue" class="badge badge-soft-success badge-pill ms-auto" data-bs-toggle="tooltip" data-bs-placement="right" title="情感">正面</span>
+              <div class="col mt-2 mt-xl-1">
+                <span id="keyWord" class="badge badge bg-primary badge-pill mt-0 ms-auto">一级关键词</span>
+                <div id="label">
+                  <span class="badge bg-warning badge-pill mt-1 ms-auto">重大舆情</span>
+                  <span class="badge bg-danger badge-pill mt-1 ms-auto">存在预警风险</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+  
+        <!-- 中间部分 -->
+        <div class="col">
+          <!-- 标题 -->
+          <a id="url" class="d-block inbox-link" href="#"><span id="title" class="fw-bold">这个是一个新闻的标题</span></a>
+          <!-- 简介 -->
+          <p id="text" class="mb-1"> 总结的来说， 卡耐基在不经意间这样说过，我们若已接受最坏的，就再没有什么损失。我希望诸位也能好好地体会这句话。 既然如此， 既然如何， 我们一般认为，抓住了问题的关键，其他一切则会迎刃而解。</p>
+          <div id="topicList" class="col mt-2">
+            <span id="userName" class="badge rounded-pill badge-soft-warning bg-soft-warning ms-auto text-truncate" style="max-width: 50%;">新闻媒体名称</span>
+              <span class="badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate" style="max-width: 50%;">#话题话题话题话题话题话题</span>
+              <span class="badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate" style="max-width: 50%;">#话题话题话题</span>
+              <span class="badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate" style="max-width: 50%;">#话题话题话题话题</span>
+
+            <span id="pubTime" class=" d-md-none ms-auto position-absolute end-0 translate-middle-x badge badge-soft-light">1.21 12:21</span>
+          </div>
+  
+          <div id="picAndVedio" class="col" >
+            <a class="d-inline-flex align-items-center border rounded-pill px-3 py-1 me-2  inbox-link" href="../../../assets/video/beach.mp4" data-gallery="gallery-4"><img src="../../../assets/img/icons/video.svg" alt=""><span class="ms-2">视频</span></a>
+          </div>
+  
+          
+        </div>
+      </div>
+    </div>
+    <div class="col-auto ms-auto d-flex flex-column justify-content-between d-none d-md-block">
+      <span id="pubTime" class="badge badge-soft-light badge-pill  ms-0 me-0">1.21  12:21</span>
+      <div id="status" class="col d-flex flex-column mt-2">
+          <span class="badge badge-soft-warning badge-pill ms-0 me-0 mb-1">已收藏</span>
+          <span class="badge badge-soft-success badge-pill ms-0 me-0 mb-1" data-bs-toggle="tooltip" data-bs-placement="right" title="这是一个话题名&lt;br&gt;&lt;span&gt; 已进行：2天23小时&lt;/span&gt;" data-bs-html="true">已追踪</span>
+          <span class="badge badge-soft-info badge-pill ms-0 me-0 mb-1" data-bs-toggle="tooltip" data-bs-placement="right" title="这是一个议题名">已加入议题</span>
+      </div>
+  
+    </div>
+  </div>
+  
+  
+  
+  
+  
+  
+  <!-- 转义模板 -->
+  <div class=\"row border-bottom border-200 hover-actions-trigger hover-shadow py-2 px-1 mx-0 bg-white dark__bg-dark\" data-href=\"../../app/email/email-detail.html\">
+    <div class=\"btn-group btn-group-sm z-index-2 hover-actions end-0 me-3\" style=\"width: 10rem;\">
+      <button class=\"btn btn-light dark__btn-white\" type=\"button\" data-bs-toggle=\"tooltip\" data-bs-placement=\"top\" title=\"\" data-bs-original-title=\"收藏\" aria-label=\"收藏\">
+        <span class=\"fas fa-star\"></span>
+      </button>
+        <button class=\"btn btn-light\" type=\"button\" data-bs-toggle=\"tooltip\" data-bs-placement=\"top\" title=\"\" data-bs-original-title=\"议题\" aria-label=\"议题\">
+        <span class=\"far fa-folder-open\"></span>
+       </button>
+      <button class=\"btn btn-light\" type=\"button\" data-bs-toggle=\"tooltip\" data-bs-placement=\"top\" title=\"\" data-bs-original-title=\"追踪\" aria-label=\"追踪\">
+        <span class=\"fab fa-hubspot\"></span>
+      </button>
+      <button class=\"btn btn-light\" type=\"button\" data-bs-toggle=\"tooltip\" data-bs-placement=\"top\" title=\"\" data-bs-original-title=\"下载\" aria-label=\"下载\">
+        <span class=\"fas fa-download\"></span>
+      </button>
+    </div>
+  
+    <div class=\"col-auto d-none d-md-block\">
+      <div class=\"d-flex bg-white dark__bg-dark\">
+        <div class=\"form-check mb-0 fs-0\">
+         <!-- 复选框 -->
+          <input class=\"form-check-input\" type=\"checkbox\" id=\"checkbox-2\" data-bulk-select-row=\"data-bulk-select-row\">
+        </div><!-- <span class=\"fas text-warning fa-star ms-1\" data-fa-transform=\"down-4\"></span> Font Awesome fontawesome.com -->
+      </div>
+    </div>
+    <div class=\"col col-md-9 col-xxl-10\">
+      <div class=\"row\">
+        <div class=\"col-md-4 col-xl-3 col-xxl-2 ps-md-0 mb-1 mb-md-0\">
+          <div class=\"d-flex position-relative\">
+            <!-- 媒体 -->
+            <div class=\"avatar avatar-s\">
+              <!-- logo -->
+              <img class=\"rounded-soft\" src=\"../../../assets/img/ico/bilibili.svg\" alt=\"\">
+            </div>
+            <!-- 媒体名 -->
+            <div class=\"flex-1 ms-2\"><a id=\"platform\" class=\"fw-bold inbox-link \" href=\"../../app/email/email-detail.html\">Bilibili</a>
+              <br class=\"d-none d-xl-block\">
+              <!-- 标签 -->
+              <span id=\"hotValue\" class=\"badge badge-soft-success badge-pill ms-auto\" data-bs-toggle=\"tooltip\" data-bs-placement=\"right\" title=\"热度\">123</span>
+              <span id=\"emoValue\" class=\"badge badge-soft-success badge-pill ms-auto\" data-bs-toggle=\"tooltip\" data-bs-placement=\"right\" title=\"情感\">正面</span>
+              <div class=\"col mt-2 mt-xl-1\">
+                <span id=\"keyWord\" class=\"badge badge bg-primary badge-pill mt-0 ms-auto\">一级关键词</span>
+                <div id=\"label\">
+                  <span class=\"badge bg-warning badge-pill mt-1 ms-auto\">重大舆情</span>
+                  <span class=\"badge bg-danger badge-pill mt-1 ms-auto\">存在预警风险</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+  
+        <!-- 中间部分 -->
+        <div class=\"col\">
+          <!-- 标题 -->
+          <a id=\"url\" class=\"d-block inbox-link\" href=\"#\"><span id=\"title\" class=\"fw-bold\">这个是一个新闻的标题</span></a>
+          <!-- 简介 -->
+          <p id=\"text\" class=\"mb-1\"> 总结的来说， 卡耐基在不经意间这样说过，我们若已接受最坏的，就再没有什么损失。我希望诸位也能好好地体会这句话。 既然如此， 既然如何， 我们一般认为，抓住了问题的关键，其他一切则会迎刃而解。</p>
+          <div id=\"topicList\" class=\"col mt-2\">
+            <span id=\"userName\" class=\"badge rounded-pill badge-soft-warning bg-soft-warning ms-auto text-truncate\" style=\"max-width: 50%;\">新闻媒体名称</span>
+              <span class=\"badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate\" style=\"max-width: 50%;\">#话题话题话题话题话题话题</span>
+              <span class=\"badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate\" style=\"max-width: 50%;\">#话题话题话题</span>
+              <span class=\"badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate\" style=\"max-width: 50%;\">#话题话题话题话题</span>
+
+            <span id=\"pubTime\" class=\" d-md-none ms-auto position-absolute end-0 translate-middle-x badge badge-soft-light\">1.21 12:21</span>
+          </div>
+  
+          <div id=\"picAndVedio\" class=\"col\" >
+            <a class=\"d-inline-flex align-items-center border rounded-pill px-3 py-1 me-2  inbox-link\" href=\"../../../assets/video/beach.mp4\" data-gallery=\"gallery-4\"><img src=\"../../../assets/img/icons/video.svg\" alt=\"\"><span class=\"ms-2\">视频</span></a>
+          </div>
+  
+          
+        </div>
+      </div>
+    </div>
+    <div class=\"col-auto ms-auto d-flex flex-column justify-content-between d-none d-md-block\">
+      <span id=\"pubTime\" class=\"badge badge-soft-light badge-pill  ms-0 me-0\">1.21  12:21</span>
+      <div id=\"status\" class=\"col d-flex flex-column mt-2\">
+          <span class=\"badge badge-soft-warning badge-pill ms-0 me-0 mb-1\">已收藏</span>
+          <span class=\"badge badge-soft-success badge-pill ms-0 me-0 mb-1\" data-bs-toggle=\"tooltip\" data-bs-placement=\"right\" title=\"这是一个话题名&lt;br&gt;&lt;span&gt; 已进行：2天23小时&lt;/span&gt;\" data-bs-html=\"true\">已追踪</span>
+          <span class=\"badge badge-soft-info badge-pill ms-0 me-0 mb-1\" data-bs-toggle=\"tooltip\" data-bs-placement=\"right\" title=\"这是一个议题名\">已加入议题</span>
+      </div>
+  
+    </div>
+  </div>
+
+
+  <!-- 单行转义模板 -->
+<div class=\"row border-bottom border-200 hover-actions-trigger hover-shadow py-2 px-1 mx-0 bg-white dark__bg-dark\" data-href=\"../../app/email/email-detail.html\">    <div class=\"btn-group btn-group-sm z-index-2 hover-actions end-0 me-3\" style=\"width: 10rem;\">      <button class=\"btn btn-light dark__btn-white\" type=\"button\" data-bs-toggle=\"tooltip\" data-bs-placement=\"top\" title=\"\" data-bs-original-title=\"收藏\" aria-label=\"收藏\">        <span class=\"fas fa-star\"></span>      </button>        <button class=\"btn btn-light\" type=\"button\" data-bs-toggle=\"tooltip\" data-bs-placement=\"top\" title=\"\" data-bs-original-title=\"议题\" aria-label=\"议题\">        <span class=\"far fa-folder-open\"></span>       </button>      <button class=\"btn btn-light\" type=\"button\" data-bs-toggle=\"tooltip\" data-bs-placement=\"top\" title=\"\" data-bs-original-title=\"追踪\" aria-label=\"追踪\">        <span class=\"fab fa-hubspot\"></span>      </button>      <button class=\"btn btn-light\" type=\"button\" data-bs-toggle=\"tooltip\" data-bs-placement=\"top\" title=\"\" data-bs-original-title=\"下载\" aria-label=\"下载\">        <span class=\"fas fa-download\"></span>      </button>    </div>      <div class=\"col-auto d-none d-md-block\">      <div class=\"d-flex bg-white dark__bg-dark\">        <div class=\"form-check mb-0 fs-0\">         <!-- 复选框 -->          <input class=\"form-check-input\" type=\"checkbox\" id=\"checkbox-2\" data-bulk-select-row=\"data-bulk-select-row\">        </div><!-- <span class=\"fas text-warning fa-star ms-1\" data-fa-transform=\"down-4\"></span> Font Awesome fontawesome.com -->      </div>    </div>    <div class=\"col col-md-9 col-xxl-10\">      <div class=\"row\">        <div class=\"col-md-4 col-xl-3 col-xxl-2 ps-md-0 mb-1 mb-md-0\">          <div class=\"d-flex position-relative\">            <!-- 媒体 -->            <div class=\"avatar avatar-s\">              <!-- logo -->              <img class=\"rounded-soft\" src=\"../../../assets/img/ico/bilibili.svg\" alt=\"\">            </div>            <!-- 媒体名 -->            <div class=\"flex-1 ms-2\"><a id=\"platform\" class=\"fw-bold inbox-link \" href=\"../../app/email/email-detail.html\">Bilibili</a>              <br class=\"d-none d-xl-block\">              <!-- 标签 -->              <span id=\"hotValue\" class=\"badge badge-soft-success badge-pill ms-auto\" data-bs-toggle=\"tooltip\" data-bs-placement=\"right\" title=\"热度\">123</span>              <span id=\"emoValue\" class=\"badge badge-soft-success badge-pill ms-auto\" data-bs-toggle=\"tooltip\" data-bs-placement=\"right\" title=\"情感\">正面</span>              <div class=\"col mt-2 mt-xl-1\">                <span id=\"keyWord\" class=\"badge badge bg-primary badge-pill mt-0 ms-auto\">一级关键词</span>                <div id=\"label\">                  <span class=\"badge bg-warning badge-pill mt-1 ms-auto\">重大舆情</span>                  <span class=\"badge bg-danger badge-pill mt-1 ms-auto\">存在预警风险</span>                </div>              </div>            </div>          </div>        </div>          <!-- 中间部分 -->        <div class=\"col\">          <!-- 标题 -->          <a id=\"url\" class=\"d-block inbox-link\" href=\"#\"><span id=\"title\" class=\"fw-bold\">这个是一个新闻的标题</span></a>          <!-- 简介 -->          <p id=\"text\" class=\"mb-1\"> 总结的来说， 卡耐基在不经意间这样说过，我们若已接受最坏的，就再没有什么损失。我希望诸位也能好好地体会这句话。 既然如此， 既然如何， 我们一般认为，抓住了问题的关键，其他一切则会迎刃而解。</p>          <div id=\"topicList\" class=\"col mt-2\">            <span id=\"userName\" class=\"badge rounded-pill badge-soft-warning bg-soft-warning ms-auto text-truncate\" style=\"max-width: 50%;\">新闻媒体名称</span>              <span class=\"badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate\" style=\"max-width: 50%;\">#话题话题话题话题话题话题</span>              <span class=\"badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate\" style=\"max-width: 50%;\">#话题话题话题</span>              <span class=\"badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate\" style=\"max-width: 50%;\">#话题话题话题话题</span>            <span id=\"pubTime\" class=\" d-md-none ms-auto position-absolute end-0 translate-middle-x badge badge-soft-light\">1.21 12:21</span>          </div>            <div id=\"picAndVedio\" class=\"col\" >            <a class=\"d-inline-flex align-items-center border rounded-pill px-3 py-1 me-2  inbox-link\" href=\"../../../assets/video/beach.mp4\" data-gallery=\"gallery-4\"><svg t=\"1642989851666\" class=\"icon\" viewBox=\"0 0 1241 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"16670\" width=\"18\" height=\"18\"><path d=\"M193.84646453 62h872.72727276c60.00000029 0 109.09090898 49.09090869 109.09090899 109.09090898v681.81818204c0 60.00000029-49.09090869 109.09090898-109.09090899 109.09090898H193.84646453c-60.00000029 0-109.09090898-49.09090869-109.09090898-109.09090898V171.09090898c0-60.00000029 49.09090869-109.09090898 109.09090898-109.09090898z\" fill=\"#2F77F1\" p-id=\"16671\"></path><path d=\"M84.75555555 225.63636348h1090.90909072v54.54545449H84.75555555v-54.5454545z m673.63636377 340.90909101c9.5454545 5.4545458 15.00000029 16.36363653 15.0000003 27.27272725s-5.4545458 21.81818145-15.0000003 27.27272724L589.30101004 726.09090928c-9.5454545 5.4545458-21.81818145 5.4545458-31.36363594-1e-8-9.5454545-5.4545458-16.36363653-16.36363653-15.00000029-27.27272724V490.18181855c0-10.90909073 5.4545458-21.81818145 15.00000029-27.27272724 9.5454545-5.4545458 21.81818145-5.4545458 31.36363594 0L758.39191932 566.54545449z\" fill=\"#ffffff\" p-id=\"16672\" data-spm-anchor-id=\"a313x.7781069.0.i9\" class=\"selected\"></path></svg><span class=\"ms-2\">视频</span></a>          </div>                    </div>      </div>    </div>    <div class=\"col-auto ms-auto d-flex flex-column justify-content-between d-none d-md-block\">      <span id=\"pubTime\" class=\"badge badge-soft-light badge-pill  ms-0 me-0\">1.21  12:21</span>      <div id=\"status\" class=\"col d-flex flex-column mt-2\">          <span class=\"badge badge-soft-warning badge-pill ms-0 me-0 mb-1\">已收藏</span>          <span class=\"badge badge-soft-success badge-pill ms-0 me-0 mb-1\" data-bs-toggle=\"tooltip\" data-bs-placement=\"right\" title=\"这是一个话题名&lt;br&gt;&lt;span&gt; 已进行：2天23小时&lt;/span&gt;\" data-bs-html=\"true\">已追踪</span>          <span class=\"badge badge-soft-info badge-pill ms-0 me-0 mb-1\" data-bs-toggle=\"tooltip\" data-bs-placement=\"right\" title=\"这是一个议题名\">已加入议题</span>      </div>      </div>  </div>

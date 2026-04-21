@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+	<!-- ===============================================-->
+	<!--    Document Title-->
+	<!-- ===============================================-->
+	<title>小白杨舆情系统</title>
+
+
+
+	<!-- ===============================================-->
+	<!--    Stylesheets-->
+	<!-- ===============================================-->
+</head>
+
+
+<body>
+	<!-- ===============================================-->
+	<!--    Main Content-->
+	<!-- ===============================================-->
+					<!-- 主体 -->
+					<!-- 标题 -->
+					<div class="card mb-3">
+						<div class="col">
+							<div class="card bg-100 shadow-none border">
+								<div class="row gx-0 flex-between-center">
+									<div class="col-sm-auto d-flex align-items-center">
+										<img class="ms-n2 d-none d-lg-block" src="assets/img/illustrations/crm-bar-chart.png"
+											alt="" width="90" />
+										<div>
+											<!-- <h6 class="text-primary fs--1 mb-0">Welcome to </h6> -->
+											<h4 class="text-primary fw-bold mb-0 ms-3 mt-3 ms-lg-0 mt-md-0">重大舆情事件关键词
+
+											</h4>
+										</div>
+										<img class="ms-n4 d-none d-lg-block"
+											src="assets/img/illustrations/crm-line-chart.png" alt=""
+											width="150" />
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="card mb-3 bg-100">
+						<div class="card-body position-relative">
+							<div class="row">
+
+								<div class="col-6">
+									<!-- 新增弹窗 -->
+									<button class="btn btn-falcon-primary position-relative" type="button"
+										data-bs-toggle="modal" data-bs-target="#add-modal" id="addButton">
+										<span class="fas fa-plus me-1" data-fa-transform="shrink-3"></span>新增</button>
+									<div class="modal fade" id="add-modal" tabindex="-1" role="dialog"
+										aria-hidden="true">
+										<div class="modal-dialog modal-dialog-centered" role="document"
+											style="max-width: 500px">
+											<div class="modal-content position-relative">
+												<div class="position-absolute top-0 end-0 mt-2 me-2 z-index-1">
+													<button
+														class="btn-close btn btn-sm btn-circle d-flex flex-center transition-base"
+														data-bs-dismiss="modal" aria-label="Close"></button>
+												</div>
+												<div class="modal-body p-0">
+													<div class="rounded-top-lg py-3 ps-4 pe-6 bg-light">
+														<h4 class="mb-1" id="modalExampleDemoLabel">新增关键词</h4>
+													</div>
+													<div class="p-4 pb-0">
+														<form>
+															<div class="mb-3">
+																<label class="col-form-label"
+																	for="recipient-name">关键词:</label>
+																<input class="form-control" id="keywordText" type="text"
+																	placeholder="关键词" />
+															</div>
+															<div class="mb-3">
+																<label class="col-form-label"
+																	for="message-text">所属单位:</label>
+																<div class="col-auto">
+																	<select class="form-select form-select-sm"
+																		style="height: 40px;" id="unitText">
+																		
+																	</select>
+																</div>
+															</div>
+															<div class="mb-3">
+																<label class="col-form-label"
+																	for="recipient-name">包含关键词:</label>
+																<textarea class="form-control" id="includekeywordText"
+																	type="text" placeholder="多个关键词逗号相隔" /></textarea>
+															</div>
+															<div class="mb-3">
+																<label class="col-form-label"
+																	for="message-text">排除关键词:</label>
+																<textarea class="form-control" id="excludekeywordText"
+																	placeholder="多个关键词逗号相隔"></textarea>
+															</div>
+														</form>
+													</div>
+												</div>
+												<div class="modal-footer">
+													<button class="btn btn-secondary" type="button"
+														data-bs-dismiss="modal">关闭</button>
+													<button class="btn btn-primary" type="button"
+														id="addKeyword">保存</button>
+												</div>
+											</div>
+
+										</div>
+									</div>
+								</div>
+								<div class="col-6">
+									<div class="position-relative">
+										<input class="form-control" id="" type="" placeholder="搜索关键词">
+									</div>
+
+								</div>
+
+
+							</div>
+						</div>
+						<div class="row">
+							<div class="col">
+								<div class="card h-lg-100 overflow-hidden">
+									<div class="card-body p-0" data-list='{"valueNames":["keyword"]}'>
+										<div class="table-responsive scrollbar">
+											<table class="table table-striped overflow-hidden mb-0 fs--1 border-200"
+												id="bigEventTable">
+												<tbody>
+												</tbody>
+												
+											</table>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+
+					<!-- 显示关键词 -->
+
+					<!--修改弹窗-->
+					<div class="modal fade" id="mymodal-link1" tabindex="-1" role="dialog" aria-hidden="true">
+						<div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 500px">
+							<div class="modal-content position-relative">
+								<div class="position-absolute top-0 end-0 mt-2 me-2 z-index-1">
+									<button class="btn-close btn btn-sm btn-circle d-flex flex-center transition-base"
+										data-bs-dismiss="modal" aria-label="Close"></button>
+								</div>
+								<div class="modal-body p-0">
+									<div class="rounded-top-lg py-3 ps-4 pe-6 bg-light">
+										<h4 class="mb-1" id="modalExampleDemoLabel">修改</h4>
+									</div>
+									<div class="p-4 pb-0">
+										<form>
+											<div class="mb-3">
+												<label class="col-form-label" for="recipient-name">关键词:</label>
+												<input class="form-control" type="text" id="updateKeyword" />
+											</div>
+											<div class="mb-3">
+												<label class="col-form-label" for="message-text">所属单位:</label>
+												<div class="col-auto">
+													<select class="form-select form-select-sm" style="height: 40px;"
+														id="updateUnit">
+														
+													</select>
+												</div>
+											</div>
+											<div class="mb-3">
+												<label class="col-form-label" for="recipient-name">包含关键词:</label>
+												<textarea class="form-control" type="text" placeholder="多个关键词逗号相隔"
+													id="updateIncludeKeywords" /></textarea>
+											</div>
+											<div class="mb-3">
+												<label class="col-form-label" for="message-text">排除关键词:</label>
+												<textarea class="form-control" id="updateExcludeKeywords"
+													placeholder="多个关键词逗号相隔"></textarea>
+											</div>
+										</form>
+									</div>
+								</div>
+								<div class="modal-footer">
+									<button class="btn btn-secondary" type="button" data-bs-dismiss="modal">关闭</button>
+									<button class="btn btn-primary" type="button" id="updateSave">保存 </button>
+								</div>
+							</div>
+						</div>
+					</div>
+					<!--删除弹框-->
+					<div class="modal fade" id="mymodal-link2" tabindex="-1" aria-labelledby="exampleModalLabel"
+						aria-hidden="true">
+						<div class="modal-dialog modal-dialog-centered">
+							<div class="modal-content">
+
+								<div class="modal-body">
+									是否要删除？
+								</div>
+								<div class="modal-footer">
+									<button type="button" class="btn btn-secondary" id="deleteKeyword">是</button>
+									<button type="button" class="btn btn-primary" data-bs-dismiss="modal">否</button>
+								</div>
+							</div>
+						</div>
+					</div>
+	<!-- ===============================================-->
+	<!--    End of Main Content-->
+	<!-- ===============================================-->
+
+
+	<!-- ===============================================-->
+	<!--    JavaScripts-->
+	<!-- ===============================================-->
+	<div class="outscript1">
+		<script src="assets/moreFunction/js/bigEventKewords.js"></script>
+	</div>
+</body>
+
+</html>

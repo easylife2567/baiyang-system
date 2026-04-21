@@ -1,0 +1,276 @@
+<div class="card mb-2 h-100 ">
+  <div class="row align-items-center border-bottom pb-2">
+      <div class="col-sm-auto d-flex align-items-center">
+          <img class="ms-n2 d-none d-lg-block" src="assets/img/illustrations/crm-bar-chart.png" alt="" width="90" />
+          <div>
+              <!-- <h6 class="text-primary fs--1 mb-0">Welcome to </h6> -->
+              <h4 id="search_mod_title" class="text-primary fw-bold mb-0 ms-3 mt-3 ms-lg-0 mt-md-0">舆情搜索
+              </h4>
+          </div>
+          <img class="ms-n4 d-none d-lg-block" src="assets/img/illustrations/crm-line-chart.png" alt=""
+              width="150" />
+      </div>
+  </div>
+  <div id="searchCardBody" class="card-body" style="margin-top: 0px">
+      <!-- 在下方放入内容 -->
+      <!-- 关键词搜索 -->
+      <div class="row align-items-center mb-3 mt-2">
+          <div class="col-md-2 col-lg-1">
+              <label class="form-label fw-bold mb-0" for="">关键词</label>
+          </div>
+          <!-- 搜索关键词、议题、话题 -->
+          <div class="col-md-10 col-lg-11">
+              <div class="row g-2">
+                  <div class="col-lg-4">
+                      <div class="input-group">
+                          <input  class="form-control shadow-none" id="keywordsOne" type="" placeholder="请输入关键词1" />
+                      </div>
+                  </div>
+                  <div class="col-lg-4">
+                      <div class="input-group">
+                          <input class="form-control shadow-none" id="keywordsTwo" type="" placeholder="请输入关键词2" />
+                      </div>
+                  </div>
+                  <div class="col-lg-3">
+                      <button id="searchButton" class="btn btn-primary w-100 shadow-none" type="button">
+                          <span class="fas fa-search me-1"></span>搜索
+                      </button>
+                  </div>
+              </div>
+          </div>
+      </div>
+
+      <!-- 媒体选择 -->
+      <div class="row align-items-center mb-3">
+          <div class="col-md-2 col-lg-1"><label class="form-label fw-bold mb-0" for="organizerMultiple">媒体分类</label></div>
+          <div class="col-md-10 col-lg-11">
+              <select class="form-select js-choice border-0 shadow-none" id="organizerMultiple" multiple="multiple" size="2"
+                  name="organizerMultiple"
+                  data-options='{"removeItemButton":true,"placeholder":true,"shouldSort":false}'>
+                  <option value="">请选择媒体...</option>
+                  <option selected="true">微博</option>
+                  <option selected="true">百度全网</option>
+                  <option selected="true">百度新闻</option>
+                  <option selected="true">百家号</option>
+                  <option selected="true">知乎</option>
+                  <option selected="true">今日头条</option>
+                  <option selected="true">微信</option>
+                  <option selected="true">抖音</option>
+                  <option selected="true">快手</option>
+                  <option selected="true">贴吧</option>
+                  <option selected="true">豆瓣</option>
+                  <option selected="true">B站</option>
+                  <option selected="true">谷歌全网</option>
+                  <option selected="true">谷歌新闻</option>
+                  <option selected="true">Facebook</option>
+                  <option selected="true">Youtube</option>
+                  <option selected="true">Twitter</option>
+              </select>
+          </div>
+      </div>
+
+      <!-- url搜索 -->
+      <div class="row align-items-center mb-3">
+          <div class="col-md-2 col-lg-1"><label class="form-label fw-bold mb-0">url搜索</label></div>
+          <div class="col-md-10 col-lg-11">
+              <input class="form-control shadow-none" id="searchUrl" type="" placeholder="请输入url地址，例如：http://www.people.com.cn/" />
+          </div>
+      </div>
+
+      <!-- 日期选择 -->
+      <div class="row align-items-center mb-3">
+          <div class="col-md-2 col-lg-1">
+              <label class="form-label fw-bold mb-0" for="">时间范围</label>
+          </div>
+          <div class="col-md-10 col-lg-11">
+              <div class="row align-items-center g-3">
+                  <div id="timeRangeRadioOptions" class="col-auto">
+                      <div class="form-check form-check-inline mb-0">
+                          <input class="form-check-input" id="timeRange24h" type="radio" name="inlineRadioOptions" value="option1" />
+                          <label class="form-check-label" for="timeRange24h">24小时</label>
+                      </div>
+                      <div class="form-check form-check-inline mb-0">
+                          <input class="form-check-input" id="timeRange7d" type="radio" name="inlineRadioOptions" value="option2" checked="checked"/>
+                          <label class="form-check-label" for="timeRange7d">7天</label>
+                      </div>
+                      <div class="form-check form-check-inline mb-0">
+                          <input class="form-check-input" id="timeRange15d" type="radio" name="inlineRadioOptions" value="option3"/>
+                          <label class="form-check-label" for="timeRange15d">15天</label>
+                      </div>
+                      <div class="form-check form-check-inline mb-0">
+                          <input class="form-check-input" id="timeRange30d" type="radio" name="inlineRadioOptions" value="option4" />
+                          <label class="form-check-label" for="timeRange30d">30天</label>
+                      </div>
+                  </div>
+                  <div class="col-auto d-flex align-items-center">
+                        <input class="form-control datetimepicker shadow-none" id="searchStartDateTime" type="text" placeholder="开始时间" />
+                        <span class="mx-2 text-500">to</span>
+                        <input class="form-control datetimepicker shadow-none" id="searchEndDateTime" type="text" placeholder="结束时间" />
+                  </div>
+              </div>
+          </div>
+      </div>
+
+      <!-- 搜素范围 -->
+      <div class="row align-items-center mb-3">
+          <div class="col-md-2 col-lg-1">
+              <label class="form-label fw-bold mb-0" for="">搜素范围</label>
+          </div>
+          <div class="col-md-10 col-lg-11">
+              <div id="searchTypeRadioOptions" class="d-flex">
+                  <div class="form-check form-check-inline mb-0">
+                      <input class="form-check-input" id="titleRadio" type="radio" name="searchTypeRadioOptions" value="option1" />
+                      <label class="form-check-label" for="titleRadio">标题</label>
+                  </div>
+                  <div class="form-check form-check-inline mb-0">
+                      <input class="form-check-input" id="textRadio" type="radio" name="searchTypeRadioOptions" value="option2" />
+                      <label class="form-check-label" for="textRadio">正文</label>
+                  </div>
+                  <div class="form-check form-check-inline mb-0">
+                      <input class="form-check-input" id="titleAndTextRadio" type="radio" name="searchTypeRadioOptions"  value="option3" checked="checked"/>
+                      <label class="form-check-label" for="titleAndTextRadio">全部</label>
+                  </div>
+              </div>
+          </div>
+      </div>
+
+      <!-- 情感选择 -->
+      <div class="row align-items-center mb-3">
+          <div class="col-md-2 col-lg-1">
+              <label class="form-label fw-bold mb-0" for="">情感分类</label>
+          </div>
+          <div class="col-md-10 col-lg-11">
+              <div id="emoRadioOptions" class="d-flex">
+                  <div class="form-check form-check-inline mb-0">
+                      <input class="form-check-input" id="emoPos" type="radio" name="emoRadioOptions" value="option1" />
+                      <label class="form-check-label" for="emoPos">正面</label>
+                  </div>
+                  <div class="form-check form-check-inline mb-0">
+                      <input class="form-check-input" id="emoNeu" type="radio" name="emoRadioOptions" value="option2" />
+                      <label class="form-check-label" for="emoNeu">中立</label>
+                  </div>
+                  <div class="form-check form-check-inline mb-0">
+                      <input class="form-check-input" id="emoNeg" type="radio" name="emoRadioOptions" value="option3" />
+                      <label class="form-check-label" for="emoNeg">负面</label>
+                  </div>
+                  <div class="form-check form-check-inline mb-0">
+                      <input class="form-check-input" id="emoAll" type="radio" name="emoRadioOptions" value="option4" checked="checked"/>
+                      <label class="form-check-label" for="emoAll">全部</label>
+                  </div>
+              </div>
+          </div>
+      </div>
+
+
+      <!-- 更多筛选 -->
+      <div class="collapse" id="collapseExample">
+          <hr />
+
+          <div class="row align-items-center mb-2">
+              <div class="col-md-2 col-lg-1">
+                  <label class="form-label fw-bold mb-0" for="">更多筛选</label>
+              </div>
+              <div class="col-md-10 col-lg-11">
+                  <div class="d-flex">
+                      <div class="form-check form-check-inline mb-0">
+                          <input class="form-check-input" id="inlineCheckbox1" type="checkbox" value="option1" checked="" />
+                          <label class="form-check-label" for="inlineCheckbox1">收藏</label>
+                      </div>
+                      <div class="form-check form-check-inline mb-0">
+                          <input class="form-check-input" id="inlineCheckbox2" type="checkbox" value="option2" checked="" />
+                          <label class="form-check-label" for="inlineCheckbox2">追踪</label>
+                      </div>
+                      <div class="form-check form-check-inline mb-0">
+                          <input class="form-check-input" id="inlineCheckbox3" type="checkbox" value="option3" checked="" />
+                          <label class="form-check-label" for="inlineCheckbox3">议题</label>
+                      </div>
+                      <div class="form-check form-check-inline mb-0">
+                          <input class="form-check-input" id="inlineCheckbox4" type="checkbox" value="option4" checked="" />
+                          <label class="form-check-label" for="inlineCheckbox4">重大舆情</label>
+                      </div>
+                      <div class="form-check form-check-inline mb-0">
+                          <input class="form-check-input" id="inlineCheckbox5" type="checkbox" value="option5" checked="" />
+                          <label class="form-check-label" for="inlineCheckbox5">预警舆情</label>
+                      </div>
+                      <div class="form-check form-check-inline mb-0">
+                          <input class="form-check-input" id="inlineCheckbox6" type="checkbox" value="option6" checked="" />
+                          <label class="form-check-label" for="inlineCheckbox6">无风险</label>
+                      </div>
+                      <div class="form-check form-check-inline mb-0">
+                          <input class="form-check-input" id="inlineCheckbox7" type="checkbox" value="option7" checked="" />
+                          <label class="form-check-label" for="inlineCheckbox7">存在风险</label>
+                      </div>
+                  </div>
+              </div>
+          </div>
+
+          <div class="row g-0 mb-2">
+              <div class="col-md-2 col-lg-1 mt-1">
+                  <label class="form-label" for="">发布源</label>
+              </div>
+              <div class="col-lg-11 row g-0">
+                  <div class="col-lg-auto mt-1">
+                      <div class="col-auto pe-0 form-check form-check-inline">
+                          <input class="form-check-input" id="inlineCheckbox1" type="checkbox" value="option1"
+                              checked="" />
+                          <label class="form-check-label" for="inlineCheckbox1">官方媒体</label>
+                      </div>
+                      <div class="col-auto pe-0 form-check form-check-inline">
+                          <input class="form-check-input" id="inlineCheckbox2" type="checkbox" value="option2"
+                              checked="" />
+                          <label class="form-check-label" for="inlineCheckbox2">自媒体</label>
+                      </div>
+                      <div class="col-auto pe-0 form-check form-check-inline">
+                          <input class="form-check-input" id="inlineCheckbox3" type="checkbox" value="option3"
+                              checked="" />
+                          <label class="form-check-label" for="inlineCheckbox3">个人账号</label>
+                      </div>
+                  </div>
+              </div>
+          </div>
+
+          <div class="row g-0 mb-2">
+              <div class="col-md-2 col-lg-1 mt-1">
+                  <label class="form-label" for="">每页条数</label>
+              </div>
+              <div class="col-lg-11 row g-0">
+                  <div class="col-md-8 d-flex order-1 order-md-0">
+                      <div>
+                          <div class="input-group input-group-sm flex-nowrap" data-quantity="data-quantity">
+                              <button class="btn btn-sm btn-outline-secondary border-300 px-2" data-type="minus">
+                                  <font style="vertical-align: inherit;">
+                                      <font style="vertical-align: inherit;">-</font>
+                                  </font>
+                              </button>
+                              <input id="PageNewsNum" class="form-control text-center px-2 input-spin-none" type="number" min="10"
+                                  max="30" value="10" aria-label="每页条数" style="width: 50px">
+                              <button class="btn btn-sm btn-outline-secondary border-300 px-2" data-type="plus">
+                                  <font style="vertical-align: inherit;">
+                                      <font style="vertical-align: inherit;">+</font>
+                                  </font>
+                              </button>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+
+          </div>
+
+      </div>
+      <p>
+      <div class="position-relative p-0">
+          <button class="btn btn-falcon-default ms-sm-2 ms-lg-0 mt-2" type="button" data-bs-toggle="collapse"
+              data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+              <span class="fas fa-list me-1" data-fa-transform="shrink-3"></span>
+              更多选项
+          </button>
+          <button class="btn btn-falcon-default ms-sm-2 mt-2 position-absolute top-50 end-0 translate-middle-y" type="button" onclick="location.reload()"> <span
+                  class="fas fa-redo me-1" data-fa-transform="shrink-3"></span>重置
+          </button>
+
+      </div>
+
+      </p>
+
+  </div>
+</div>

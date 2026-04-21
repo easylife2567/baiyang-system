@@ -1,0 +1,204 @@
+/* SaaS Dashboard Enhancements */
+.card-saas {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out !important;
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+    border-radius: 0.75rem !important;
+    overflow: hidden;
+}
+
+[data-bs-theme="dark"] .card-saas {
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    background-color: rgba(255, 255, 255, 0.02) !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+.card-saas:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08) !important;
+    z-index: 10;
+}
+
+[data-bs-theme="dark"] .card-saas:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.3) !important;
+}
+
+.saas-icon-box {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background-color: rgba(var(--falcon-primary-rgb), 0.1) !important;
+    color: var(--falcon-primary) !important;
+    font-size: 1.25rem;
+}
+
+.saas-icon-box-success {
+    background-color: rgba(var(--falcon-success-rgb), 0.1) !important;
+    color: var(--falcon-success) !important;
+}
+
+.saas-icon-box-danger {
+    background-color: rgba(var(--falcon-danger-rgb), 0.1) !important;
+    color: var(--falcon-danger) !important;
+}
+
+.saas-icon-box-info {
+    background-color: rgba(var(--falcon-info-rgb), 0.1) !important;
+    color: var(--falcon-info) !important;
+}
+
+.saas-icon-box-warning {
+    background-color: rgba(var(--falcon-warning-rgb), 0.1) !important;
+    color: var(--falcon-warning) !important;
+}
+
+/* Make headers cleaner */
+.card-saas .card-header {
+    background-color: transparent !important;
+    border-bottom: 1px dashed rgba(0, 0, 0, 0.08) !important;
+    padding-top: 1rem !important;
+    padding-bottom: 0.5rem !important;
+}
+
+[data-bs-theme="dark"] .card-saas .card-header {
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Metric text */
+.metric-value {
+    font-size: 1.75rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.5px !important;
+}
+
+/* Adjust timeline style to match SaaS */
+.saas-timeline {
+    padding-left: 0;
+    list-style: none;
+}
+
+/* Fix ECharts overflow in flex and grid containers */
+[class^="echart-"], [class*=" echart-"], #overviewMap, #mediaClassify {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+}
+
+[class^="echart-"] > div:first-child, 
+[class*=" echart-"] > div:first-child {
+    max-width: 100% !important;
+}
+
+/* --- Modern SaaS Filters & Controls --- */
+.saas-search-bar {
+    background: var(--falcon-100);
+    border: 1px solid var(--falcon-200);
+    border-radius: 2rem;
+    padding: 0.25rem 0.5rem;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+.saas-search-bar:focus-within {
+    background: #fff;
+    border-color: var(--falcon-primary);
+    box-shadow: 0 0 0 0.25rem rgba(var(--falcon-primary-rgb), 0.15);
+}
+[data-bs-theme="dark"] .saas-search-bar {
+    background: var(--falcon-900);
+    border-color: var(--falcon-700);
+}
+[data-bs-theme="dark"] .saas-search-bar:focus-within {
+    background: var(--falcon-1000);
+}
+.saas-search-bar select,
+.saas-search-bar input {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+.saas-search-bar .divider {
+    width: 1px;
+    height: 20px;
+    background: var(--falcon-300);
+    margin: 0 0.5rem;
+}
+
+/* SaaS Toggle Pills */
+.saas-toggle-group {
+    background: var(--falcon-100);
+    border-radius: 2rem;
+    padding: 0.25rem;
+    display: inline-flex;
+    align-items: center;
+}
+[data-bs-theme="dark"] .saas-toggle-group {
+    background: var(--falcon-900);
+}
+.saas-toggle-btn {
+    border-radius: 2rem;
+    padding: 0.35rem 1.25rem;
+    color: var(--falcon-600);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    background: transparent;
+    user-select: none;
+    text-decoration: none;
+    display: inline-block;
+}
+.saas-toggle-btn:hover {
+    color: var(--falcon-900);
+}
+.saas-toggle-btn.active {
+    background: #fff;
+    color: var(--falcon-primary);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+[data-bs-theme="dark"] .saas-toggle-btn.active {
+    background: var(--falcon-800);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* SaaS Media Chips */
+.saas-chip-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.saas-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.85rem;
+    background: var(--falcon-100);
+    border: 1px solid var(--falcon-200);
+    border-radius: 2rem;
+    color: var(--falcon-700);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+.saas-chip:hover {
+    background: var(--falcon-200);
+    transform: translateY(-1px);
+}
+.saas-chip.active {
+    background: rgba(var(--falcon-primary-rgb), 0.1);
+    border-color: var(--falcon-primary);
+    color: var(--falcon-primary);
+}
+[data-bs-theme="dark"] .saas-chip {
+    background: var(--falcon-900);
+    border-color: var(--falcon-800);
+    color: var(--falcon-400);
+}
+[data-bs-theme="dark"] .saas-chip.active {
+    background: rgba(var(--falcon-primary-rgb), 0.15);
+    border-color: var(--falcon-primary);
+}
+

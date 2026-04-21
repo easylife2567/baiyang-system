@@ -1,0 +1,92 @@
+/* SaaS Dashboard Enhancements */
+.card-saas {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out !important;
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+    border-radius: 0.75rem !important;
+    overflow: hidden;
+}
+
+[data-bs-theme="dark"] .card-saas {
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    background-color: rgba(255, 255, 255, 0.02) !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+.card-saas:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08) !important;
+    z-index: 10;
+}
+
+[data-bs-theme="dark"] .card-saas:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.3) !important;
+}
+
+.saas-icon-box {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background-color: rgba(var(--falcon-primary-rgb), 0.1) !important;
+    color: var(--falcon-primary) !important;
+    font-size: 1.25rem;
+}
+
+.saas-icon-box-success {
+    background-color: rgba(var(--falcon-success-rgb), 0.1) !important;
+    color: var(--falcon-success) !important;
+}
+
+.saas-icon-box-danger {
+    background-color: rgba(var(--falcon-danger-rgb), 0.1) !important;
+    color: var(--falcon-danger) !important;
+}
+
+.saas-icon-box-info {
+    background-color: rgba(var(--falcon-info-rgb), 0.1) !important;
+    color: var(--falcon-info) !important;
+}
+
+.saas-icon-box-warning {
+    background-color: rgba(var(--falcon-warning-rgb), 0.1) !important;
+    color: var(--falcon-warning) !important;
+}
+
+/* Make headers cleaner */
+.card-saas .card-header {
+    background-color: transparent !important;
+    border-bottom: 1px dashed rgba(0, 0, 0, 0.08) !important;
+    padding-top: 1rem !important;
+    padding-bottom: 0.5rem !important;
+}
+
+[data-bs-theme="dark"] .card-saas .card-header {
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Metric text */
+.metric-value {
+    font-size: 1.75rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.5px !important;
+}
+
+/* Adjust timeline style to match SaaS */
+.saas-timeline {
+    padding-left: 0;
+    list-style: none;
+}
+
+/* Fix ECharts overflow in flex and grid containers */
+[class^="echart-"], [class*=" echart-"], #overviewMap, #mediaClassify {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+}
+
+[class^="echart-"] > div:first-child, 
+[class*=" echart-"] > div:first-child {
+    max-width: 100% !important;
+}

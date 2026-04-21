@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+  <!-- ===============================================-->
+  <!--    Document Title-->
+  <!-- ===============================================-->
+  <title>白杨舆情系统</title>
+
+
+  <!-- ===============================================-->
+  <!--    Favicons-->
+  <!-- ===============================================-->
+  <!-- <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicons/favicon-16x16.png">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicons/favicon.ico"> -->
+  <link rel="manifest" href="assets/img/favicons/manifest.json">
+  <!-- <meta name="msapplication-TileImage" content="assets/img/favicons/mstile-150x150.png"> -->
+  <meta name="theme-color" content="#ffffff">
+  <script src="assets/js/config.js"></script>
+  <script src="vendors/overlayscrollbars/OverlayScrollbars.min.js"></script>
+  <script src="assets/js/echarts.js"></script>
+
+
+  <!-- ===============================================-->
+  <!--    Stylesheets-->
+  <!-- ===============================================-->
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link
+    href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,500,600,700%7cPoppins:300,400,500,600,700,800,900&amp;display=swap"
+    rel="stylesheet">
+  <link href="vendors/overlayscrollbars/OverlayScrollbars.min.css" rel="stylesheet">
+
+  <link href="assets/css/theme.min.css" rel="stylesheet" id="style-default">
+  <link href="assets/css/user-rtl.min.css" rel="stylesheet" id="user-style-rtl">
+  <link href="assets/css/user.min.css" rel="stylesheet" id="user-style-default">
+  <link href="vendors/choices/choices.min.css" rel="stylesheet" />
+  <link href="vendors/flatpickr/flatpickr.min.css" rel="stylesheet" />
+
+  <script>
+    var isRTL = JSON.parse(localStorage.getItem('isRTL'));
+    if (isRTL) {
+      var linkDefault = document.getElementById('style-default');
+      var userLinkDefault = document.getElementById('user-style-default');
+      linkDefault.setAttribute('disabled', true);
+      userLinkDefault.setAttribute('disabled', true);
+      document.querySelector('html').setAttribute('dir', 'rtl');
+    } else {
+      var linkRTL = document.getElementById('style-rtl');
+      var userLinkRTL = document.getElementById('user-style-rtl');
+      linkRTL.setAttribute('disabled', true);
+      userLinkRTL.setAttribute('disabled', true);
+    }
+  </script>
+</head>
+
+
+<body>
+  <!-- ===============================================-->
+  <!--    Main Content-->
+  <!-- ===============================================-->
+        <!-- 主体 -->
+
+
+        <!-- 下 -->
+        <!-- 检索 -->
+        <div class="card mb-3">
+          <div class="card h-100">
+            <!-- <div class="card-header bg-light py-2" style="height: 40px;">
+
+              <h3 class="mb-0">复用模块</h3>
+
+            </div> -->
+            <div class="card-header p-0">
+              <div class="row gx-0 flex-between-center">
+                <div class="col-sm-auto d-flex align-items-center">
+                  <img class="ms-n2 d-none d-lg-block" src="assets/img/illustrations/crm-bar-chart.png" alt="" width="90" />
+                  <div>
+                    <!-- <h6 class="text-primary fs--1 mb-0">Welcome to </h6> -->
+                    <h4 class="text-primary fw-bold mb-0 ms-3 mt-3 ms-lg-0 mt-md-0">关键词趋势分析
+                        
+                    </h4>
+                  </div>
+                  <img class="ms-n4 d-none d-lg-block" src="assets/img/illustrations/crm-line-chart.png" alt="" width="150" />
+                </div>
+              </div>
+            </div>
+            <div class="card-body pt-0">
+
+
+              <!-- 在下方放入内容 -->
+              <!-- 关键词搜索 -->
+              <div class="row g-0 mb-2">
+                <div class="col-md-2 col-lg-1 mt-1">
+                  <label class="form-label" for="">关键词</label>
+                </div>
+                <!-- 搜索关键词、议题、话题 -->
+                <div class="col-lg-11">
+                  <div class="input-group">
+                    <select class="form-select " aria-label=".form-select-sm example">
+                      <option selected>搜索范围</option>
+                      <option value="1">标题</option>
+                      <option value="2">全文</option>
+                      <option value="3">议题</option>
+                      <option value="3">话题</option>
+                    </select>
+                    <select class="form-select " aria-label=".form-select-sm example">
+                      <option selected>一级关键词</option>
+                      <option value="1">全部</option>
+                      <option value="2">高教</option>
+                      <option value="3">民族</option>
+                    </select>
+                    <input class="form-control" id="" type="" placeholder="输入关键词" />
+                  </div>
+
+                </div>
+
+              </div>
+
+
+
+
+              <!-- 日期选择 -->
+              <div class="row g-0 mb-0">
+                <div class="col-md-2 col-lg-1 mt-1">
+
+                  <label class="form-label" for="">时间范围</label>
+                </div>
+                <div class="col-lg-11  row g-0">
+                  <div class="col-lg-5 mt-1">
+                    <div class="col-3 pe-0 form-check form-check-inline me-xxl-6">
+                      <input class="form-check-input" id="inlineRadio1" type="radio" name="inlineRadioOptions"
+                        value="option1" />
+                      <label class="form-check-label" for="inlineRadio1">24小时</label>
+                    </div>
+                    <div class="col-3 pe-0 form-check form-check-inline me-xxl-6">
+                      <input class="form-check-input" id="inlineRadio2" type="radio" name="inlineRadioOptions"
+                        value="option2" />
+                      <label class="form-check-label" for="inlineRadio2">7天</label>
+                    </div>
+                    <div class="col-3 pe-0 form-check form-check-inline me-xxl-6">
+                      <input class="form-check-input" id="inlineRadio3" type="radio" name="inlineRadioOptions"
+                        value="option3" />
+                      <label class="form-check-label" for="inlineRadio3">30天</label>
+                    </div>
+                  </div>
+                  <div class="col-lg-7">
+                    <input class="form-control datetimepicker" id="timepicker2" type="text"
+                      placeholder="自定义时间：年/月/日 到 年/月/日"
+                      data-options='{"mode":"range","dateFormat":"y/m/d","disableMobile":true}' />
+                  </div>
+                </div>
+
+
+              </div>
+
+              <!-- 情感选择 -->
+              <div class="row g-0 mb-2">
+                <div class="col-md-2 col-lg-1 mt-1">
+
+                  <label class="form-label" for="">情感分类</label>
+                </div>
+                <div class="col-lg-11 row g-0">
+                  <div class="col-lg-5 mt-1">
+                    <div class="col-3 pe-0 form-check form-check-inline">
+                      <input class="form-check-input" id="inlineCheckbox1" type="checkbox" value="option1" />
+                      <label class="form-check-label" for="inlineCheckbox1">正面</label>
+                    </div>
+                    <div class="col-3 pe-0 form-check form-check-inline">
+                      <input class="form-check-input" id="inlineCheckbox2" type="checkbox" value="option2" />
+                      <label class="form-check-label" for="inlineCheckbox2">中立</label>
+                    </div>
+                    <div class="col-3 pe-0 form-check form-check-inline">
+                      <input class="form-check-input" id="inlineCheckbox3" type="checkbox" value="option3" />
+                      <label class="form-check-label" for="inlineCheckbox3">负面</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+
+
+
+              <p>
+                <div class="position-relative p-0">
+
+                <button class="btn btn-falcon-default ms-sm-2 mt-2" type="button" onclick="location.reload()"> <span class="fas fa-redo me-1"
+                    data-fa-transform="shrink-3"></span>重置
+                </button>
+                <button class="btn btn-falcon-primary ms-sm-2 mt-2 rounded-1 position-absolute top-50 end-0 translate-middle-y" type="button"> <span class="fas fa-check me-1"
+                    data-fa-transform="shrink-3"></span>搜索
+                </button>
+                </div>
+
+              </p>
+
+            </div>
+          </div>
+        </div>
+        
+        <!-- 折线图1 -->
+        <div class="col-xxl-12">
+          <div class="card h-100 mb-3">
+            <div class="card-header d-flex flex-between-center py-2">
+              <!-- <h6 class="mb-0">数据汇总</h6> -->
+                            <!-- 媒体选择 -->
+                            
+                <div class="col-md-4 col-lg-2">
+                  <select class="form-select js-choice" id="organizerSingle" size="1" name="organizerSingle" data-options='{"removeItemButton":true,"placeholder":true}'>
+                    
+                    <option selected="true">微博</option>
+                    <option >百度全网</option>
+                    <option >百度新闻</option>
+                    <option >百家号</option>
+                    <option >知乎</option>
+                    <option >今日头条</option>
+                    <option >微信</option>
+                    <option >bilibli</option>
+                    <option >抖音</option>
+                    <option >快手</option>
+                    <option >小红书</option>
+                    <option >百度貼吧</option>
+                    <option >豆瓣</option>
+                    <option>谷歌全网</option>
+                    <option>谷歌新闻</option>
+                  </select>
+                </div>
+                            
+              <div class="col-auto">
+                <a class="btn btn-falcon-primary btn-sm" href="app/email/compose.html"><span class="fas fa-download me-1" data-fa-transform="shrink-3"></span>下载</a>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <div id="data summary" style="width:100%;height:300px;"></div>
+                <script type="text/javascript">
+                  // 基于准备好的dom，初始化echarts实例
+                  var myChart = echarts.init(document.getElementById('data summary'));
+
+                  // 指定图表的配置项和数据
+                  option = {
+                    grid:{
+                      x:80,
+                      y:20,
+                    },
+                  tooltip: {
+                    trigger: 'axis',
+                    axisPointer: {
+                      animation: false
+                    }
+                  },
+                  legend: {
+                    left: 'center',
+                    bottom: 'bottom',
+                    type:'scroll',
+                  },
+                  xAxis: {
+                    type: 'category',
+                    data: ['01-10', '01-11', '01-12', '01-13', '01-14', '01-15', '01-16']
+                  },
+                  yAxis: {
+                    type: 'value'
+                  },
+                  series: [
+                    {
+                      name: '频次',
+                      data: [105433, 185624, 92647, 125366, 256341, 145233, 135624],
+                      type: 'line',
+                      smooth: true
+                    },
+                    {
+                      name: '文本数',
+                      data: [5453, 18546, 9247, 14266, 24341, 52833, 6824],
+                      type: 'line',
+                      smooth: true
+                    },
+  
+                  ]
+                };
+                  // 使用刚指定的配置项和数据显示图表。
+                  myChart.setOption(option);
+                  window.addEventListener("resize", function () {
+                      myChart.resize();
+                  });
+                </script>
+            </div>
+          </div>
+        </div>
+
+        <!-- 折线图2 -->
+        <div class="row g-0">
+          <!-- 折线图2-1 -->
+          <div class="col-lg-6 pe-lg-2 mb-3">
+            <div class="card h-lg-100 overflow-hidden">
+              <div class="card-header bg-light">
+                <div class="row align-items-center">
+                  <div class="col">
+                    <h6 class="mb-0">情感属性</h6>
+                  </div>
+                  <div class="col-auto">
+                    <a class="btn btn-falcon-primary btn-sm" href="app/email/compose.html"><span class="fas fa-download me-1" data-fa-transform="shrink-3"></span>下载</a>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body p-0">
+                <div id="emotional attribute" style="width:100%;height:300px;"></div>
+                  <script type="text/javascript">
+                    // 基于准备好的dom，初始化echarts实例
+                    var myChart = echarts.init(document.getElementById('emotional attribute'));
+  
+                    // 指定图表的配置项和数据
+                    option = {
+                    grid:{
+                      x:80,
+                      y:20,
+                    },
+                    tooltip: {
+                      trigger: 'axis',
+                      axisPointer: {
+                        animation: false
+                      }
+                    },
+                    legend: {
+                      left:'center',
+                      bottom:'bottom'
+                    },
+                    xAxis: {
+                      type: 'category',
+                      data: ['01-10', '01-11', '01-12', '01-13', '01-14', '01-15', '01-16']
+                    },
+                    yAxis: {
+                      type: 'value'
+                    },
+                    series: [
+                      {
+                        name: '正面',
+                        data: [10433, 7624, 13647, 10366, 8641, 11533, 9624],
+                        type: 'line',
+                        smooth: true
+                      },
+                      {
+                        name: '中性',
+                        data: [105433, 185624, 92647, 125366, 256341, 145233, 135624],
+                        type: 'line',
+                        smooth: true
+                      },
+                      {
+                        name: '负面',
+                        data: [5433, 8624, 2647, 2366, 5641, 4533, 5624],
+                        type: 'line',
+                        smooth: true
+                      },
+                    ]
+                  };
+                    // 使用刚指定的配置项和数据显示图表。
+                    myChart.setOption(option);
+                    window.addEventListener("resize", function () {
+                        myChart.resize();
+                    });
+                  </script>
+              </div>
+              
+            </div>
+          </div>
+          <!-- 折线图2-2 -->
+          <div class="col-lg-6 ps-lg-2 mb-3">
+            <div class="card h-lg-100">
+              <div class="card-header">
+                <div class="row flex-between-center">
+                  <div class="col-auto">
+                    <h6 class="mb-0">情绪走势</h6>
+                  </div>
+                  <div class="col-auto">
+                    <a class="btn btn-falcon-primary btn-sm" href="app/email/compose.html"><span class="fas fa-download me-1" data-fa-transform="shrink-3"></span>下载</a>
+                  </div>
+                  
+                </div>
+              </div>
+              <div class="card-body h-100 p-0">
+                <div class="card-body p-0">
+                  <div id="emotional trend" style="width:100%;height:300px;"></div>
+                    <script type="text/javascript">
+                      // 基于准备好的dom，初始化echarts实例
+                      var myChart = echarts.init(document.getElementById('emotional trend'));
+    
+                      // 指定图表的配置项和数据
+                      option = {
+                        grid:{
+                          x:80,
+                          y:20,
+                        },
+                      tooltip: {
+                        trigger: 'axis',
+                        axisPointer: {
+                          animation: false
+                        }
+                      },
+                      legend: {
+                        left: 'center',
+                        bottom: 'bottom',
+                        type:'scroll',
+                      },
+                      xAxis: {
+                        type: 'category',
+                        data: ['01-10', '01-11', '01-12', '01-13', '01-14', '01-15', '01-16']
+                      },
+                      yAxis: {
+                        type: 'value'
+                      },
+                      series: [
+                        {
+                          name: '悲伤',
+                          data: [1553, 1546, 1247, 1266, 1341, 1033, 1024],
+                          type: 'line',
+                          smooth: true
+                        },
+                        {
+                          name: '恐惧',
+                          data: [133, 224, 165, 156, 241, 133, 222],
+                          type: 'line',
+                          smooth: true
+                        },
+                        {
+                          name: '喜悦',
+                          data: [953, 546, 847, 686, 964, 888, 896],
+                          type: 'line',
+                          smooth: true
+                        },
+                        {
+                          name: '愤怒',
+                          data: [253, 146, 247, 286, 264, 488, 396],
+                          type: 'line',
+                          smooth: true
+                        },
+                        {
+                          name: '厌恶',
+                          data: [200, 503, 701, 306, 502, 300, 200],
+                          type: 'line',
+                          smooth: true
+                        },
+                        {
+                          name: '赞扬',
+                          data: [2020, 2302, 2001, 2304, 2290, 2330, 2320],
+                          type: 'line',
+                          smooth: true
+                        },
+                      ]
+                    };
+                      // 使用刚指定的配置项和数据显示图表。
+                      myChart.setOption(option);
+                      window.addEventListener("resize", function () {
+                          myChart.resize();
+                      });
+                    </script>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 新闻列表 -->
+        <div class="card mb-3">
+          <!-- 顶部 -->
+          <div class="card-header">
+            <div class="row align-items-center">
+              <div class="col d-flex align-items-center">
+                <div class="form-check mb-0 d-none d-sm-block">
+                  <input class="form-check-input checkbox-bulk-select" type="checkbox" data-bulk-select="{&quot;body&quot;:&quot;emails&quot;,&quot;actions&quot;:&quot;emails-actions&quot;}" checked="false">
+                </div>
+                <button class="btn btn-falcon-default btn-sm ms-sm-1" type="button" onclick="location.reload()">
+                  <svg class="svg-inline--fa fa-redo fa-w-16" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="redo" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><path fill="currentColor" d="M500.33 0h-47.41a12 12 0 0 0-12 12.57l4 82.76A247.42 247.42 0 0 0 256 8C119.34 8 7.9 119.53 8 256.19 8.1 393.07 119.1 504 256 504a247.1 247.1 0 0 0 166.18-63.91 12 12 0 0 0 .48-17.43l-34-34a12 12 0 0 0-16.38-.55A176 176 0 1 1 402.1 157.8l-101.53-4.87a12 12 0 0 0-12.57 12v47.41a12 12 0 0 0 12 12h200.33a12 12 0 0 0 12-12V12a12 12 0 0 0-12-12z"></path></svg><!-- <span class="fas fa-redo"></span> Font Awesome fontawesome.com -->
+                </button>
+                <!-- 排序菜单 -->
+                <div class="dropdown font-sans-serif">
+                  <button class="btn btn-falcon-default btn-sm dropdown-toggle dropdown-caret-none ms-2" type="button" id="email-filter" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <svg class="" aria-hidden="true" focusable="false" viewBox="0 0 1024 1024" role="img" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="3370" width="16" height="16"><path fill="currentColor" d="M768 362.666667a21.333333 21.333333 0 0 1 21.333333 21.333333v387.648l61.418667-61.397333a21.333333 21.333333 0 0 1 30.165333 0l30.165334 30.165333a21.333333 21.333333 0 0 1 0 30.165333l-116.053334 116.053334a53.333333 53.333333 0 0 1-90.922666-34.218667L704 848.917333V384a21.333333 21.333333 0 0 1 21.333333-21.333333h42.666667zM554.666667 789.333333a21.333333 21.333333 0 0 1 21.333333 21.333334v42.666666a21.333333 21.333333 0 0 1-21.333333 21.333334H128a21.333333 21.333333 0 0 1-21.333333-21.333334v-42.666666a21.333333 21.333333 0 0 1 21.333333-21.333334h426.666667z m0-320a21.333333 21.333333 0 0 1 21.333333 21.333334v42.666666a21.333333 21.333333 0 0 1-21.333333 21.333334H128a21.333333 21.333333 0 0 1-21.333333-21.333334v-42.666666a21.333333 21.333333 0 0 1 21.333333-21.333334h426.666667zM896 149.333333a21.333333 21.333333 0 0 1 21.333333 21.333334v42.666666a21.333333 21.333333 0 0 1-21.333333 21.333334H128a21.333333 21.333333 0 0 1-21.333333-21.333334V170.666667a21.333333 21.333333 0 0 1 21.333333-21.333334h768z" ></path></svg>                  
+                  </button>
+                  <div class="dropdown-menu border py-0" aria-labelledby="email-filter" style="">
+                    <div class="bg-white dark__bg-dark py-2">
+                      <a class="dropdown-item d-flex justify-content-between" href="#!">最近时间
+                        <svg class="svg-inline--fa fa-check fa-w-16" data-fa-transform="down-4 shrink-4" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="check" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg="" style="transform-origin: 0.5em 0.75em;"><g transform="translate(256 256)"><g transform="translate(0, 128)  scale(0.75, 0.75)  rotate(0 0 0)"><path fill="currentColor" d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z" transform="translate(-256 -256)"></path></g></g></svg><!-- <span class="fas fa-check" data-fa-transform="down-4 shrink-4"></span> Font Awesome fontawesome.com --></a>
+                        <a class="dropdown-item" href="#!">最早时间</a>
+                        <a class="dropdown-item" href="#!">热点优先</a>
+                        <a class="dropdown-item" href="#!">重大舆情优先</a>
+                        <a class="dropdown-item" href="#!">预警舆情优先</a>
+                        <a class="dropdown-item" href="#!">追踪舆情优先</a>
+                    </div>
+                  </div>
+                </div>
+                <div class="border-start ms-3 ps-3 d-none" id="emails-actions">
+                  <div class="btn-group btn-group-sm">
+                    <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="收藏" aria-label="收藏">
+                      <svg t="1642957696359" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="29967" width="14" height="14"><path d="M284.458667 941.397333c-36.437333 15.637333-68.48-7.68-64.896-47.168l22.613333-248.917333-164.394667-188.053333c-26.069333-29.824-13.653333-67.562667 24.789334-76.309334l243.370666-55.381333 127.786667-214.677333c20.288-34.090667 59.946667-34.069333 80.213333 0l127.786667 214.677333 243.370667 55.381333c38.656 8.789333 50.858667 46.485333 24.789333 76.309334l-164.394667 188.053333 22.741334 249.002667c3.605333 39.509333-28.458667 62.805333-64.896 47.146666l-229.504-98.517333-229.376 98.453333z" fill="currentColor" p-id="29968"></path></svg>                </button>
+                    <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="议题" aria-label="议题">
+                      <svg t="1642957351570" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="22825" width="14" height="14"><path d="M970.666667 213.333333H546.586667a10.573333 10.573333 0 0 1-7.54-3.126666L429.793333 100.953333A52.986667 52.986667 0 0 0 392.08 85.333333H96a53.393333 53.393333 0 0 0-53.333333 53.333334v704a53.393333 53.393333 0 0 0 53.333333 53.333333h874.666667a53.393333 53.393333 0 0 0 53.333333-53.333333V266.666667a53.393333 53.393333 0 0 0-53.333333-53.333334zM640 512a85.06 85.06 0 0 1-59.833333-24.553333l-71.673334 43a85.333333 85.333333 0 0 1-2.933333 56.726666l38.506667 28.88a85.193333 85.193333 0 1 1-25.626667 34.106667l-38.506667-28.88a85.333333 85.333333 0 1 1 6.566667-127.393333l71.673333-43A85.333333 85.333333 0 1 1 640 512z" fill="currentColor" p-id="22826"></path></svg> 
+                     </button>
+                     <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="追踪" aria-label="追踪">
+                      <svg t="1643077003335" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2097" width="14" height="14"><path d="M617.262984 699.848712a206.166113 206.166113 0 0 1 0-68.704972L341.521567 510.833244a204.783822 204.783822 0 1 1 35.32521-263.505583l118.877008-39.881649a51.195956 51.195956 0 1 1 32.560628 97.067531l-119.132988 39.984042a207.855579 207.855579 0 0 1-10.341583 79.609711l260.382629 113.603825a204.783822 204.783822 0 1 1 0.153588 255.877386L409.100229 882.976645a153.587867 153.587867 0 1 1-26.263526-99.320154l234.426281-83.756583z m-310.247491-335.128725a51.042368 51.042368 0 0 1-23.857315-72.288689 102.391911 102.391911 0 1 0 23.857315 72.288689zM767.983877 307.175733a153.587867 153.587867 0 1 1 0-307.175733 153.587867 153.587867 0 0 1 0 307.175733z m0-102.391911a51.195956 51.195956 0 1 0 0-102.391911 51.195956 51.195956 0 0 0 0 102.391911z m51.195955 563.155511a102.391911 102.391911 0 1 0 0-204.783822 102.391911 102.391911 0 0 0 0 204.783822zM256.024322 921.527199a51.195956 51.195956 0 1 0 0-102.391911 51.195956 51.195956 0 0 0 0 102.391911z" fill="currentColor" p-id="2098"></path><path d="M767.983877 204.783822a51.195956 51.195956 0 1 1 0-102.391911 51.195956 51.195956 0 0 1 0 102.391911zM204.828366 460.7636a102.391911 102.391911 0 1 1 0-204.783822 102.391911 102.391911 0 0 1 0 204.783822z m614.351466 307.175733a102.391911 102.391911 0 1 1 0-204.783822 102.391911 102.391911 0 0 1 0 204.783822zM256.024322 921.527199a51.195956 51.195956 0 1 1 0-102.391911 51.195956 51.195956 0 0 1 0 102.391911z" fill="currentColor" p-id="2099" data-spm-anchor-id="a313x.7781069.0.i0" class=""></path></svg>
+                    </button>
+                    <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="下载" aria-label="下载">
+                      <svg t="1642957564625" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="25032" width="14" height="14"><path d="M877.49 381.468H668.638V68.191H355.36v313.277H146.51l365.489 365.49 365.49-365.49zM146.51 851.383v104.425h730.98V851.383H146.51z" fill="currentColor" p-id="25033"></path></svg>              
+                    </button></div>
+                </div>
+              </div>
+              <div class="col-auto"><a class="btn btn-falcon-primary btn-sm" href="app/email/compose.html"><span class="fas fa-download me-1" data-fa-transform="shrink-3"></span> 下载全部</a></div>
+            </div>
+          </div>
+          <div class="card-body fs--1 border-top border-200 p-0" id="emails">
+            <!-- 分割栏 -->
+            <h5 class="fs-0 px-3 pt-3 pb-2 mb-0 border-bottom border-200">2021年1月21日</h5>
+
+
+
+            <!-- 这是列表的一行 -->
+            <div class="row border-bottom border-200 hover-actions-trigger hover-shadow py-2 px-1 mx-0 bg-white dark__bg-dark" data-href="app/email/email-detail.html">
+              <!-- 浮动按钮，收藏、议题、追踪、下载 -->
+              <div class="btn-group btn-group-sm z-index-2 hover-actions end-0 me-3" style="width: 10rem;">
+                <button class="btn btn-light dark__btn-white" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="收藏" aria-label="收藏">
+                  <svg t="1642957696359" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="29967" width="14" height="14"><path d="M284.458667 941.397333c-36.437333 15.637333-68.48-7.68-64.896-47.168l22.613333-248.917333-164.394667-188.053333c-26.069333-29.824-13.653333-67.562667 24.789334-76.309334l243.370666-55.381333 127.786667-214.677333c20.288-34.090667 59.946667-34.069333 80.213333 0l127.786667 214.677333 243.370667 55.381333c38.656 8.789333 50.858667 46.485333 24.789333 76.309334l-164.394667 188.053333 22.741334 249.002667c3.605333 39.509333-28.458667 62.805333-64.896 47.146666l-229.504-98.517333-229.376 98.453333z" fill="currentColor" p-id="29968"></path></svg>                </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="议题" aria-label="议题">
+                  <svg t="1642957351570" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="22825" width="14" height="14"><path d="M970.666667 213.333333H546.586667a10.573333 10.573333 0 0 1-7.54-3.126666L429.793333 100.953333A52.986667 52.986667 0 0 0 392.08 85.333333H96a53.393333 53.393333 0 0 0-53.333333 53.333334v704a53.393333 53.393333 0 0 0 53.333333 53.333333h874.666667a53.393333 53.393333 0 0 0 53.333333-53.333333V266.666667a53.393333 53.393333 0 0 0-53.333333-53.333334zM640 512a85.06 85.06 0 0 1-59.833333-24.553333l-71.673334 43a85.333333 85.333333 0 0 1-2.933333 56.726666l38.506667 28.88a85.193333 85.193333 0 1 1-25.626667 34.106667l-38.506667-28.88a85.333333 85.333333 0 1 1 6.566667-127.393333l71.673333-43A85.333333 85.333333 0 1 1 640 512z" fill="currentColor" p-id="22826"></path></svg> 
+                 </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="追踪" aria-label="追踪">
+                  <svg t="1643077003335" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2097" width="14" height="14"><path d="M617.262984 699.848712a206.166113 206.166113 0 0 1 0-68.704972L341.521567 510.833244a204.783822 204.783822 0 1 1 35.32521-263.505583l118.877008-39.881649a51.195956 51.195956 0 1 1 32.560628 97.067531l-119.132988 39.984042a207.855579 207.855579 0 0 1-10.341583 79.609711l260.382629 113.603825a204.783822 204.783822 0 1 1 0.153588 255.877386L409.100229 882.976645a153.587867 153.587867 0 1 1-26.263526-99.320154l234.426281-83.756583z m-310.247491-335.128725a51.042368 51.042368 0 0 1-23.857315-72.288689 102.391911 102.391911 0 1 0 23.857315 72.288689zM767.983877 307.175733a153.587867 153.587867 0 1 1 0-307.175733 153.587867 153.587867 0 0 1 0 307.175733z m0-102.391911a51.195956 51.195956 0 1 0 0-102.391911 51.195956 51.195956 0 0 0 0 102.391911z m51.195955 563.155511a102.391911 102.391911 0 1 0 0-204.783822 102.391911 102.391911 0 0 0 0 204.783822zM256.024322 921.527199a51.195956 51.195956 0 1 0 0-102.391911 51.195956 51.195956 0 0 0 0 102.391911z" fill="currentColor" p-id="2098"></path><path d="M767.983877 204.783822a51.195956 51.195956 0 1 1 0-102.391911 51.195956 51.195956 0 0 1 0 102.391911zM204.828366 460.7636a102.391911 102.391911 0 1 1 0-204.783822 102.391911 102.391911 0 0 1 0 204.783822z m614.351466 307.175733a102.391911 102.391911 0 1 1 0-204.783822 102.391911 102.391911 0 0 1 0 204.783822zM256.024322 921.527199a51.195956 51.195956 0 1 1 0-102.391911 51.195956 51.195956 0 0 1 0 102.391911z" fill="currentColor" p-id="2099" data-spm-anchor-id="a313x.7781069.0.i0" class=""></path></svg>
+                </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="下载" aria-label="下载">
+                  <svg t="1642957564625" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="25032" width="14" height="14"><path d="M877.49 381.468H668.638V68.191H355.36v313.277H146.51l365.489 365.49 365.49-365.49zM146.51 851.383v104.425h730.98V851.383H146.51z" fill="currentColor" p-id="25033"></path></svg>              
+                </button>
+              </div>
+
+              <div class="col-auto d-none d-md-block">
+                <div class="d-flex bg-white dark__bg-dark">
+                  <div class="form-check mb-0 fs-0">
+                   <!-- 复选框 -->
+                    <input class="form-check-input" type="checkbox" id="checkbox-2" data-bulk-select-row="data-bulk-select-row">
+                  </div><!-- <span class="fas text-warning fa-star ms-1" data-fa-transform="down-4"></span> Font Awesome fontawesome.com -->
+                </div>
+              </div>
+              <div class="col col-md-9 col-xxl-10">
+                <div class="row">
+                  <div class="col-md-4 col-xl-3 col-xxl-2 ps-md-0 mb-1 mb-md-0">
+                    <div class="d-flex position-relative">
+                      <!-- 媒体 -->
+                      <div class="avatar avatar-s">
+                        <!-- logo -->
+                        <img class="rounded-soft" src="assets/img/ico/bilibili.svg" alt="">
+                      </div>
+                      <!-- 媒体名 -->
+                      <div class="flex-1 ms-2"><a class="fw-bold inbox-link " href="app/email/email-detail.html">Bilibili</a>
+                        <br class="d-none d-xl-block">
+                        <!-- 标签 -->
+                        <span class="badge badge-soft-success badge-pill ms-auto" data-bs-toggle="tooltip" data-bs-placement="right" title="热度">123</span>
+                        <span class="badge badge-soft-success badge-pill ms-auto" data-bs-toggle="tooltip" data-bs-placement="right" title="情感">正面</span>
+                        <div class="col mt-2 mt-xl-1">
+                          <span class="badge badge bg-primary badge-pill mt-0 ms-auto">一级关键词</span>
+                          <span class="badge bg-warning badge-pill mt-1 ms-auto">重大舆情</span>
+                          <span class="badge bg-danger badge-pill mt-1 ms-auto">存在预警风险</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 中间部分 -->
+                  <div class="col">
+                    <!-- 标题 -->
+                    <a class="d-block inbox-link" href="#"><span class="fw-bold">这个是一个新闻的标题</span></a>
+                    <!-- 简介 -->
+                    <p class="mb-1"> 总结的来说， 卡耐基在不经意间这样说过，我们若已接受最坏的，就再没有什么损失。我希望诸位也能好好地体会这句话。 既然如此， 既然如何， 我们一般认为，抓住了问题的关键，其他一切则会迎刃而解。</p>
+                    <div class="col mt-2">
+                      <span class="badge rounded-pill badge-soft-warning bg-soft-warning ms-auto text-truncate" style="max-width: 50%;">新闻媒体名称</span>
+                      <span class="badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate" style="max-width: 50%;">#话题话题话题话题话题话题</span>
+                      <span class="badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate" style="max-width: 50%;">#话题话题话题</span>
+                      <span class="badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate" style="max-width: 50%;">#话题话题话题话题</span>
+                      <span class=" d-md-none ms-auto position-absolute end-0 translate-middle-x badge badge-soft-light">1.21 12:21</span>
+                    </div>
+                    <!-- 标签，视频、图片、音频 -->
+                    <div class="col">
+                      <a class="d-inline-flex align-items-center border rounded-pill px-3 py-1 me-2  inbox-link" href="#!"><svg t="1642989851666" class="icon" viewBox="0 0 1241 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="16670" width="18" height="18"><path d="M193.84646453 62h872.72727276c60.00000029 0 109.09090898 49.09090869 109.09090899 109.09090898v681.81818204c0 60.00000029-49.09090869 109.09090898-109.09090899 109.09090898H193.84646453c-60.00000029 0-109.09090898-49.09090869-109.09090898-109.09090898V171.09090898c0-60.00000029 49.09090869-109.09090898 109.09090898-109.09090898z" fill="#2F77F1" p-id="16671"></path><path d="M84.75555555 225.63636348h1090.90909072v54.54545449H84.75555555v-54.5454545z m673.63636377 340.90909101c9.5454545 5.4545458 15.00000029 16.36363653 15.0000003 27.27272725s-5.4545458 21.81818145-15.0000003 27.27272724L589.30101004 726.09090928c-9.5454545 5.4545458-21.81818145 5.4545458-31.36363594-1e-8-9.5454545-5.4545458-16.36363653-16.36363653-15.00000029-27.27272724V490.18181855c0-10.90909073 5.4545458-21.81818145 15.00000029-27.27272724 9.5454545-5.4545458 21.81818145-5.4545458 31.36363594 0L758.39191932 566.54545449z" fill="#ffffff" p-id="16672" data-spm-anchor-id="a313x.7781069.0.i9" class="selected"></path></svg><span class="ms-2">视频</span></a>
+
+                    </div>
+
+                    
+                  </div>
+                </div>
+              </div>
+              <!-- 右臂部分 -->
+              <div class="col-auto ms-auto d-flex flex-column justify-content-between d-none d-md-block">
+                <!-- 时间 -->
+                <span class="badge badge-soft-light badge-pill  ms-0 me-0">1.21  12:21</span>
+                <!-- 收藏、追踪、议题信息 -->
+                <div class="col d-flex flex-column mt-2">                  
+                  <span class="badge badge-soft-warning badge-pill ms-0 me-0 mb-1">已收藏</span>
+                  <span class="badge badge-soft-success badge-pill ms-0 me-0 mb-1" data-bs-toggle="tooltip" data-bs-placement="right" title="这是一个话题名&lt;br&gt;&lt;span&gt; 已进行：2天23小时&lt;/span&gt;" data-bs-html="true">已追踪</span>
+                  <span class="badge badge-soft-info badge-pill ms-0 me-0 mb-1" data-bs-toggle="tooltip" data-bs-placement="right" title="这是一个议题名">已加入议题</span>
+                </div>
+
+              </div>
+            </div>
+
+
+
+            <div class="row border-bottom border-200 hover-actions-trigger hover-shadow py-2 px-1 mx-0 bg-white dark__bg-dark" data-href="app/email/email-detail.html">
+              <!-- 浮动按钮，收藏、议题、追踪、下载 -->
+              <div class="btn-group btn-group-sm z-index-2 hover-actions end-0 me-3" style="width: 10rem;">
+                <button class="btn btn-light dark__btn-white" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="收藏" aria-label="收藏">
+                  <svg t="1642957696359" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="29967" width="14" height="14"><path d="M284.458667 941.397333c-36.437333 15.637333-68.48-7.68-64.896-47.168l22.613333-248.917333-164.394667-188.053333c-26.069333-29.824-13.653333-67.562667 24.789334-76.309334l243.370666-55.381333 127.786667-214.677333c20.288-34.090667 59.946667-34.069333 80.213333 0l127.786667 214.677333 243.370667 55.381333c38.656 8.789333 50.858667 46.485333 24.789333 76.309334l-164.394667 188.053333 22.741334 249.002667c3.605333 39.509333-28.458667 62.805333-64.896 47.146666l-229.504-98.517333-229.376 98.453333z" fill="currentColor" p-id="29968"></path></svg>                </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="议题" aria-label="议题">
+                  <svg t="1642957351570" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="22825" width="14" height="14"><path d="M970.666667 213.333333H546.586667a10.573333 10.573333 0 0 1-7.54-3.126666L429.793333 100.953333A52.986667 52.986667 0 0 0 392.08 85.333333H96a53.393333 53.393333 0 0 0-53.333333 53.333334v704a53.393333 53.393333 0 0 0 53.333333 53.333333h874.666667a53.393333 53.393333 0 0 0 53.333333-53.333333V266.666667a53.393333 53.393333 0 0 0-53.333333-53.333334zM640 512a85.06 85.06 0 0 1-59.833333-24.553333l-71.673334 43a85.333333 85.333333 0 0 1-2.933333 56.726666l38.506667 28.88a85.193333 85.193333 0 1 1-25.626667 34.106667l-38.506667-28.88a85.333333 85.333333 0 1 1 6.566667-127.393333l71.673333-43A85.333333 85.333333 0 1 1 640 512z" fill="currentColor" p-id="22826"></path></svg> 
+                 </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="追踪" aria-label="追踪">
+                  <svg t="1643077003335" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2097" width="14" height="14"><path d="M617.262984 699.848712a206.166113 206.166113 0 0 1 0-68.704972L341.521567 510.833244a204.783822 204.783822 0 1 1 35.32521-263.505583l118.877008-39.881649a51.195956 51.195956 0 1 1 32.560628 97.067531l-119.132988 39.984042a207.855579 207.855579 0 0 1-10.341583 79.609711l260.382629 113.603825a204.783822 204.783822 0 1 1 0.153588 255.877386L409.100229 882.976645a153.587867 153.587867 0 1 1-26.263526-99.320154l234.426281-83.756583z m-310.247491-335.128725a51.042368 51.042368 0 0 1-23.857315-72.288689 102.391911 102.391911 0 1 0 23.857315 72.288689zM767.983877 307.175733a153.587867 153.587867 0 1 1 0-307.175733 153.587867 153.587867 0 0 1 0 307.175733z m0-102.391911a51.195956 51.195956 0 1 0 0-102.391911 51.195956 51.195956 0 0 0 0 102.391911z m51.195955 563.155511a102.391911 102.391911 0 1 0 0-204.783822 102.391911 102.391911 0 0 0 0 204.783822zM256.024322 921.527199a51.195956 51.195956 0 1 0 0-102.391911 51.195956 51.195956 0 0 0 0 102.391911z" fill="currentColor" p-id="2098"></path><path d="M767.983877 204.783822a51.195956 51.195956 0 1 1 0-102.391911 51.195956 51.195956 0 0 1 0 102.391911zM204.828366 460.7636a102.391911 102.391911 0 1 1 0-204.783822 102.391911 102.391911 0 0 1 0 204.783822z m614.351466 307.175733a102.391911 102.391911 0 1 1 0-204.783822 102.391911 102.391911 0 0 1 0 204.783822zM256.024322 921.527199a51.195956 51.195956 0 1 1 0-102.391911 51.195956 51.195956 0 0 1 0 102.391911z" fill="currentColor" p-id="2099" data-spm-anchor-id="a313x.7781069.0.i0" class=""></path></svg>
+                </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="下载" aria-label="下载">
+                  <svg t="1642957564625" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="25032" width="14" height="14"><path d="M877.49 381.468H668.638V68.191H355.36v313.277H146.51l365.489 365.49 365.49-365.49zM146.51 851.383v104.425h730.98V851.383H146.51z" fill="currentColor" p-id="25033"></path></svg>              
+                </button>
+              </div>
+
+              <div class="col-auto d-none d-md-block">
+                <div class="d-flex bg-white dark__bg-dark">
+                  <div class="form-check mb-0 fs-0">
+                   <!-- 复选框 -->
+                    <input class="form-check-input" type="checkbox" id="checkbox-2" data-bulk-select-row="data-bulk-select-row">
+                  </div><!-- <span class="fas text-warning fa-star ms-1" data-fa-transform="down-4"></span> Font Awesome fontawesome.com -->
+                </div>
+              </div>
+              <div class="col col-md-9 col-xxl-10">
+                <div class="row">
+                  <div class="col-md-4 col-xl-3 col-xxl-2 ps-md-0 mb-1 mb-md-0">
+                    <div class="d-flex position-relative">
+                      <!-- 媒体 -->
+                      <div class="avatar avatar-s">
+                        <!-- logo -->
+                        <img class="rounded-soft" src="assets/img/ico/baidu.svg" alt="">
+                      </div>
+                      <!-- 媒体名 -->
+                      <div class="flex-1 ms-2"><a class="fw-bold inbox-link " href="app/email/email-detail.html">百度全网</a>
+                        <br class="d-none d-xl-block">
+                        <!-- 标签 -->
+                        <span class="badge badge-soft-success badge-pill ms-auto" data-bs-toggle="tooltip" data-bs-placement="right" title="热度">123</span>
+                        <span class="badge badge-soft-info badge-pill ms-auto" data-bs-toggle="tooltip" data-bs-placement="right" title="情感">中立</span>
+                        <div class="col mt-2 mt-xl-1">
+                          <span class="badge badge bg-primary badge-pill mt-0 ms-auto">一级关键词</span>
+                          <span class="badge bg-success badge-pill mt-1 ms-auto">无预警风险</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 中间部分 -->
+                  <div class="col">
+                    <!-- 标题 -->
+                    <a class="d-block inbox-link" href="#"><span class="fw-bold">这个是一个新闻的标题</span></a>
+                    <!-- 简介 -->
+                    <p class="mb-1"> 总结的来说， 卡耐基在不经意间这样说过，我们若已接受最坏的，就再没有什么损失。我希望诸位也能好好地体会这句话。 既然如此， 既然如何， 我们一般认为，抓住了问题的关键，其他一切则会迎刃而解。</p>
+                    <div class="col mt-2">
+                      <span class="badge rounded-pill badge-soft-warning bg-soft-warning ms-auto text-truncate" style="max-width: 50%;">新闻媒体名称</span>
+                      <span class="badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate" style="max-width: 50%;">#话题话题话题话题话题话题</span>
+                      <span class="badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate" style="max-width: 50%;">#话题话题话题</span>
+                      <span class=" d-md-none ms-auto position-absolute end-0 translate-middle-x badge badge-soft-light">1.21 12:21</span>
+                    </div>
+                    <!-- 标签，视频、图片、音频 -->
+                    <div class="col">
+                      <a class="d-inline-flex align-items-center border rounded-pill px-3 py-1 me-2 mt-2 inbox-link" href="assets/img/generic/1.jpg" data-gallery="gallery-7"><svg class="svg-inline--fa fa-image fa-w-16 text-danger" data-fa-transform="grow-4" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="image" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg="" style="transform-origin: 0.5em 0.5em;"><g transform="translate(256 256)"><g transform="translate(0, 0)  scale(1.25, 1.25)  rotate(0 0 0)"><path fill="currentColor" d="M464 448H48c-26.51 0-48-21.49-48-48V112c0-26.51 21.49-48 48-48h416c26.51 0 48 21.49 48 48v288c0 26.51-21.49 48-48 48zM112 120c-30.928 0-56 25.072-56 56s25.072 56 56 56 56-25.072 56-56-25.072-56-56-56zM64 384h384V272l-87.515-87.515c-4.686-4.686-12.284-4.686-16.971 0L208 320l-55.515-55.515c-4.686-4.686-12.284-4.686-16.971 0L64 336v48z" transform="translate(-256 -256)"></path></g></g></svg><!-- <span class="fas fa-image text-danger" data-fa-transform="grow-4"></span> Font Awesome fontawesome.com --><span class="ms-2">图片</span></a>
+                      <a class="d-inline-flex align-items-center border rounded-pill px-3 py-1 me-2 mt-2 inbox-link" href="assets/img/generic/1.jpg" data-gallery="gallery-7"><svg class="svg-inline--fa fa-image fa-w-16 text-danger" data-fa-transform="grow-4" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="image" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg="" style="transform-origin: 0.5em 0.5em;"><g transform="translate(256 256)"><g transform="translate(0, 0)  scale(1.25, 1.25)  rotate(0 0 0)"><path fill="currentColor" d="M464 448H48c-26.51 0-48-21.49-48-48V112c0-26.51 21.49-48 48-48h416c26.51 0 48 21.49 48 48v288c0 26.51-21.49 48-48 48zM112 120c-30.928 0-56 25.072-56 56s25.072 56 56 56 56-25.072 56-56-25.072-56-56-56zM64 384h384V272l-87.515-87.515c-4.686-4.686-12.284-4.686-16.971 0L208 320l-55.515-55.515c-4.686-4.686-12.284-4.686-16.971 0L64 336v48z" transform="translate(-256 -256)"></path></g></g></svg><!-- <span class="fas fa-image text-danger" data-fa-transform="grow-4"></span> Font Awesome fontawesome.com --><span class="ms-2">图片</span></a>
+                    </div>
+
+                    
+                  </div>
+                </div>
+              </div>
+              <!-- 右臂部分 -->
+              <div class="col-auto ms-auto d-flex flex-column justify-content-between d-none d-md-block">
+                <!-- 时间 -->
+                <span class="badge badge-soft-light badge-pill  ms-0 me-0">1.21  12:21</span>
+                <!-- 收藏、追踪、议题信息 -->
+                <div class="col d-flex flex-column mt-2">
+                  <span class="badge badge-soft-warning badge-pill ms-0 me-0 mb-1">已收藏</span>
+                  <span class="badge badge-soft-success badge-pill ms-0 me-0 mb-1" data-bs-toggle="tooltip" data-bs-placement="right" title="这是一个话题名&lt;br&gt;&lt;span&gt; 已进行：2天23小时&lt;/span&gt;" data-bs-html="true">已追踪</span>
+                  <span class="badge badge-soft-info badge-pill ms-0 me-0 mb-1" data-bs-toggle="tooltip" data-bs-placement="right" title="这是一个议题名">已加入议题</span>
+                </div>
+
+              </div>
+            </div>
+
+
+
+            <div class="row border-bottom border-200 hover-actions-trigger hover-shadow py-2 px-1 mx-0 bg-white dark__bg-dark" data-href="app/email/email-detail.html">
+              <!-- 浮动按钮，收藏、议题、追踪、下载 -->
+              <div class="btn-group btn-group-sm z-index-2 hover-actions end-0 me-3" style="width: 10rem;">
+                <button class="btn btn-light dark__btn-white" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="收藏" aria-label="收藏">
+                  <svg t="1642957696359" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="29967" width="14" height="14"><path d="M284.458667 941.397333c-36.437333 15.637333-68.48-7.68-64.896-47.168l22.613333-248.917333-164.394667-188.053333c-26.069333-29.824-13.653333-67.562667 24.789334-76.309334l243.370666-55.381333 127.786667-214.677333c20.288-34.090667 59.946667-34.069333 80.213333 0l127.786667 214.677333 243.370667 55.381333c38.656 8.789333 50.858667 46.485333 24.789333 76.309334l-164.394667 188.053333 22.741334 249.002667c3.605333 39.509333-28.458667 62.805333-64.896 47.146666l-229.504-98.517333-229.376 98.453333z" fill="currentColor" p-id="29968"></path></svg>                </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="议题" aria-label="议题">
+                  <svg t="1642957351570" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="22825" width="14" height="14"><path d="M970.666667 213.333333H546.586667a10.573333 10.573333 0 0 1-7.54-3.126666L429.793333 100.953333A52.986667 52.986667 0 0 0 392.08 85.333333H96a53.393333 53.393333 0 0 0-53.333333 53.333334v704a53.393333 53.393333 0 0 0 53.333333 53.333333h874.666667a53.393333 53.393333 0 0 0 53.333333-53.333333V266.666667a53.393333 53.393333 0 0 0-53.333333-53.333334zM640 512a85.06 85.06 0 0 1-59.833333-24.553333l-71.673334 43a85.333333 85.333333 0 0 1-2.933333 56.726666l38.506667 28.88a85.193333 85.193333 0 1 1-25.626667 34.106667l-38.506667-28.88a85.333333 85.333333 0 1 1 6.566667-127.393333l71.673333-43A85.333333 85.333333 0 1 1 640 512z" fill="currentColor" p-id="22826"></path></svg> 
+                 </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="追踪" aria-label="追踪">
+                  <svg t="1643077003335" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2097" width="14" height="14"><path d="M617.262984 699.848712a206.166113 206.166113 0 0 1 0-68.704972L341.521567 510.833244a204.783822 204.783822 0 1 1 35.32521-263.505583l118.877008-39.881649a51.195956 51.195956 0 1 1 32.560628 97.067531l-119.132988 39.984042a207.855579 207.855579 0 0 1-10.341583 79.609711l260.382629 113.603825a204.783822 204.783822 0 1 1 0.153588 255.877386L409.100229 882.976645a153.587867 153.587867 0 1 1-26.263526-99.320154l234.426281-83.756583z m-310.247491-335.128725a51.042368 51.042368 0 0 1-23.857315-72.288689 102.391911 102.391911 0 1 0 23.857315 72.288689zM767.983877 307.175733a153.587867 153.587867 0 1 1 0-307.175733 153.587867 153.587867 0 0 1 0 307.175733z m0-102.391911a51.195956 51.195956 0 1 0 0-102.391911 51.195956 51.195956 0 0 0 0 102.391911z m51.195955 563.155511a102.391911 102.391911 0 1 0 0-204.783822 102.391911 102.391911 0 0 0 0 204.783822zM256.024322 921.527199a51.195956 51.195956 0 1 0 0-102.391911 51.195956 51.195956 0 0 0 0 102.391911z" fill="currentColor" p-id="2098"></path><path d="M767.983877 204.783822a51.195956 51.195956 0 1 1 0-102.391911 51.195956 51.195956 0 0 1 0 102.391911zM204.828366 460.7636a102.391911 102.391911 0 1 1 0-204.783822 102.391911 102.391911 0 0 1 0 204.783822z m614.351466 307.175733a102.391911 102.391911 0 1 1 0-204.783822 102.391911 102.391911 0 0 1 0 204.783822zM256.024322 921.527199a51.195956 51.195956 0 1 1 0-102.391911 51.195956 51.195956 0 0 1 0 102.391911z" fill="currentColor" p-id="2099" data-spm-anchor-id="a313x.7781069.0.i0" class=""></path></svg>
+                </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="下载" aria-label="下载">
+                  <svg t="1642957564625" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="25032" width="14" height="14"><path d="M877.49 381.468H668.638V68.191H355.36v313.277H146.51l365.489 365.49 365.49-365.49zM146.51 851.383v104.425h730.98V851.383H146.51z" fill="currentColor" p-id="25033"></path></svg>              
+                </button>
+              </div>
+
+              <div class="col-auto d-none d-md-block">
+                <div class="d-flex bg-white dark__bg-dark">
+                  <div class="form-check mb-0 fs-0">
+                   <!-- 复选框 -->
+                    <input class="form-check-input" type="checkbox" id="checkbox-2" data-bulk-select-row="data-bulk-select-row">
+                  </div><!-- <span class="fas text-warning fa-star ms-1" data-fa-transform="down-4"></span> Font Awesome fontawesome.com -->
+                </div>
+              </div>
+              <div class="col col-md-9 col-xxl-10">
+                <div class="row">
+                  <div class="col-md-4 col-xl-3 col-xxl-2 ps-md-0 mb-1 mb-md-0">
+                    <div class="d-flex position-relative">
+                      <!-- 媒体 -->
+                      <div class="avatar avatar-s">
+                        <!-- logo -->
+                        <img class="rounded-soft" src="assets/img/ico/baidu_tieba.svg" alt="">
+                      </div>
+                      <!-- 媒体名 -->
+                      <div class="flex-1 ms-2"><a class="fw-bold inbox-link " href="app/email/email-detail.html">百度贴吧</a>
+                        <br class="d-none d-xl-block">
+                        <!-- 标签 -->
+                        <span class="badge badge-soft-success badge-pill ms-auto" data-bs-toggle="tooltip" data-bs-placement="right" title="热度">123</span>
+                        <span class="badge badge-soft-danger badge-pill ms-auto" data-bs-toggle="tooltip" data-bs-placement="right" title="情感">负面</span>
+                        <div class="col mt-2 mt-xl-1">
+                          <span class="badge badge bg-primary badge-pill mt-0 ms-auto">一级关键词</span>
+                          <span class="badge bg-danger badge-pill mt-1 ms-auto">存在预警风险</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 中间部分 -->
+                  <div class="col">
+                    <!-- 标题 -->
+                    <a class="d-block inbox-link" href="#"><span class="fw-bold">这个是一个新闻的标题</span></a>
+                    <!-- 简介 -->
+                    <p class="mb-1"> 既然如此， 既然如何， 我们一般认为，抓住了问题的关键，其他一切则会迎刃而解。</p>
+                    <div class="col mt-2">
+                      <span class="badge rounded-pill badge-soft-warning bg-soft-warning ms-auto text-truncate" style="max-width: 50%;">新闻媒体名称</span>
+                      <span class="badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate" style="max-width: 50%;">#话题话题话题话题话题话题</span>
+                      <span class="badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate" style="max-width: 50%;">#话题话题话题</span>
+                      <span class="badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate" style="max-width: 50%;">#话题话题话题话题</span>
+                      <span class=" d-md-none ms-auto position-absolute end-0 translate-middle-x badge badge-soft-light">1.21 12:21</span>
+                    </div>
+                    <!-- 标签，视频、图片、音频 -->
+                    <div class="col">
+                      <a class="d-inline-flex align-items-center border rounded-pill px-3 py-1 me-2  inbox-link" href="#!"><svg t="1642989851666" class="icon" viewBox="0 0 1241 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="16670" width="18" height="18"><path d="M193.84646453 62h872.72727276c60.00000029 0 109.09090898 49.09090869 109.09090899 109.09090898v681.81818204c0 60.00000029-49.09090869 109.09090898-109.09090899 109.09090898H193.84646453c-60.00000029 0-109.09090898-49.09090869-109.09090898-109.09090898V171.09090898c0-60.00000029 49.09090869-109.09090898 109.09090898-109.09090898z" fill="#2F77F1" p-id="16671"></path><path d="M84.75555555 225.63636348h1090.90909072v54.54545449H84.75555555v-54.5454545z m673.63636377 340.90909101c9.5454545 5.4545458 15.00000029 16.36363653 15.0000003 27.27272725s-5.4545458 21.81818145-15.0000003 27.27272724L589.30101004 726.09090928c-9.5454545 5.4545458-21.81818145 5.4545458-31.36363594-1e-8-9.5454545-5.4545458-16.36363653-16.36363653-15.00000029-27.27272724V490.18181855c0-10.90909073 5.4545458-21.81818145 15.00000029-27.27272724 9.5454545-5.4545458 21.81818145-5.4545458 31.36363594 0L758.39191932 566.54545449z" fill="#ffffff" p-id="16672" data-spm-anchor-id="a313x.7781069.0.i9" class="selected"></path></svg><span class="ms-2">视频</span></a>
+
+                    </div>
+
+                    
+                  </div>
+                </div>
+              </div>
+              <!-- 右臂部分 -->
+              <div class="col-auto ms-auto d-flex flex-column justify-content-between d-none d-md-block">
+                <!-- 时间 -->
+                <span class="badge badge-soft-light badge-pill  ms-0 me-0">1.21  16:25</span>
+                <!-- 收藏、追踪、议题信息 -->
+                <div class="col d-flex flex-column mt-2">                  <span class="badge badge-soft-success badge-pill ms-0 me-0 mb-1" data-bs-toggle="tooltip" data-bs-placement="right" title="这是一个话题名&lt;br&gt;&lt;span&gt; 已进行：2天23小时&lt;/span&gt;" data-bs-html="true">已追踪</span>
+                </div>
+
+              </div>
+            </div>
+
+
+            <!-- 分割栏 -->
+            <h5 class="fs-0 px-3 pt-3 pb-2 mb-0 border-bottom border-200">2021年1月19日</h5>
+            <div class="row border-bottom border-200 hover-actions-trigger hover-shadow py-2 px-1 mx-0 bg-white dark__bg-dark" data-href="app/email/email-detail.html">
+              <!-- 浮动按钮，收藏、议题、追踪、下载 -->
+              <div class="btn-group btn-group-sm z-index-2 hover-actions end-0 me-3" style="width: 10rem;">
+                <button class="btn btn-light dark__btn-white" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="收藏" aria-label="收藏">
+                  <svg t="1642957696359" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="29967" width="14" height="14"><path d="M284.458667 941.397333c-36.437333 15.637333-68.48-7.68-64.896-47.168l22.613333-248.917333-164.394667-188.053333c-26.069333-29.824-13.653333-67.562667 24.789334-76.309334l243.370666-55.381333 127.786667-214.677333c20.288-34.090667 59.946667-34.069333 80.213333 0l127.786667 214.677333 243.370667 55.381333c38.656 8.789333 50.858667 46.485333 24.789333 76.309334l-164.394667 188.053333 22.741334 249.002667c3.605333 39.509333-28.458667 62.805333-64.896 47.146666l-229.504-98.517333-229.376 98.453333z" fill="currentColor" p-id="29968"></path></svg>                </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="议题" aria-label="议题">
+                  <svg t="1642957351570" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="22825" width="14" height="14"><path d="M970.666667 213.333333H546.586667a10.573333 10.573333 0 0 1-7.54-3.126666L429.793333 100.953333A52.986667 52.986667 0 0 0 392.08 85.333333H96a53.393333 53.393333 0 0 0-53.333333 53.333334v704a53.393333 53.393333 0 0 0 53.333333 53.333333h874.666667a53.393333 53.393333 0 0 0 53.333333-53.333333V266.666667a53.393333 53.393333 0 0 0-53.333333-53.333334zM640 512a85.06 85.06 0 0 1-59.833333-24.553333l-71.673334 43a85.333333 85.333333 0 0 1-2.933333 56.726666l38.506667 28.88a85.193333 85.193333 0 1 1-25.626667 34.106667l-38.506667-28.88a85.333333 85.333333 0 1 1 6.566667-127.393333l71.673333-43A85.333333 85.333333 0 1 1 640 512z" fill="currentColor" p-id="22826"></path></svg> 
+                 </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="追踪" aria-label="追踪">
+                  <svg t="1643077003335" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2097" width="14" height="14"><path d="M617.262984 699.848712a206.166113 206.166113 0 0 1 0-68.704972L341.521567 510.833244a204.783822 204.783822 0 1 1 35.32521-263.505583l118.877008-39.881649a51.195956 51.195956 0 1 1 32.560628 97.067531l-119.132988 39.984042a207.855579 207.855579 0 0 1-10.341583 79.609711l260.382629 113.603825a204.783822 204.783822 0 1 1 0.153588 255.877386L409.100229 882.976645a153.587867 153.587867 0 1 1-26.263526-99.320154l234.426281-83.756583z m-310.247491-335.128725a51.042368 51.042368 0 0 1-23.857315-72.288689 102.391911 102.391911 0 1 0 23.857315 72.288689zM767.983877 307.175733a153.587867 153.587867 0 1 1 0-307.175733 153.587867 153.587867 0 0 1 0 307.175733z m0-102.391911a51.195956 51.195956 0 1 0 0-102.391911 51.195956 51.195956 0 0 0 0 102.391911z m51.195955 563.155511a102.391911 102.391911 0 1 0 0-204.783822 102.391911 102.391911 0 0 0 0 204.783822zM256.024322 921.527199a51.195956 51.195956 0 1 0 0-102.391911 51.195956 51.195956 0 0 0 0 102.391911z" fill="currentColor" p-id="2098"></path><path d="M767.983877 204.783822a51.195956 51.195956 0 1 1 0-102.391911 51.195956 51.195956 0 0 1 0 102.391911zM204.828366 460.7636a102.391911 102.391911 0 1 1 0-204.783822 102.391911 102.391911 0 0 1 0 204.783822z m614.351466 307.175733a102.391911 102.391911 0 1 1 0-204.783822 102.391911 102.391911 0 0 1 0 204.783822zM256.024322 921.527199a51.195956 51.195956 0 1 1 0-102.391911 51.195956 51.195956 0 0 1 0 102.391911z" fill="currentColor" p-id="2099" data-spm-anchor-id="a313x.7781069.0.i0" class=""></path></svg>
+                </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="下载" aria-label="下载">
+                  <svg t="1642957564625" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="25032" width="14" height="14"><path d="M877.49 381.468H668.638V68.191H355.36v313.277H146.51l365.489 365.49 365.49-365.49zM146.51 851.383v104.425h730.98V851.383H146.51z" fill="currentColor" p-id="25033"></path></svg>              
+                </button>
+              </div>
+
+              <div class="col-auto d-none d-md-block">
+                <div class="d-flex bg-white dark__bg-dark">
+                  <div class="form-check mb-0 fs-0">
+                   <!-- 复选框 -->
+                    <input class="form-check-input" type="checkbox" id="checkbox-2" data-bulk-select-row="data-bulk-select-row">
+                  </div><!-- <span class="fas text-warning fa-star ms-1" data-fa-transform="down-4"></span> Font Awesome fontawesome.com -->
+                </div>
+              </div>
+              <div class="col col-md-9 col-xxl-10">
+                <div class="row">
+                  <div class="col-md-4 col-xl-3 col-xxl-2 ps-md-0 mb-1 mb-md-0">
+                    <div class="d-flex position-relative">
+                      <!-- 媒体 -->
+                      <div class="avatar avatar-s">
+                        <!-- logo -->
+                        <img class="rounded-soft" src="assets/img/ico/baijiahao.svg" alt="">
+                      </div>
+                      <!-- 媒体名 -->
+                      <div class="flex-1 ms-2"><a class="fw-bold inbox-link " href="app/email/email-detail.html">百家号</a>
+                        <br class="d-none d-xl-block">
+                        <!-- 标签 -->
+                        <span class="badge badge-soft-success badge-pill ms-auto" data-bs-toggle="tooltip" data-bs-placement="right" title="热度">01</span>
+                        <span class="badge badge-soft-success badge-pill ms-auto" data-bs-toggle="tooltip" data-bs-placement="right" title="情感">正面</span>
+                        <div class="col mt-2 mt-xl-1">
+                          <span class="badge badge bg-primary badge-pill mt-0 ms-auto">一级关键词</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 中间部分 -->
+                  <div class="col">
+                    <!-- 标题 -->
+                    <a class="d-block inbox-link" href="#"><span class="fw-bold">这个是一个新闻的标题</span></a>
+                    <!-- 简介 -->
+                    <p class="mb-1"> 既然如此， 既然如何， 我们一般认为，抓住了问题的关键，其他一切则会迎刃而解。</p>
+                    <div class="col mt-2">
+                      <span class="badge rounded-pill badge-soft-warning bg-soft-warning ms-auto text-truncate" style="max-width: 50%;">新闻媒体名称</span>
+                      <span class="badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate" style="max-width: 50%;">#话题话题话题</span>
+                      <span class="badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate" style="max-width: 50%;">#话题话题话题话题</span>
+                      <span class=" d-md-none ms-auto position-absolute end-0 translate-middle-x badge badge-soft-light">1.21 12:21</span>
+                    </div>
+                    <!-- 标签，视频、图片、音频 -->
+                    <div class="col">
+                    </div>
+                 
+                  </div>
+                </div>
+              </div>
+              <!-- 右臂部分 -->
+              <div class="col-auto ms-auto d-flex flex-column justify-content-between d-none d-md-block">
+                <!-- 时间 -->
+                <span class="badge badge-soft-light badge-pill  ms-0 me-0">1.19  16:25</span>
+                <!-- 收藏、追踪、议题信息 -->
+                <div class="col d-flex flex-column mt-2">                
+                  <span class="badge badge-soft-warning badge-pill ms-0 me-0 mb-1">已收藏</span>
+
+                </div>
+
+              </div>
+            </div>
+
+            
+            <div class="row border-bottom border-200 hover-actions-trigger hover-shadow py-2 px-1 mx-0 bg-white dark__bg-dark" data-href="app/email/email-detail.html">
+              <!-- 浮动按钮，收藏、议题、追踪、下载 -->
+              <div class="btn-group btn-group-sm z-index-2 hover-actions end-0 me-3" style="width: 10rem;">
+                <button class="btn btn-light dark__btn-white" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="收藏" aria-label="收藏">
+                  <svg t="1642957696359" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="29967" width="14" height="14"><path d="M284.458667 941.397333c-36.437333 15.637333-68.48-7.68-64.896-47.168l22.613333-248.917333-164.394667-188.053333c-26.069333-29.824-13.653333-67.562667 24.789334-76.309334l243.370666-55.381333 127.786667-214.677333c20.288-34.090667 59.946667-34.069333 80.213333 0l127.786667 214.677333 243.370667 55.381333c38.656 8.789333 50.858667 46.485333 24.789333 76.309334l-164.394667 188.053333 22.741334 249.002667c3.605333 39.509333-28.458667 62.805333-64.896 47.146666l-229.504-98.517333-229.376 98.453333z" fill="currentColor" p-id="29968"></path></svg>                </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="议题" aria-label="议题">
+                  <svg t="1642957351570" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="22825" width="14" height="14"><path d="M970.666667 213.333333H546.586667a10.573333 10.573333 0 0 1-7.54-3.126666L429.793333 100.953333A52.986667 52.986667 0 0 0 392.08 85.333333H96a53.393333 53.393333 0 0 0-53.333333 53.333334v704a53.393333 53.393333 0 0 0 53.333333 53.333333h874.666667a53.393333 53.393333 0 0 0 53.333333-53.333333V266.666667a53.393333 53.393333 0 0 0-53.333333-53.333334zM640 512a85.06 85.06 0 0 1-59.833333-24.553333l-71.673334 43a85.333333 85.333333 0 0 1-2.933333 56.726666l38.506667 28.88a85.193333 85.193333 0 1 1-25.626667 34.106667l-38.506667-28.88a85.333333 85.333333 0 1 1 6.566667-127.393333l71.673333-43A85.333333 85.333333 0 1 1 640 512z" fill="currentColor" p-id="22826"></path></svg> 
+                 </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="追踪" aria-label="追踪">
+                  <svg t="1643077003335" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2097" width="14" height="14"><path d="M617.262984 699.848712a206.166113 206.166113 0 0 1 0-68.704972L341.521567 510.833244a204.783822 204.783822 0 1 1 35.32521-263.505583l118.877008-39.881649a51.195956 51.195956 0 1 1 32.560628 97.067531l-119.132988 39.984042a207.855579 207.855579 0 0 1-10.341583 79.609711l260.382629 113.603825a204.783822 204.783822 0 1 1 0.153588 255.877386L409.100229 882.976645a153.587867 153.587867 0 1 1-26.263526-99.320154l234.426281-83.756583z m-310.247491-335.128725a51.042368 51.042368 0 0 1-23.857315-72.288689 102.391911 102.391911 0 1 0 23.857315 72.288689zM767.983877 307.175733a153.587867 153.587867 0 1 1 0-307.175733 153.587867 153.587867 0 0 1 0 307.175733z m0-102.391911a51.195956 51.195956 0 1 0 0-102.391911 51.195956 51.195956 0 0 0 0 102.391911z m51.195955 563.155511a102.391911 102.391911 0 1 0 0-204.783822 102.391911 102.391911 0 0 0 0 204.783822zM256.024322 921.527199a51.195956 51.195956 0 1 0 0-102.391911 51.195956 51.195956 0 0 0 0 102.391911z" fill="currentColor" p-id="2098"></path><path d="M767.983877 204.783822a51.195956 51.195956 0 1 1 0-102.391911 51.195956 51.195956 0 0 1 0 102.391911zM204.828366 460.7636a102.391911 102.391911 0 1 1 0-204.783822 102.391911 102.391911 0 0 1 0 204.783822z m614.351466 307.175733a102.391911 102.391911 0 1 1 0-204.783822 102.391911 102.391911 0 0 1 0 204.783822zM256.024322 921.527199a51.195956 51.195956 0 1 1 0-102.391911 51.195956 51.195956 0 0 1 0 102.391911z" fill="currentColor" p-id="2099" data-spm-anchor-id="a313x.7781069.0.i0" class=""></path></svg>
+                </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="下载" aria-label="下载">
+                  <svg t="1642957564625" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="25032" width="14" height="14"><path d="M877.49 381.468H668.638V68.191H355.36v313.277H146.51l365.489 365.49 365.49-365.49zM146.51 851.383v104.425h730.98V851.383H146.51z" fill="currentColor" p-id="25033"></path></svg>              
+                </button>
+              </div>
+
+              <div class="col-auto d-none d-md-block">
+                <div class="d-flex bg-white dark__bg-dark">
+                  <div class="form-check mb-0 fs-0">
+                   <!-- 复选框 -->
+                    <input class="form-check-input" type="checkbox" id="checkbox-2" data-bulk-select-row="data-bulk-select-row">
+                  </div><!-- <span class="fas text-warning fa-star ms-1" data-fa-transform="down-4"></span> Font Awesome fontawesome.com -->
+                </div>
+              </div>
+              <div class="col col-md-9 col-xxl-10">
+                <div class="row">
+                  <div class="col-md-4 col-xl-3 col-xxl-2 ps-md-0 mb-1 mb-md-0">
+                    <div class="d-flex position-relative">
+                      <!-- 媒体 -->
+                      <div class="avatar avatar-s">
+                        <!-- logo -->
+                        <img class="rounded-soft" src="assets/img/ico/douban.svg" alt="">
+                      </div>
+                      <!-- 媒体名 -->
+                      <div class="flex-1 ms-2"><a class="fw-bold inbox-link " href="app/email/email-detail.html">豆瓣</a>
+                        <br class="d-none d-xl-block">
+                        <!-- 标签 -->
+                        <span class="badge badge-soft-success badge-pill ms-auto" data-bs-toggle="tooltip" data-bs-placement="right" title="热度">01</span>
+                        <span class="badge badge-soft-success badge-pill ms-auto" data-bs-toggle="tooltip" data-bs-placement="right" title="情感">正面</span>
+                        <div class="col mt-2 mt-xl-1">
+                          <span class="badge badge bg-primary badge-pill mt-0 ms-auto">一级关键词</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 中间部分 -->
+                  <div class="col">
+                    <!-- 标题 -->
+                    <a class="d-block inbox-link" href="#"><span class="fw-bold">这个是一个新闻的标题</span></a>
+                    <!-- 简介 -->
+                    <p class="mb-1"> 既然如此， 既然如何， 我们一般认为，抓住了问题的关键，其他一切则会迎刃而解。</p>
+                    <div class="col mt-2">
+                      <span class="badge rounded-pill badge-soft-warning bg-soft-warning ms-auto text-truncate" style="max-width: 50%;">新闻媒体名称</span>
+                      <span class="badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate" style="max-width: 50%;">#话题话题话题</span>
+                      <span class="badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate" style="max-width: 50%;">#话题话题话题话题</span>
+                      <span class=" d-md-none ms-auto position-absolute end-0 translate-middle-x badge badge-soft-light">1.21 12:21</span>
+                    </div>
+                    <!-- 标签，视频、图片、音频 -->
+                    <div class="col">
+                    </div>
+                 
+                  </div>
+                </div>
+              </div>
+              <!-- 右臂部分 -->
+              <div class="col-auto ms-auto d-flex flex-column justify-content-between d-none d-md-block">
+                <!-- 时间 -->
+                <span class="badge badge-soft-light badge-pill  ms-0 me-0">1.19  16:25</span>
+                <!-- 收藏、追踪、议题信息 -->
+                <div class="col d-flex flex-column mt-2">                </div>
+
+              </div>
+            </div>
+
+
+            <div class="row border-bottom border-200 hover-actions-trigger hover-shadow py-2 px-1 mx-0 bg-white dark__bg-dark" data-href="app/email/email-detail.html">
+              <!-- 浮动按钮，收藏、议题、追踪、下载 -->
+              <div class="btn-group btn-group-sm z-index-2 hover-actions end-0 me-3" style="width: 10rem;">
+                <button class="btn btn-light dark__btn-white" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="收藏" aria-label="收藏">
+                  <svg t="1642957696359" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="29967" width="14" height="14"><path d="M284.458667 941.397333c-36.437333 15.637333-68.48-7.68-64.896-47.168l22.613333-248.917333-164.394667-188.053333c-26.069333-29.824-13.653333-67.562667 24.789334-76.309334l243.370666-55.381333 127.786667-214.677333c20.288-34.090667 59.946667-34.069333 80.213333 0l127.786667 214.677333 243.370667 55.381333c38.656 8.789333 50.858667 46.485333 24.789333 76.309334l-164.394667 188.053333 22.741334 249.002667c3.605333 39.509333-28.458667 62.805333-64.896 47.146666l-229.504-98.517333-229.376 98.453333z" fill="currentColor" p-id="29968"></path></svg>                </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="议题" aria-label="议题">
+                  <svg t="1642957351570" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="22825" width="14" height="14"><path d="M970.666667 213.333333H546.586667a10.573333 10.573333 0 0 1-7.54-3.126666L429.793333 100.953333A52.986667 52.986667 0 0 0 392.08 85.333333H96a53.393333 53.393333 0 0 0-53.333333 53.333334v704a53.393333 53.393333 0 0 0 53.333333 53.333333h874.666667a53.393333 53.393333 0 0 0 53.333333-53.333333V266.666667a53.393333 53.393333 0 0 0-53.333333-53.333334zM640 512a85.06 85.06 0 0 1-59.833333-24.553333l-71.673334 43a85.333333 85.333333 0 0 1-2.933333 56.726666l38.506667 28.88a85.193333 85.193333 0 1 1-25.626667 34.106667l-38.506667-28.88a85.333333 85.333333 0 1 1 6.566667-127.393333l71.673333-43A85.333333 85.333333 0 1 1 640 512z" fill="currentColor" p-id="22826"></path></svg> 
+                 </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="追踪" aria-label="追踪">
+                  <svg t="1643077003335" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2097" width="14" height="14"><path d="M617.262984 699.848712a206.166113 206.166113 0 0 1 0-68.704972L341.521567 510.833244a204.783822 204.783822 0 1 1 35.32521-263.505583l118.877008-39.881649a51.195956 51.195956 0 1 1 32.560628 97.067531l-119.132988 39.984042a207.855579 207.855579 0 0 1-10.341583 79.609711l260.382629 113.603825a204.783822 204.783822 0 1 1 0.153588 255.877386L409.100229 882.976645a153.587867 153.587867 0 1 1-26.263526-99.320154l234.426281-83.756583z m-310.247491-335.128725a51.042368 51.042368 0 0 1-23.857315-72.288689 102.391911 102.391911 0 1 0 23.857315 72.288689zM767.983877 307.175733a153.587867 153.587867 0 1 1 0-307.175733 153.587867 153.587867 0 0 1 0 307.175733z m0-102.391911a51.195956 51.195956 0 1 0 0-102.391911 51.195956 51.195956 0 0 0 0 102.391911z m51.195955 563.155511a102.391911 102.391911 0 1 0 0-204.783822 102.391911 102.391911 0 0 0 0 204.783822zM256.024322 921.527199a51.195956 51.195956 0 1 0 0-102.391911 51.195956 51.195956 0 0 0 0 102.391911z" fill="currentColor" p-id="2098"></path><path d="M767.983877 204.783822a51.195956 51.195956 0 1 1 0-102.391911 51.195956 51.195956 0 0 1 0 102.391911zM204.828366 460.7636a102.391911 102.391911 0 1 1 0-204.783822 102.391911 102.391911 0 0 1 0 204.783822z m614.351466 307.175733a102.391911 102.391911 0 1 1 0-204.783822 102.391911 102.391911 0 0 1 0 204.783822zM256.024322 921.527199a51.195956 51.195956 0 1 1 0-102.391911 51.195956 51.195956 0 0 1 0 102.391911z" fill="currentColor" p-id="2099" data-spm-anchor-id="a313x.7781069.0.i0" class=""></path></svg>
+                </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="下载" aria-label="下载">
+                  <svg t="1642957564625" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="25032" width="14" height="14"><path d="M877.49 381.468H668.638V68.191H355.36v313.277H146.51l365.489 365.49 365.49-365.49zM146.51 851.383v104.425h730.98V851.383H146.51z" fill="currentColor" p-id="25033"></path></svg>              
+                </button>
+              </div>
+
+              <div class="col-auto d-none d-md-block">
+                <div class="d-flex bg-white dark__bg-dark">
+                  <div class="form-check mb-0 fs-0">
+                   <!-- 复选框 -->
+                    <input class="form-check-input" type="checkbox" id="checkbox-2" data-bulk-select-row="data-bulk-select-row">
+                  </div><!-- <span class="fas text-warning fa-star ms-1" data-fa-transform="down-4"></span> Font Awesome fontawesome.com -->
+                </div>
+              </div>
+              <div class="col col-md-9 col-xxl-10">
+                <div class="row">
+                  <div class="col-md-4 col-xl-3 col-xxl-2 ps-md-0 mb-1 mb-md-0">
+                    <div class="d-flex position-relative">
+                      <!-- 媒体 -->
+                      <div class="avatar avatar-s">
+                        <!-- logo -->
+                        <img class="rounded-soft" src="assets/img/ico//douyin.svg" alt="">
+                      </div>
+                      <!-- 媒体名 -->
+                      <div class="flex-1 ms-2"><a class="fw-bold inbox-link " href="app/email/email-detail.html">抖音</a>
+                        <br class="d-none d-xl-block">
+                        <!-- 标签 -->
+                        <span class="badge badge-soft-success badge-pill ms-auto" data-bs-toggle="tooltip" data-bs-placement="right" title="热度">01</span>
+                        <span class="badge badge-soft-success badge-pill ms-auto" data-bs-toggle="tooltip" data-bs-placement="right" title="情感">正面</span>
+                        <div class="col mt-2 mt-xl-1">
+                          <span class="badge badge bg-primary badge-pill mt-0 ms-auto">一级关键词</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 中间部分 -->
+                  <div class="col">
+                    <!-- 标题 -->
+                    <a class="d-block inbox-link" href="#"><span class="fw-bold">这个是一个新闻的标题</span></a>
+                    <!-- 简介 -->
+                    <p class="mb-1"> 既然如此， 既然如何， 我们一般认为，抓住了问题的关键，其他一切则会迎刃而解。</p>
+                    <div class="col mt-2">
+                      <span class="badge rounded-pill badge-soft-warning bg-soft-warning ms-auto text-truncate" style="max-width: 50%;">新闻媒体名称</span>
+                      <span class="badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate" style="max-width: 50%;">#话题话题话题</span>
+                      <span class="badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate" style="max-width: 50%;">#话题话题话题话题</span>
+                      <span class=" d-md-none ms-auto position-absolute end-0 translate-middle-x badge badge-soft-light">1.21 12:21</span>
+                    </div>
+                    <!-- 标签，视频、图片、音频 -->
+                    <div class="col">
+                    </div>
+                 
+                  </div>
+                </div>
+              </div>
+              <!-- 右臂部分 -->
+              <div class="col-auto ms-auto d-flex flex-column justify-content-between d-none d-md-block">
+                <!-- 时间 -->
+                <span class="badge badge-soft-light badge-pill  ms-0 me-0">1.19  16:25</span>
+                <!-- 收藏、追踪、议题信息 -->
+                <div class="col d-flex flex-column mt-2">                </div>
+
+              </div>
+            </div>
+
+
+            <div class="row border-bottom border-200 hover-actions-trigger hover-shadow py-2 px-1 mx-0 bg-white dark__bg-dark" data-href="app/email/email-detail.html">
+              <!-- 浮动按钮，收藏、议题、追踪、下载 -->
+              <div class="btn-group btn-group-sm z-index-2 hover-actions end-0 me-3" style="width: 10rem;">
+                <button class="btn btn-light dark__btn-white" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="收藏" aria-label="收藏">
+                  <svg t="1642957696359" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="29967" width="14" height="14"><path d="M284.458667 941.397333c-36.437333 15.637333-68.48-7.68-64.896-47.168l22.613333-248.917333-164.394667-188.053333c-26.069333-29.824-13.653333-67.562667 24.789334-76.309334l243.370666-55.381333 127.786667-214.677333c20.288-34.090667 59.946667-34.069333 80.213333 0l127.786667 214.677333 243.370667 55.381333c38.656 8.789333 50.858667 46.485333 24.789333 76.309334l-164.394667 188.053333 22.741334 249.002667c3.605333 39.509333-28.458667 62.805333-64.896 47.146666l-229.504-98.517333-229.376 98.453333z" fill="currentColor" p-id="29968"></path></svg>                </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="议题" aria-label="议题">
+                  <svg t="1642957351570" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="22825" width="14" height="14"><path d="M970.666667 213.333333H546.586667a10.573333 10.573333 0 0 1-7.54-3.126666L429.793333 100.953333A52.986667 52.986667 0 0 0 392.08 85.333333H96a53.393333 53.393333 0 0 0-53.333333 53.333334v704a53.393333 53.393333 0 0 0 53.333333 53.333333h874.666667a53.393333 53.393333 0 0 0 53.333333-53.333333V266.666667a53.393333 53.393333 0 0 0-53.333333-53.333334zM640 512a85.06 85.06 0 0 1-59.833333-24.553333l-71.673334 43a85.333333 85.333333 0 0 1-2.933333 56.726666l38.506667 28.88a85.193333 85.193333 0 1 1-25.626667 34.106667l-38.506667-28.88a85.333333 85.333333 0 1 1 6.566667-127.393333l71.673333-43A85.333333 85.333333 0 1 1 640 512z" fill="currentColor" p-id="22826"></path></svg> 
+                 </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="追踪" aria-label="追踪">
+                  <svg t="1643077003335" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2097" width="14" height="14"><path d="M617.262984 699.848712a206.166113 206.166113 0 0 1 0-68.704972L341.521567 510.833244a204.783822 204.783822 0 1 1 35.32521-263.505583l118.877008-39.881649a51.195956 51.195956 0 1 1 32.560628 97.067531l-119.132988 39.984042a207.855579 207.855579 0 0 1-10.341583 79.609711l260.382629 113.603825a204.783822 204.783822 0 1 1 0.153588 255.877386L409.100229 882.976645a153.587867 153.587867 0 1 1-26.263526-99.320154l234.426281-83.756583z m-310.247491-335.128725a51.042368 51.042368 0 0 1-23.857315-72.288689 102.391911 102.391911 0 1 0 23.857315 72.288689zM767.983877 307.175733a153.587867 153.587867 0 1 1 0-307.175733 153.587867 153.587867 0 0 1 0 307.175733z m0-102.391911a51.195956 51.195956 0 1 0 0-102.391911 51.195956 51.195956 0 0 0 0 102.391911z m51.195955 563.155511a102.391911 102.391911 0 1 0 0-204.783822 102.391911 102.391911 0 0 0 0 204.783822zM256.024322 921.527199a51.195956 51.195956 0 1 0 0-102.391911 51.195956 51.195956 0 0 0 0 102.391911z" fill="currentColor" p-id="2098"></path><path d="M767.983877 204.783822a51.195956 51.195956 0 1 1 0-102.391911 51.195956 51.195956 0 0 1 0 102.391911zM204.828366 460.7636a102.391911 102.391911 0 1 1 0-204.783822 102.391911 102.391911 0 0 1 0 204.783822z m614.351466 307.175733a102.391911 102.391911 0 1 1 0-204.783822 102.391911 102.391911 0 0 1 0 204.783822zM256.024322 921.527199a51.195956 51.195956 0 1 1 0-102.391911 51.195956 51.195956 0 0 1 0 102.391911z" fill="currentColor" p-id="2099" data-spm-anchor-id="a313x.7781069.0.i0" class=""></path></svg>
+                </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="下载" aria-label="下载">
+                  <svg t="1642957564625" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="25032" width="14" height="14"><path d="M877.49 381.468H668.638V68.191H355.36v313.277H146.51l365.489 365.49 365.49-365.49zM146.51 851.383v104.425h730.98V851.383H146.51z" fill="currentColor" p-id="25033"></path></svg>              
+                </button>
+              </div>
+
+              <div class="col-auto d-none d-md-block">
+                <div class="d-flex bg-white dark__bg-dark">
+                  <div class="form-check mb-0 fs-0">
+                   <!-- 复选框 -->
+                    <input class="form-check-input" type="checkbox" id="checkbox-2" data-bulk-select-row="data-bulk-select-row">
+                  </div><!-- <span class="fas text-warning fa-star ms-1" data-fa-transform="down-4"></span> Font Awesome fontawesome.com -->
+                </div>
+              </div>
+              <div class="col col-md-9 col-xxl-10">
+                <div class="row">
+                  <div class="col-md-4 col-xl-3 col-xxl-2 ps-md-0 mb-1 mb-md-0">
+                    <div class="d-flex position-relative">
+                      <!-- 媒体 -->
+                      <div class="avatar avatar-s">
+                        <!-- logo -->
+                        <img class="rounded-soft" src="assets/img/ico/google.svg" alt="">
+                      </div>
+                      <!-- 媒体名 -->
+                      <div class="flex-1 ms-2"><a class="fw-bold inbox-link " href="app/email/email-detail.html">谷歌全网</a>
+                        <br class="d-none d-xl-block">
+                        <!-- 标签 -->
+                        <span class="badge badge-soft-success badge-pill ms-auto" data-bs-toggle="tooltip" data-bs-placement="right" title="热度">01</span>
+                        <span class="badge badge-soft-success badge-pill ms-auto" data-bs-toggle="tooltip" data-bs-placement="right" title="情感">正面</span>
+                        <div class="col mt-2 mt-xl-1">
+                          <span class="badge badge bg-primary badge-pill mt-0 ms-auto">一级关键词</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 中间部分 -->
+                  <div class="col">
+                    <!-- 标题 -->
+                    <a class="d-block inbox-link" href="#"><span class="fw-bold">这个是一个新闻的标题</span></a>
+                    <!-- 简介 -->
+                    <p class="mb-1"> 既然如此， 既然如何， 我们一般认为，抓住了问题的关键，其他一切则会迎刃而解。</p>
+                    <div class="col mt-2">
+                      <span class="badge rounded-pill badge-soft-warning bg-soft-warning ms-auto text-truncate" style="max-width: 50%;">新闻媒体名称</span>
+                      <span class="badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate" style="max-width: 50%;">#话题话题话题</span>
+                      <span class="badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate" style="max-width: 50%;">#话题话题话题话题</span>
+                      <span class=" d-md-none ms-auto position-absolute end-0 translate-middle-x badge badge-soft-light">1.21 12:21</span>
+                    </div>
+                    <!-- 标签，视频、图片、音频 -->
+                    <div class="col">
+                    </div>
+                 
+                  </div>
+                </div>
+              </div>
+              <!-- 右臂部分 -->
+              <div class="col-auto ms-auto d-flex flex-column justify-content-between d-none d-md-block">
+                <!-- 时间 -->
+                <span class="badge badge-soft-light badge-pill  ms-0 me-0">1.19  16:25</span>
+                <!-- 收藏、追踪、议题信息 -->
+                <div class="col d-flex flex-column mt-2">                
+                  <span class="badge badge-soft-warning badge-pill ms-0 me-0 mb-1">已收藏</span>
+
+                </div>
+
+              </div>
+            </div>
+
+
+            <div class="row border-bottom border-200 hover-actions-trigger hover-shadow py-2 px-1 mx-0 bg-white dark__bg-dark" data-href="app/email/email-detail.html">
+              <!-- 浮动按钮，收藏、议题、追踪、下载 -->
+              <div class="btn-group btn-group-sm z-index-2 hover-actions end-0 me-3" style="width: 10rem;">
+                <button class="btn btn-light dark__btn-white" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="收藏" aria-label="收藏">
+                  <svg t="1642957696359" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="29967" width="14" height="14"><path d="M284.458667 941.397333c-36.437333 15.637333-68.48-7.68-64.896-47.168l22.613333-248.917333-164.394667-188.053333c-26.069333-29.824-13.653333-67.562667 24.789334-76.309334l243.370666-55.381333 127.786667-214.677333c20.288-34.090667 59.946667-34.069333 80.213333 0l127.786667 214.677333 243.370667 55.381333c38.656 8.789333 50.858667 46.485333 24.789333 76.309334l-164.394667 188.053333 22.741334 249.002667c3.605333 39.509333-28.458667 62.805333-64.896 47.146666l-229.504-98.517333-229.376 98.453333z" fill="currentColor" p-id="29968"></path></svg>                </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="议题" aria-label="议题">
+                  <svg t="1642957351570" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="22825" width="14" height="14"><path d="M970.666667 213.333333H546.586667a10.573333 10.573333 0 0 1-7.54-3.126666L429.793333 100.953333A52.986667 52.986667 0 0 0 392.08 85.333333H96a53.393333 53.393333 0 0 0-53.333333 53.333334v704a53.393333 53.393333 0 0 0 53.333333 53.333333h874.666667a53.393333 53.393333 0 0 0 53.333333-53.333333V266.666667a53.393333 53.393333 0 0 0-53.333333-53.333334zM640 512a85.06 85.06 0 0 1-59.833333-24.553333l-71.673334 43a85.333333 85.333333 0 0 1-2.933333 56.726666l38.506667 28.88a85.193333 85.193333 0 1 1-25.626667 34.106667l-38.506667-28.88a85.333333 85.333333 0 1 1 6.566667-127.393333l71.673333-43A85.333333 85.333333 0 1 1 640 512z" fill="currentColor" p-id="22826"></path></svg> 
+                 </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="追踪" aria-label="追踪">
+                  <svg t="1643077003335" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2097" width="14" height="14"><path d="M617.262984 699.848712a206.166113 206.166113 0 0 1 0-68.704972L341.521567 510.833244a204.783822 204.783822 0 1 1 35.32521-263.505583l118.877008-39.881649a51.195956 51.195956 0 1 1 32.560628 97.067531l-119.132988 39.984042a207.855579 207.855579 0 0 1-10.341583 79.609711l260.382629 113.603825a204.783822 204.783822 0 1 1 0.153588 255.877386L409.100229 882.976645a153.587867 153.587867 0 1 1-26.263526-99.320154l234.426281-83.756583z m-310.247491-335.128725a51.042368 51.042368 0 0 1-23.857315-72.288689 102.391911 102.391911 0 1 0 23.857315 72.288689zM767.983877 307.175733a153.587867 153.587867 0 1 1 0-307.175733 153.587867 153.587867 0 0 1 0 307.175733z m0-102.391911a51.195956 51.195956 0 1 0 0-102.391911 51.195956 51.195956 0 0 0 0 102.391911z m51.195955 563.155511a102.391911 102.391911 0 1 0 0-204.783822 102.391911 102.391911 0 0 0 0 204.783822zM256.024322 921.527199a51.195956 51.195956 0 1 0 0-102.391911 51.195956 51.195956 0 0 0 0 102.391911z" fill="currentColor" p-id="2098"></path><path d="M767.983877 204.783822a51.195956 51.195956 0 1 1 0-102.391911 51.195956 51.195956 0 0 1 0 102.391911zM204.828366 460.7636a102.391911 102.391911 0 1 1 0-204.783822 102.391911 102.391911 0 0 1 0 204.783822z m614.351466 307.175733a102.391911 102.391911 0 1 1 0-204.783822 102.391911 102.391911 0 0 1 0 204.783822zM256.024322 921.527199a51.195956 51.195956 0 1 1 0-102.391911 51.195956 51.195956 0 0 1 0 102.391911z" fill="currentColor" p-id="2099" data-spm-anchor-id="a313x.7781069.0.i0" class=""></path></svg>
+                </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="下载" aria-label="下载">
+                  <svg t="1642957564625" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="25032" width="14" height="14"><path d="M877.49 381.468H668.638V68.191H355.36v313.277H146.51l365.489 365.49 365.49-365.49zM146.51 851.383v104.425h730.98V851.383H146.51z" fill="currentColor" p-id="25033"></path></svg>              
+                </button>
+              </div>
+
+              <div class="col-auto d-none d-md-block">
+                <div class="d-flex bg-white dark__bg-dark">
+                  <div class="form-check mb-0 fs-0">
+                   <!-- 复选框 -->
+                    <input class="form-check-input" type="checkbox" id="checkbox-2" data-bulk-select-row="data-bulk-select-row">
+                  </div><!-- <span class="fas text-warning fa-star ms-1" data-fa-transform="down-4"></span> Font Awesome fontawesome.com -->
+                </div>
+              </div>
+              <div class="col col-md-9 col-xxl-10">
+                <div class="row">
+                  <div class="col-md-4 col-xl-3 col-xxl-2 ps-md-0 mb-1 mb-md-0">
+                    <div class="d-flex position-relative">
+                      <!-- 媒体 -->
+                      <div class="avatar avatar-s">
+                        <!-- logo -->
+                        <img class="rounded-soft" src="assets/img/ico/google_news.svg" alt="">
+                      </div>
+                      <!-- 媒体名 -->
+                      <div class="flex-1 ms-2"><a class="fw-bold inbox-link " href="app/email/email-detail.html">谷歌新闻</a>
+                        <br class="d-none d-xl-block">
+                        <!-- 标签 -->
+                        <span class="badge badge-soft-success badge-pill ms-auto" data-bs-toggle="tooltip" data-bs-placement="right" title="热度">01</span>
+                        <span class="badge badge-soft-success badge-pill ms-auto" data-bs-toggle="tooltip" data-bs-placement="right" title="情感">正面</span>
+                        <div class="col mt-2 mt-xl-1">
+                          <span class="badge badge bg-primary badge-pill mt-0 ms-auto">一级关键词</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 中间部分 -->
+                  <div class="col">
+                    <!-- 标题 -->
+                    <a class="d-block inbox-link" href="#"><span class="fw-bold">这个是一个新闻的标题</span></a>
+                    <!-- 简介 -->
+                    <p class="mb-1"> 既然如此， 既然如何， 我们一般认为，抓住了问题的关键，其他一切则会迎刃而解。</p>
+                    <div class="col mt-2">
+                      <span class="badge rounded-pill badge-soft-warning bg-soft-warning ms-auto text-truncate" style="max-width: 50%;">新闻媒体名称</span>
+                      <span class="badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate" style="max-width: 50%;">#话题话题话题</span>
+                      <span class="badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate" style="max-width: 50%;">#话题话题话题话题</span>
+                      <span class=" d-md-none ms-auto position-absolute end-0 translate-middle-x badge badge-soft-light">1.21 12:21</span>
+                    </div>
+                    <!-- 标签，视频、图片、音频 -->
+                    <div class="col">
+                    </div>
+                 
+                  </div>
+                </div>
+              </div>
+              <!-- 右臂部分 -->
+              <div class="col-auto ms-auto d-flex flex-column justify-content-between d-none d-md-block">
+                <!-- 时间 -->
+                <span class="badge badge-soft-light badge-pill  ms-0 me-0">1.19  16:25</span>
+                <!-- 收藏、追踪、议题信息 -->
+                <div class="col d-flex flex-column mt-2">                </div>
+
+              </div>
+            </div>
+
+
+            <div class="row border-bottom border-200 hover-actions-trigger hover-shadow py-2 px-1 mx-0 bg-white dark__bg-dark" data-href="app/email/email-detail.html">
+              <!-- 浮动按钮，收藏、议题、追踪、下载 -->
+              <div class="btn-group btn-group-sm z-index-2 hover-actions end-0 me-3" style="width: 10rem;">
+                <button class="btn btn-light dark__btn-white" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="收藏" aria-label="收藏">
+                  <svg t="1642957696359" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="29967" width="14" height="14"><path d="M284.458667 941.397333c-36.437333 15.637333-68.48-7.68-64.896-47.168l22.613333-248.917333-164.394667-188.053333c-26.069333-29.824-13.653333-67.562667 24.789334-76.309334l243.370666-55.381333 127.786667-214.677333c20.288-34.090667 59.946667-34.069333 80.213333 0l127.786667 214.677333 243.370667 55.381333c38.656 8.789333 50.858667 46.485333 24.789333 76.309334l-164.394667 188.053333 22.741334 249.002667c3.605333 39.509333-28.458667 62.805333-64.896 47.146666l-229.504-98.517333-229.376 98.453333z" fill="currentColor" p-id="29968"></path></svg>                </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="议题" aria-label="议题">
+                  <svg t="1642957351570" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="22825" width="14" height="14"><path d="M970.666667 213.333333H546.586667a10.573333 10.573333 0 0 1-7.54-3.126666L429.793333 100.953333A52.986667 52.986667 0 0 0 392.08 85.333333H96a53.393333 53.393333 0 0 0-53.333333 53.333334v704a53.393333 53.393333 0 0 0 53.333333 53.333333h874.666667a53.393333 53.393333 0 0 0 53.333333-53.333333V266.666667a53.393333 53.393333 0 0 0-53.333333-53.333334zM640 512a85.06 85.06 0 0 1-59.833333-24.553333l-71.673334 43a85.333333 85.333333 0 0 1-2.933333 56.726666l38.506667 28.88a85.193333 85.193333 0 1 1-25.626667 34.106667l-38.506667-28.88a85.333333 85.333333 0 1 1 6.566667-127.393333l71.673333-43A85.333333 85.333333 0 1 1 640 512z" fill="currentColor" p-id="22826"></path></svg> 
+                 </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="追踪" aria-label="追踪">
+                  <svg t="1643077003335" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2097" width="14" height="14"><path d="M617.262984 699.848712a206.166113 206.166113 0 0 1 0-68.704972L341.521567 510.833244a204.783822 204.783822 0 1 1 35.32521-263.505583l118.877008-39.881649a51.195956 51.195956 0 1 1 32.560628 97.067531l-119.132988 39.984042a207.855579 207.855579 0 0 1-10.341583 79.609711l260.382629 113.603825a204.783822 204.783822 0 1 1 0.153588 255.877386L409.100229 882.976645a153.587867 153.587867 0 1 1-26.263526-99.320154l234.426281-83.756583z m-310.247491-335.128725a51.042368 51.042368 0 0 1-23.857315-72.288689 102.391911 102.391911 0 1 0 23.857315 72.288689zM767.983877 307.175733a153.587867 153.587867 0 1 1 0-307.175733 153.587867 153.587867 0 0 1 0 307.175733z m0-102.391911a51.195956 51.195956 0 1 0 0-102.391911 51.195956 51.195956 0 0 0 0 102.391911z m51.195955 563.155511a102.391911 102.391911 0 1 0 0-204.783822 102.391911 102.391911 0 0 0 0 204.783822zM256.024322 921.527199a51.195956 51.195956 0 1 0 0-102.391911 51.195956 51.195956 0 0 0 0 102.391911z" fill="currentColor" p-id="2098"></path><path d="M767.983877 204.783822a51.195956 51.195956 0 1 1 0-102.391911 51.195956 51.195956 0 0 1 0 102.391911zM204.828366 460.7636a102.391911 102.391911 0 1 1 0-204.783822 102.391911 102.391911 0 0 1 0 204.783822z m614.351466 307.175733a102.391911 102.391911 0 1 1 0-204.783822 102.391911 102.391911 0 0 1 0 204.783822zM256.024322 921.527199a51.195956 51.195956 0 1 1 0-102.391911 51.195956 51.195956 0 0 1 0 102.391911z" fill="currentColor" p-id="2099" data-spm-anchor-id="a313x.7781069.0.i0" class=""></path></svg>
+                </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="下载" aria-label="下载">
+                  <svg t="1642957564625" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="25032" width="14" height="14"><path d="M877.49 381.468H668.638V68.191H355.36v313.277H146.51l365.489 365.49 365.49-365.49zM146.51 851.383v104.425h730.98V851.383H146.51z" fill="currentColor" p-id="25033"></path></svg>              
+                </button>
+              </div>
+
+              <div class="col-auto d-none d-md-block">
+                <div class="d-flex bg-white dark__bg-dark">
+                  <div class="form-check mb-0 fs-0">
+                   <!-- 复选框 -->
+                    <input class="form-check-input" type="checkbox" id="checkbox-2" data-bulk-select-row="data-bulk-select-row">
+                  </div><!-- <span class="fas text-warning fa-star ms-1" data-fa-transform="down-4"></span> Font Awesome fontawesome.com -->
+                </div>
+              </div>
+              <div class="col col-md-9 col-xxl-10">
+                <div class="row">
+                  <div class="col-md-4 col-xl-3 col-xxl-2 ps-md-0 mb-1 mb-md-0">
+                    <div class="d-flex position-relative">
+                      <!-- 媒体 -->
+                      <div class="avatar avatar-s">
+                        <!-- logo -->
+                        <img class="rounded-soft" src="assets/img/ico/jinritoutiao.svg" alt="">
+                      </div>
+                      <!-- 媒体名 -->
+                      <div class="flex-1 ms-2"><a class="fw-bold inbox-link " href="app/email/email-detail.html">今日头条</a>
+                        <br class="d-none d-xl-block">
+                        <!-- 标签 -->
+                        <span class="badge badge-soft-success badge-pill ms-auto" data-bs-toggle="tooltip" data-bs-placement="right" title="热度">01</span>
+                        <span class="badge badge-soft-success badge-pill ms-auto" data-bs-toggle="tooltip" data-bs-placement="right" title="情感">正面</span>
+                        <div class="col mt-2 mt-xl-1">
+                          <span class="badge badge bg-primary badge-pill mt-0 ms-auto">一级关键词</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 中间部分 -->
+                  <div class="col">
+                    <!-- 标题 -->
+                    <a class="d-block inbox-link" href="#"><span class="fw-bold">这个是一个新闻的标题</span></a>
+                    <!-- 简介 -->
+                    <p class="mb-1"> 既然如此， 既然如何， 我们一般认为，抓住了问题的关键，其他一切则会迎刃而解。</p>
+                    <div class="col mt-2">
+                      <span class="badge rounded-pill badge-soft-warning bg-soft-warning ms-auto text-truncate" style="max-width: 50%;">新闻媒体名称</span>
+                      <span class="badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate" style="max-width: 50%;">#话题话题话题</span>
+                      <span class="badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate" style="max-width: 50%;">#话题话题话题话题</span>
+                      <span class=" d-md-none ms-auto position-absolute end-0 translate-middle-x badge badge-soft-light">1.21 12:21</span>
+                    </div>
+                    <!-- 标签，视频、图片、音频 -->
+                    <div class="col">
+                    </div>
+                 
+                  </div>
+                </div>
+              </div>
+              <!-- 右臂部分 -->
+              <div class="col-auto ms-auto d-flex flex-column justify-content-between d-none d-md-block">
+                <!-- 时间 -->
+                <span class="badge badge-soft-light badge-pill  ms-0 me-0">1.19  16:25</span>
+                <!-- 收藏、追踪、议题信息 -->
+                <div class="col d-flex flex-column mt-2">                
+                  <span class="badge badge-soft-warning badge-pill ms-0 me-0 mb-1">已收藏</span>
+
+                </div>
+
+              </div>
+            </div>
+
+
+            <div class="row border-bottom border-200 hover-actions-trigger hover-shadow py-2 px-1 mx-0 bg-white dark__bg-dark" data-href="app/email/email-detail.html">
+              <!-- 浮动按钮，收藏、议题、追踪、下载 -->
+              <div class="btn-group btn-group-sm z-index-2 hover-actions end-0 me-3" style="width: 10rem;">
+                <button class="btn btn-light dark__btn-white" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="收藏" aria-label="收藏">
+                  <svg t="1642957696359" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="29967" width="14" height="14"><path d="M284.458667 941.397333c-36.437333 15.637333-68.48-7.68-64.896-47.168l22.613333-248.917333-164.394667-188.053333c-26.069333-29.824-13.653333-67.562667 24.789334-76.309334l243.370666-55.381333 127.786667-214.677333c20.288-34.090667 59.946667-34.069333 80.213333 0l127.786667 214.677333 243.370667 55.381333c38.656 8.789333 50.858667 46.485333 24.789333 76.309334l-164.394667 188.053333 22.741334 249.002667c3.605333 39.509333-28.458667 62.805333-64.896 47.146666l-229.504-98.517333-229.376 98.453333z" fill="currentColor" p-id="29968"></path></svg>                </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="议题" aria-label="议题">
+                  <svg t="1642957351570" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="22825" width="14" height="14"><path d="M970.666667 213.333333H546.586667a10.573333 10.573333 0 0 1-7.54-3.126666L429.793333 100.953333A52.986667 52.986667 0 0 0 392.08 85.333333H96a53.393333 53.393333 0 0 0-53.333333 53.333334v704a53.393333 53.393333 0 0 0 53.333333 53.333333h874.666667a53.393333 53.393333 0 0 0 53.333333-53.333333V266.666667a53.393333 53.393333 0 0 0-53.333333-53.333334zM640 512a85.06 85.06 0 0 1-59.833333-24.553333l-71.673334 43a85.333333 85.333333 0 0 1-2.933333 56.726666l38.506667 28.88a85.193333 85.193333 0 1 1-25.626667 34.106667l-38.506667-28.88a85.333333 85.333333 0 1 1 6.566667-127.393333l71.673333-43A85.333333 85.333333 0 1 1 640 512z" fill="currentColor" p-id="22826"></path></svg> 
+                 </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="追踪" aria-label="追踪">
+                  <svg t="1643077003335" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2097" width="14" height="14"><path d="M617.262984 699.848712a206.166113 206.166113 0 0 1 0-68.704972L341.521567 510.833244a204.783822 204.783822 0 1 1 35.32521-263.505583l118.877008-39.881649a51.195956 51.195956 0 1 1 32.560628 97.067531l-119.132988 39.984042a207.855579 207.855579 0 0 1-10.341583 79.609711l260.382629 113.603825a204.783822 204.783822 0 1 1 0.153588 255.877386L409.100229 882.976645a153.587867 153.587867 0 1 1-26.263526-99.320154l234.426281-83.756583z m-310.247491-335.128725a51.042368 51.042368 0 0 1-23.857315-72.288689 102.391911 102.391911 0 1 0 23.857315 72.288689zM767.983877 307.175733a153.587867 153.587867 0 1 1 0-307.175733 153.587867 153.587867 0 0 1 0 307.175733z m0-102.391911a51.195956 51.195956 0 1 0 0-102.391911 51.195956 51.195956 0 0 0 0 102.391911z m51.195955 563.155511a102.391911 102.391911 0 1 0 0-204.783822 102.391911 102.391911 0 0 0 0 204.783822zM256.024322 921.527199a51.195956 51.195956 0 1 0 0-102.391911 51.195956 51.195956 0 0 0 0 102.391911z" fill="currentColor" p-id="2098"></path><path d="M767.983877 204.783822a51.195956 51.195956 0 1 1 0-102.391911 51.195956 51.195956 0 0 1 0 102.391911zM204.828366 460.7636a102.391911 102.391911 0 1 1 0-204.783822 102.391911 102.391911 0 0 1 0 204.783822z m614.351466 307.175733a102.391911 102.391911 0 1 1 0-204.783822 102.391911 102.391911 0 0 1 0 204.783822zM256.024322 921.527199a51.195956 51.195956 0 1 1 0-102.391911 51.195956 51.195956 0 0 1 0 102.391911z" fill="currentColor" p-id="2099" data-spm-anchor-id="a313x.7781069.0.i0" class=""></path></svg>
+                </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="下载" aria-label="下载">
+                  <svg t="1642957564625" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="25032" width="14" height="14"><path d="M877.49 381.468H668.638V68.191H355.36v313.277H146.51l365.489 365.49 365.49-365.49zM146.51 851.383v104.425h730.98V851.383H146.51z" fill="currentColor" p-id="25033"></path></svg>              
+                </button>
+              </div>
+
+              <div class="col-auto d-none d-md-block">
+                <div class="d-flex bg-white dark__bg-dark">
+                  <div class="form-check mb-0 fs-0">
+                   <!-- 复选框 -->
+                    <input class="form-check-input" type="checkbox" id="checkbox-2" data-bulk-select-row="data-bulk-select-row">
+                  </div><!-- <span class="fas text-warning fa-star ms-1" data-fa-transform="down-4"></span> Font Awesome fontawesome.com -->
+                </div>
+              </div>
+              <div class="col col-md-9 col-xxl-10">
+                <div class="row">
+                  <div class="col-md-4 col-xl-3 col-xxl-2 ps-md-0 mb-1 mb-md-0">
+                    <div class="d-flex position-relative">
+                      <!-- 媒体 -->
+                      <div class="avatar avatar-s">
+                        <!-- logo -->
+                        <img class="rounded-soft" src="assets/img/ico/kuaishou.svg" alt="">
+                      </div>
+                      <!-- 媒体名 -->
+                      <div class="flex-1 ms-2"><a class="fw-bold inbox-link " href="app/email/email-detail.html">快手</a>
+                        <br class="d-none d-xl-block">
+                        <!-- 标签 -->
+                        <span class="badge badge-soft-success badge-pill ms-auto" data-bs-toggle="tooltip" data-bs-placement="right" title="热度">01</span>
+                        <span class="badge badge-soft-success badge-pill ms-auto" data-bs-toggle="tooltip" data-bs-placement="right" title="情感">正面</span>
+                        <div class="col mt-2 mt-xl-1">
+                          <span class="badge badge bg-primary badge-pill mt-0 ms-auto">一级关键词</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 中间部分 -->
+                  <div class="col">
+                    <!-- 标题 -->
+                    <a class="d-block inbox-link" href="#"><span class="fw-bold">这个是一个新闻的标题</span></a>
+                    <!-- 简介 -->
+                    <p class="mb-1"> 既然如此， 既然如何， 我们一般认为，抓住了问题的关键，其他一切则会迎刃而解。</p>
+                    <div class="col mt-2">
+                      <span class="badge rounded-pill badge-soft-warning bg-soft-warning ms-auto text-truncate" style="max-width: 50%;">新闻媒体名称</span>
+                      <span class="badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate" style="max-width: 50%;">#话题话题话题</span>
+                      <span class="badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate" style="max-width: 50%;">#话题话题话题话题</span>
+                      <span class=" d-md-none ms-auto position-absolute end-0 translate-middle-x badge badge-soft-light">1.21 12:21</span>
+                    </div>
+                    <!-- 标签，视频、图片、音频 -->
+                    <div class="col">
+                    </div>
+                 
+                  </div>
+                </div>
+              </div>
+              <!-- 右臂部分 -->
+              <div class="col-auto ms-auto d-flex flex-column justify-content-between d-none d-md-block">
+                <!-- 时间 -->
+                <span class="badge badge-soft-light badge-pill  ms-0 me-0">1.19  16:25</span>
+                <!-- 收藏、追踪、议题信息 -->
+                <div class="col d-flex flex-column mt-2">                </div>
+
+              </div>
+            </div>
+
+
+            <div class="row border-bottom border-200 hover-actions-trigger hover-shadow py-2 px-1 mx-0 bg-white dark__bg-dark" data-href="app/email/email-detail.html">
+              <!-- 浮动按钮，收藏、议题、追踪、下载 -->
+              <div class="btn-group btn-group-sm z-index-2 hover-actions end-0 me-3" style="width: 10rem;">
+                <button class="btn btn-light dark__btn-white" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="收藏" aria-label="收藏">
+                  <svg t="1642957696359" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="29967" width="14" height="14"><path d="M284.458667 941.397333c-36.437333 15.637333-68.48-7.68-64.896-47.168l22.613333-248.917333-164.394667-188.053333c-26.069333-29.824-13.653333-67.562667 24.789334-76.309334l243.370666-55.381333 127.786667-214.677333c20.288-34.090667 59.946667-34.069333 80.213333 0l127.786667 214.677333 243.370667 55.381333c38.656 8.789333 50.858667 46.485333 24.789333 76.309334l-164.394667 188.053333 22.741334 249.002667c3.605333 39.509333-28.458667 62.805333-64.896 47.146666l-229.504-98.517333-229.376 98.453333z" fill="currentColor" p-id="29968"></path></svg>                </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="议题" aria-label="议题">
+                  <svg t="1642957351570" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="22825" width="14" height="14"><path d="M970.666667 213.333333H546.586667a10.573333 10.573333 0 0 1-7.54-3.126666L429.793333 100.953333A52.986667 52.986667 0 0 0 392.08 85.333333H96a53.393333 53.393333 0 0 0-53.333333 53.333334v704a53.393333 53.393333 0 0 0 53.333333 53.333333h874.666667a53.393333 53.393333 0 0 0 53.333333-53.333333V266.666667a53.393333 53.393333 0 0 0-53.333333-53.333334zM640 512a85.06 85.06 0 0 1-59.833333-24.553333l-71.673334 43a85.333333 85.333333 0 0 1-2.933333 56.726666l38.506667 28.88a85.193333 85.193333 0 1 1-25.626667 34.106667l-38.506667-28.88a85.333333 85.333333 0 1 1 6.566667-127.393333l71.673333-43A85.333333 85.333333 0 1 1 640 512z" fill="currentColor" p-id="22826"></path></svg> 
+                 </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="追踪" aria-label="追踪">
+                  <svg t="1643077003335" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2097" width="14" height="14"><path d="M617.262984 699.848712a206.166113 206.166113 0 0 1 0-68.704972L341.521567 510.833244a204.783822 204.783822 0 1 1 35.32521-263.505583l118.877008-39.881649a51.195956 51.195956 0 1 1 32.560628 97.067531l-119.132988 39.984042a207.855579 207.855579 0 0 1-10.341583 79.609711l260.382629 113.603825a204.783822 204.783822 0 1 1 0.153588 255.877386L409.100229 882.976645a153.587867 153.587867 0 1 1-26.263526-99.320154l234.426281-83.756583z m-310.247491-335.128725a51.042368 51.042368 0 0 1-23.857315-72.288689 102.391911 102.391911 0 1 0 23.857315 72.288689zM767.983877 307.175733a153.587867 153.587867 0 1 1 0-307.175733 153.587867 153.587867 0 0 1 0 307.175733z m0-102.391911a51.195956 51.195956 0 1 0 0-102.391911 51.195956 51.195956 0 0 0 0 102.391911z m51.195955 563.155511a102.391911 102.391911 0 1 0 0-204.783822 102.391911 102.391911 0 0 0 0 204.783822zM256.024322 921.527199a51.195956 51.195956 0 1 0 0-102.391911 51.195956 51.195956 0 0 0 0 102.391911z" fill="currentColor" p-id="2098"></path><path d="M767.983877 204.783822a51.195956 51.195956 0 1 1 0-102.391911 51.195956 51.195956 0 0 1 0 102.391911zM204.828366 460.7636a102.391911 102.391911 0 1 1 0-204.783822 102.391911 102.391911 0 0 1 0 204.783822z m614.351466 307.175733a102.391911 102.391911 0 1 1 0-204.783822 102.391911 102.391911 0 0 1 0 204.783822zM256.024322 921.527199a51.195956 51.195956 0 1 1 0-102.391911 51.195956 51.195956 0 0 1 0 102.391911z" fill="currentColor" p-id="2099" data-spm-anchor-id="a313x.7781069.0.i0" class=""></path></svg>
+                </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="下载" aria-label="下载">
+                  <svg t="1642957564625" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="25032" width="14" height="14"><path d="M877.49 381.468H668.638V68.191H355.36v313.277H146.51l365.489 365.49 365.49-365.49zM146.51 851.383v104.425h730.98V851.383H146.51z" fill="currentColor" p-id="25033"></path></svg>              
+                </button>
+              </div>
+
+              <div class="col-auto d-none d-md-block">
+                <div class="d-flex bg-white dark__bg-dark">
+                  <div class="form-check mb-0 fs-0">
+                   <!-- 复选框 -->
+                    <input class="form-check-input" type="checkbox" id="checkbox-2" data-bulk-select-row="data-bulk-select-row">
+                  </div><!-- <span class="fas text-warning fa-star ms-1" data-fa-transform="down-4"></span> Font Awesome fontawesome.com -->
+                </div>
+              </div>
+              <div class="col col-md-9 col-xxl-10">
+                <div class="row">
+                  <div class="col-md-4 col-xl-3 col-xxl-2 ps-md-0 mb-1 mb-md-0">
+                    <div class="d-flex position-relative">
+                      <!-- 媒体 -->
+                      <div class="avatar avatar-s">
+                        <!-- logo -->
+                        <img class="rounded-soft" src="assets/img/ico/weibo.svg" alt="">
+                      </div>
+                      <!-- 媒体名 -->
+                      <div class="flex-1 ms-2"><a class="fw-bold inbox-link " href="app/email/email-detail.html">微博</a>
+                        <br class="d-none d-xl-block">
+                        <!-- 标签 -->
+                        <span class="badge badge-soft-success badge-pill ms-auto" data-bs-toggle="tooltip" data-bs-placement="right" title="热度">01</span>
+                        <span class="badge badge-soft-success badge-pill ms-auto" data-bs-toggle="tooltip" data-bs-placement="right" title="情感">正面</span>
+                        <div class="col mt-2 mt-xl-1">
+                          <span class="badge badge bg-primary badge-pill mt-0 ms-auto">一级关键词</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 中间部分 -->
+                  <div class="col">
+                    <!-- 标题 -->
+                    <a class="d-block inbox-link" href="#"><span class="fw-bold">这个是一个新闻的标题</span></a>
+                    <!-- 简介 -->
+                    <p class="mb-1"> 既然如此， 既然如何， 我们一般认为，抓住了问题的关键，其他一切则会迎刃而解。</p>
+                    <div class="col mt-2">
+                      <span class="badge rounded-pill badge-soft-warning bg-soft-warning ms-auto text-truncate" style="max-width: 50%;">新闻媒体名称</span>
+                      <span class="badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate" style="max-width: 50%;">#话题话题话题</span>
+                      <span class="badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate" style="max-width: 50%;">#话题话题话题话题</span>
+                      <span class=" d-md-none ms-auto position-absolute end-0 translate-middle-x badge badge-soft-light">1.21 12:21</span>
+                    </div>
+                    <!-- 标签，视频、图片、音频 -->
+                    <div class="col">
+                      <a class="d-inline-flex align-items-center border rounded-pill px-3 py-1 me-2 mt-2 inbox-link" href="assets/img/generic/1.jpg" data-gallery="gallery-7"><svg class="svg-inline--fa fa-image fa-w-16 text-danger" data-fa-transform="grow-4" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="image" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg="" style="transform-origin: 0.5em 0.5em;"><g transform="translate(256 256)"><g transform="translate(0, 0)  scale(1.25, 1.25)  rotate(0 0 0)"><path fill="currentColor" d="M464 448H48c-26.51 0-48-21.49-48-48V112c0-26.51 21.49-48 48-48h416c26.51 0 48 21.49 48 48v288c0 26.51-21.49 48-48 48zM112 120c-30.928 0-56 25.072-56 56s25.072 56 56 56 56-25.072 56-56-25.072-56-56-56zM64 384h384V272l-87.515-87.515c-4.686-4.686-12.284-4.686-16.971 0L208 320l-55.515-55.515c-4.686-4.686-12.284-4.686-16.971 0L64 336v48z" transform="translate(-256 -256)"></path></g></g></svg><!-- <span class="fas fa-image text-danger" data-fa-transform="grow-4"></span> Font Awesome fontawesome.com --><span class="ms-2">图片</span></a>
+                    </div>
+                 
+                  </div>
+                </div>
+              </div>
+              <!-- 右臂部分 -->
+              <div class="col-auto ms-auto d-flex flex-column justify-content-between d-none d-md-block">
+                <!-- 时间 -->
+                <span class="badge badge-soft-light badge-pill  ms-0 me-0">1.19  16:25</span>
+                <!-- 收藏、追踪、议题信息 -->
+                <div class="col d-flex flex-column mt-2">
+                </div>
+              </div>
+            </div>
+
+
+            <div class="row border-bottom border-200 hover-actions-trigger hover-shadow py-2 px-1 mx-0 bg-white dark__bg-dark" data-href="app/email/email-detail.html">
+              <!-- 浮动按钮，收藏、议题、追踪、下载 -->
+              <div class="btn-group btn-group-sm z-index-2 hover-actions end-0 me-3" style="width: 10rem;">
+                <button class="btn btn-light dark__btn-white" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="收藏" aria-label="收藏">
+                  <svg t="1642957696359" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="29967" width="14" height="14"><path d="M284.458667 941.397333c-36.437333 15.637333-68.48-7.68-64.896-47.168l22.613333-248.917333-164.394667-188.053333c-26.069333-29.824-13.653333-67.562667 24.789334-76.309334l243.370666-55.381333 127.786667-214.677333c20.288-34.090667 59.946667-34.069333 80.213333 0l127.786667 214.677333 243.370667 55.381333c38.656 8.789333 50.858667 46.485333 24.789333 76.309334l-164.394667 188.053333 22.741334 249.002667c3.605333 39.509333-28.458667 62.805333-64.896 47.146666l-229.504-98.517333-229.376 98.453333z" fill="currentColor" p-id="29968"></path></svg>                </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="议题" aria-label="议题">
+                  <svg t="1642957351570" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="22825" width="14" height="14"><path d="M970.666667 213.333333H546.586667a10.573333 10.573333 0 0 1-7.54-3.126666L429.793333 100.953333A52.986667 52.986667 0 0 0 392.08 85.333333H96a53.393333 53.393333 0 0 0-53.333333 53.333334v704a53.393333 53.393333 0 0 0 53.333333 53.333333h874.666667a53.393333 53.393333 0 0 0 53.333333-53.333333V266.666667a53.393333 53.393333 0 0 0-53.333333-53.333334zM640 512a85.06 85.06 0 0 1-59.833333-24.553333l-71.673334 43a85.333333 85.333333 0 0 1-2.933333 56.726666l38.506667 28.88a85.193333 85.193333 0 1 1-25.626667 34.106667l-38.506667-28.88a85.333333 85.333333 0 1 1 6.566667-127.393333l71.673333-43A85.333333 85.333333 0 1 1 640 512z" fill="currentColor" p-id="22826"></path></svg> 
+                 </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="追踪" aria-label="追踪">
+                  <svg t="1643077003335" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2097" width="14" height="14"><path d="M617.262984 699.848712a206.166113 206.166113 0 0 1 0-68.704972L341.521567 510.833244a204.783822 204.783822 0 1 1 35.32521-263.505583l118.877008-39.881649a51.195956 51.195956 0 1 1 32.560628 97.067531l-119.132988 39.984042a207.855579 207.855579 0 0 1-10.341583 79.609711l260.382629 113.603825a204.783822 204.783822 0 1 1 0.153588 255.877386L409.100229 882.976645a153.587867 153.587867 0 1 1-26.263526-99.320154l234.426281-83.756583z m-310.247491-335.128725a51.042368 51.042368 0 0 1-23.857315-72.288689 102.391911 102.391911 0 1 0 23.857315 72.288689zM767.983877 307.175733a153.587867 153.587867 0 1 1 0-307.175733 153.587867 153.587867 0 0 1 0 307.175733z m0-102.391911a51.195956 51.195956 0 1 0 0-102.391911 51.195956 51.195956 0 0 0 0 102.391911z m51.195955 563.155511a102.391911 102.391911 0 1 0 0-204.783822 102.391911 102.391911 0 0 0 0 204.783822zM256.024322 921.527199a51.195956 51.195956 0 1 0 0-102.391911 51.195956 51.195956 0 0 0 0 102.391911z" fill="currentColor" p-id="2098"></path><path d="M767.983877 204.783822a51.195956 51.195956 0 1 1 0-102.391911 51.195956 51.195956 0 0 1 0 102.391911zM204.828366 460.7636a102.391911 102.391911 0 1 1 0-204.783822 102.391911 102.391911 0 0 1 0 204.783822z m614.351466 307.175733a102.391911 102.391911 0 1 1 0-204.783822 102.391911 102.391911 0 0 1 0 204.783822zM256.024322 921.527199a51.195956 51.195956 0 1 1 0-102.391911 51.195956 51.195956 0 0 1 0 102.391911z" fill="currentColor" p-id="2099" data-spm-anchor-id="a313x.7781069.0.i0" class=""></path></svg>
+                </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="下载" aria-label="下载">
+                  <svg t="1642957564625" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="25032" width="14" height="14"><path d="M877.49 381.468H668.638V68.191H355.36v313.277H146.51l365.489 365.49 365.49-365.49zM146.51 851.383v104.425h730.98V851.383H146.51z" fill="currentColor" p-id="25033"></path></svg>              
+                </button>
+              </div>
+
+              <div class="col-auto d-none d-md-block">
+                <div class="d-flex bg-white dark__bg-dark">
+                  <div class="form-check mb-0 fs-0">
+                   <!-- 复选框 -->
+                    <input class="form-check-input" type="checkbox" id="checkbox-2" data-bulk-select-row="data-bulk-select-row">
+                  </div><!-- <span class="fas text-warning fa-star ms-1" data-fa-transform="down-4"></span> Font Awesome fontawesome.com -->
+                </div>
+              </div>
+              <div class="col col-md-9 col-xxl-10">
+                <div class="row">
+                  <div class="col-md-4 col-xl-3 col-xxl-2 ps-md-0 mb-1 mb-md-0">
+                    <div class="d-flex position-relative">
+                      <!-- 媒体 -->
+                      <div class="avatar avatar-s">
+                        <!-- logo -->
+                        <img class="rounded-soft" src="assets/img/ico/weixin.svg" alt="">
+                      </div>
+                      <!-- 媒体名 -->
+                      <div class="flex-1 ms-2"><a class="fw-bold inbox-link " href="app/email/email-detail.html" >微信</a>
+                        <br class="d-none d-xl-block">
+                        <!-- 标签 -->
+                        <span class="badge badge-soft-success badge-pill ms-auto" data-bs-toggle="tooltip" data-bs-placement="right" title="热度">01</span>
+                        <span class="badge badge-soft-success badge-pill ms-auto" data-bs-toggle="tooltip" data-bs-placement="right" title="情感">正面</span>
+                        <div class="col mt-2 mt-xl-1">
+                          <span class="badge badge bg-primary badge-pill mt-0 ms-auto">一级关键词</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 中间部分 -->
+                  <div class="col">
+                    <!-- 标题 -->
+                    <a class="d-block inbox-link" href="#"><span class="fw-bold">这个是一个新闻的标题</span></a>
+                    <!-- 简介 -->
+                    <p class="mb-1"> 既然如此， 既然如何， 我们一般认为，抓住了问题的关键，其他一切则会迎刃而解。</p>
+                    <div class="col mt-2">
+                      <span class="badge rounded-pill badge-soft-warning bg-soft-warning ms-auto text-truncate" style="max-width: 50%;">新闻媒体名称</span>
+                      <span class="badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate" style="max-width: 50%;">#话题话题话题</span>
+                      <span class="badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate" style="max-width: 50%;">#话题话题话题话题</span>
+                      <span class=" d-md-none ms-auto position-absolute end-0 translate-middle-x badge badge-soft-light">1.21 12:21</span>
+                    </div>
+                    <!-- 标签，视频、图片、音频 -->
+                    <div class="col">
+                    </div>
+                 
+                  </div>
+                </div>
+              </div>
+              <!-- 右臂部分 -->
+              <div class="col-auto ms-auto d-flex flex-column justify-content-between d-none d-md-block">
+                <!-- 时间 -->
+                <span class="badge badge-soft-light badge-pill  ms-0 me-0">1.19  16:25</span>
+                <!-- 收藏、追踪、议题信息 -->
+                <div class="col d-flex flex-column mt-2">                </div>
+
+              </div>
+            </div>
+            
+            <div class="row border-bottom border-200 hover-actions-trigger hover-shadow py-2 px-1 mx-0 bg-white dark__bg-dark" data-href="app/email/email-detail.html">
+              <!-- 浮动按钮，收藏、议题、追踪、下载 -->
+              <div class="btn-group btn-group-sm z-index-2 hover-actions end-0 me-3" style="width: 10rem;">
+                <button class="btn btn-light dark__btn-white" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="收藏" aria-label="收藏">
+                  <svg t="1642957696359" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="29967" width="14" height="14"><path d="M284.458667 941.397333c-36.437333 15.637333-68.48-7.68-64.896-47.168l22.613333-248.917333-164.394667-188.053333c-26.069333-29.824-13.653333-67.562667 24.789334-76.309334l243.370666-55.381333 127.786667-214.677333c20.288-34.090667 59.946667-34.069333 80.213333 0l127.786667 214.677333 243.370667 55.381333c38.656 8.789333 50.858667 46.485333 24.789333 76.309334l-164.394667 188.053333 22.741334 249.002667c3.605333 39.509333-28.458667 62.805333-64.896 47.146666l-229.504-98.517333-229.376 98.453333z" fill="currentColor" p-id="29968"></path></svg>                </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="议题" aria-label="议题">
+                  <svg t="1642957351570" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="22825" width="14" height="14"><path d="M970.666667 213.333333H546.586667a10.573333 10.573333 0 0 1-7.54-3.126666L429.793333 100.953333A52.986667 52.986667 0 0 0 392.08 85.333333H96a53.393333 53.393333 0 0 0-53.333333 53.333334v704a53.393333 53.393333 0 0 0 53.333333 53.333333h874.666667a53.393333 53.393333 0 0 0 53.333333-53.333333V266.666667a53.393333 53.393333 0 0 0-53.333333-53.333334zM640 512a85.06 85.06 0 0 1-59.833333-24.553333l-71.673334 43a85.333333 85.333333 0 0 1-2.933333 56.726666l38.506667 28.88a85.193333 85.193333 0 1 1-25.626667 34.106667l-38.506667-28.88a85.333333 85.333333 0 1 1 6.566667-127.393333l71.673333-43A85.333333 85.333333 0 1 1 640 512z" fill="currentColor" p-id="22826"></path></svg> 
+                 </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="追踪" aria-label="追踪">
+                  <svg t="1643077003335" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2097" width="14" height="14"><path d="M617.262984 699.848712a206.166113 206.166113 0 0 1 0-68.704972L341.521567 510.833244a204.783822 204.783822 0 1 1 35.32521-263.505583l118.877008-39.881649a51.195956 51.195956 0 1 1 32.560628 97.067531l-119.132988 39.984042a207.855579 207.855579 0 0 1-10.341583 79.609711l260.382629 113.603825a204.783822 204.783822 0 1 1 0.153588 255.877386L409.100229 882.976645a153.587867 153.587867 0 1 1-26.263526-99.320154l234.426281-83.756583z m-310.247491-335.128725a51.042368 51.042368 0 0 1-23.857315-72.288689 102.391911 102.391911 0 1 0 23.857315 72.288689zM767.983877 307.175733a153.587867 153.587867 0 1 1 0-307.175733 153.587867 153.587867 0 0 1 0 307.175733z m0-102.391911a51.195956 51.195956 0 1 0 0-102.391911 51.195956 51.195956 0 0 0 0 102.391911z m51.195955 563.155511a102.391911 102.391911 0 1 0 0-204.783822 102.391911 102.391911 0 0 0 0 204.783822zM256.024322 921.527199a51.195956 51.195956 0 1 0 0-102.391911 51.195956 51.195956 0 0 0 0 102.391911z" fill="currentColor" p-id="2098"></path><path d="M767.983877 204.783822a51.195956 51.195956 0 1 1 0-102.391911 51.195956 51.195956 0 0 1 0 102.391911zM204.828366 460.7636a102.391911 102.391911 0 1 1 0-204.783822 102.391911 102.391911 0 0 1 0 204.783822z m614.351466 307.175733a102.391911 102.391911 0 1 1 0-204.783822 102.391911 102.391911 0 0 1 0 204.783822zM256.024322 921.527199a51.195956 51.195956 0 1 1 0-102.391911 51.195956 51.195956 0 0 1 0 102.391911z" fill="currentColor" p-id="2099" data-spm-anchor-id="a313x.7781069.0.i0" class=""></path></svg>
+                </button>
+                <button class="btn btn-light" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="下载" aria-label="下载">
+                  <svg t="1642957564625" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="25032" width="14" height="14"><path d="M877.49 381.468H668.638V68.191H355.36v313.277H146.51l365.489 365.49 365.49-365.49zM146.51 851.383v104.425h730.98V851.383H146.51z" fill="currentColor" p-id="25033"></path></svg>              
+                </button>
+              </div>
+
+              <div class="col-auto d-none d-md-block">
+                <div class="d-flex bg-white dark__bg-dark">
+                  <div class="form-check mb-0 fs-0">
+                   <!-- 复选框 -->
+                    <input class="form-check-input" type="checkbox" id="checkbox-2" data-bulk-select-row="data-bulk-select-row">
+                  </div><!-- <span class="fas text-warning fa-star ms-1" data-fa-transform="down-4"></span> Font Awesome fontawesome.com -->
+                </div>
+              </div>
+              <div class="col col-md-9 col-xxl-10">
+                <div class="row">
+                  <div class="col-md-4 col-xl-3 col-xxl-2 ps-md-0 mb-1 mb-md-0">
+                    <div class="d-flex position-relative">
+                      <!-- 媒体 -->
+                      <div class="avatar avatar-s">
+                        <!-- logo -->
+                        <img class="rounded-soft" src="assets/img/ico/xiaohongshu.svg" alt="">
+                      </div>
+                      <!-- 媒体名 -->
+                      <div class="flex-1 ms-2"><a class="fw-bold inbox-link " href="app/email/email-detail.html" >小红书</a>
+                        <br class="d-none d-xl-block">
+                        <!-- 标签 -->
+                        <span class="badge badge-soft-success badge-pill ms-auto" data-bs-toggle="tooltip" data-bs-placement="right" title="热度">01</span>
+                        <span class="badge badge-soft-success badge-pill ms-auto" data-bs-toggle="tooltip" data-bs-placement="right" title="情感">正面</span>
+                        <div class="col mt-2 mt-xl-1">
+                          <span class="badge badge bg-primary badge-pill mt-0 ms-auto">一级关键词</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 中间部分 -->
+                  <div class="col">
+                    <!-- 标题 -->
+                    <a class="d-block inbox-link" href="#"><span class="fw-bold">这个是一个新闻的标题</span></a>
+                    <!-- 简介 -->
+                    <p class="mb-1"> 既然如此， 既然如何， 我们一般认为，抓住了问题的关键，其他一切则会迎刃而解。</p>
+                    <div class="col mt-2">
+                      <span class="badge rounded-pill badge-soft-warning bg-soft-warning ms-auto text-truncate" style="max-width: 50%;">新闻媒体名称</span>
+                      <span class="badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate" style="max-width: 50%;">#话题话题话题</span>
+                      <span class="badge rounded-pill badge-soft-light bg-soft-info ms-auto text-truncate" style="max-width: 50%;">#话题话题话题话题</span>
+                      <span class=" d-md-none ms-auto position-absolute end-0 translate-middle-x badge badge-soft-light">1.21 12:21</span>
+                    </div>
+                    <!-- 标签，视频、图片、音频 -->
+                    <div class="col">
+                    </div>
+                 
+                  </div>
+                </div>
+              </div>
+              <!-- 右臂部分 -->
+              <div class="col-auto ms-auto d-flex flex-column justify-content-between d-none d-md-block">
+                <!-- 时间 -->
+                <span class="badge badge-soft-light badge-pill  ms-0 me-0">1.19  16:25</span>
+                <!-- 收藏、追踪、议题信息 -->
+                <div class="col d-flex flex-column mt-2">                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- 底部 -->
+          <div class="card-footer d-flex justify-content-between align-items-center"><small><span class="d-none d-sm-inline-block"> </span></small>
+            <div><small>总计354条，当前显示第1-12条</small>
+              <button class="btn btn-falcon-default btn-sm ms-1 ms-sm-2" type="button" disabled="disabled"><svg class="svg-inline--fa fa-chevron-left fa-w-10" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-left" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" data-fa-i2svg=""><path fill="currentColor" d="M34.52 239.03L228.87 44.69c9.37-9.37 24.57-9.37 33.94 0l22.67 22.67c9.36 9.36 9.37 24.52.04 33.9L131.49 256l154.02 154.75c9.34 9.38 9.32 24.54-.04 33.9l-22.67 22.67c-9.37 9.37-24.57 9.37-33.94 0L34.52 272.97c-9.37-9.37-9.37-24.57 0-33.94z"></path></svg><!-- <span class="fas fa-chevron-left"></span> Font Awesome fontawesome.com --></button>
+              <button class="btn btn-falcon-default btn-sm ms-1 ms-sm-2" type="button"><svg class="svg-inline--fa fa-chevron-right fa-w-10" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-right" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" data-fa-i2svg=""><path fill="currentColor" d="M285.476 272.971L91.132 467.314c-9.373 9.373-24.569 9.373-33.941 0l-22.667-22.667c-9.357-9.357-9.375-24.522-.04-33.901L188.505 256 34.484 101.255c-9.335-9.379-9.317-24.544.04-33.901l22.667-22.667c9.373-9.373 24.569-9.373 33.941 0L285.475 239.03c9.373 9.372 9.373 24.568.001 33.941z"></path></svg><!-- <span class="fas fa-chevron-right"></span> Font Awesome fontawesome.com --></button>
+            </div>
+          </div>
+        </div>
+  <!-- ===============================================-->
+  <!--    End of Main Content-->
+  <!-- ===============================================-->
+
+
+
+
+  <!-- ===============================================-->
+  <!--    JavaScripts-->
+  <!-- ===============================================-->
+  <script src="vendors/popper/popper.min.js"></script>
+  <script src="vendors/anchorjs/anchor.min.js"></script>
+  <script src="vendors/is/is.min.js"></script>
+  <script src="vendors/echarts/echarts.min.js"></script>
+  <script src="vendors/fontawesome/all.min.js"></script>
+  <script src="vendors/lodash/lodash.min.js"></script>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=window.scroll"></script>
+  <script src="vendors/list.js/list.min.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/echarts-example.js"></script>
+  <script src="vendors/choices/choices.min.js"></script>
+  <script src="assets/js/flatpickr.js"></script>
+</body>
+
+</html>

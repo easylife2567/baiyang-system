@@ -1,0 +1,4 @@
+getModifyPermission();
+getResetPassword();
+getModifyInfo();
+getAddUser();

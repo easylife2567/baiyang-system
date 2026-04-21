@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- ===============================================-->
+    <!--    Document Title-->
+    <!-- ===============================================-->
+    <title>任意时间段情感分析</title>
+  </head>
+
+  <body>
+    <!-- ===============================================-->
+    <!--    Main Content-->
+    <!-- ===============================================-->
+    <!-- 主体放在这里
+             -->
+    <!-- 上方导航栏 -->
+    <div class="card mb-3">
+      <div class="col">
+        <div class="card bg-100 shadow-none border">
+          <div class="row gx-0 flex-between-center">
+            <div class="col-sm-auto d-flex align-items-center">
+              <img
+                class="ms-n2 d-none d-lg-block"
+                src="assets/img/illustrations/crm-bar-chart.png"
+                alt=""
+                width="90"
+              />
+              <div>
+                <!-- <h6 class="text-primary fs--1 mb-0">Welcome to </h6> -->
+                <h4 class="text-primary fw-bold mb-0 ms-3 mt-3 ms-lg-0 mt-md-0">
+                  媒体报道量
+                </h4>
+              </div>
+              <img
+                class="ms-n4 d-md-none d-lg-block"
+                src="assets/img/illustrations/crm-line-chart.png"
+                alt=""
+                width="150"
+              />
+            </div>
+            <div class="col-md-auto p-3">
+              <form class="row align-items-center g-3">
+                <div class="col-auto">
+                  <h6 class="text-700 mb-0">选择日期:</h6>
+                </div>
+                <div class="col-md-auto position-relative">
+                  <input
+                    class="form-control datetimepicker"
+                    id="datepicker"
+                    type="text"
+                    placeholder="年/月/日"
+                    data-options='{"disableMobile":true}'
+                  />
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 主体 -->
+
+    <!--整体舆情情况-->
+
+    <div class="row mb-3 g-3">
+      <!--情感倾向占比-->
+      <div class="col-md-8 ps-md-2">
+        <div class="card echart-session-by-browser-card h-100">
+          <div class="card-header d-flex flex-between-center bg-light py-2">
+            <h6 class="mb-0">
+              当日媒体报道量<span class="badge badge-soft-success ms-1"
+                >Top12</span
+              >
+            </h6>
+            <div class="dropdown font-sans-serif btn-reveal-trigger">
+              <button
+                class="btn btn-link text-600 btn-sm dropdown-toggle dropdown-caret-none btn-reveal"
+                type="button"
+                id="dropdown-session-by-browser"
+                data-bs-toggle="dropdown"
+                data-boundary="viewport"
+                aria-haspopup="true"
+                aria-expanded="false"
+              >
+                <span class="fas fa-ellipsis-h fs--2"></span>
+              </button>
+              <div
+                class="dropdown-menu dropdown-menu-end border py-2"
+                aria-labelledby="dropdown-session-by-browser"
+              >
+                <button class="dropdown-item" id="report_count_download">
+                  下载
+                </button>
+              </div>
+            </div>
+          </div>
+          <div
+            class="card-body d-flex flex-column justify-content-between py-0"
+          >
+            <div class="my-auto py-3">
+              <!-- Find the JS file for the following chart at: src/js/charts/echarts/session-by-browser.js-->
+              <!-- If you are not using gulp based workflow, you can find the transpiled code at: public/assets/js/theme.js
+                                  <div class="echart-session-by-browser h-100" data-echart-responsive="true"></div>-->
+              <div
+                class="echart-horizontal-bar-chart-example d-none"
+                style="min-height: 360px"
+                data-echart-responsive="true"
+              ></div>
+              <img
+                id="mediaLoading"
+                src="./assets/img/loading.gif"
+                width="42px"
+                alt=""
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!--各媒体数量占比-->
+      <div class="col-md-4 ps-md-2">
+        <div class="card echart-session-by-browser-card h-100">
+          <div class="card-header d-flex flex-between-center bg-light py-2">
+            <h6 class="mb-0">
+              当日媒体报道量<span
+                id="mediaNum"
+                class="badge badge-soft-success ms-1"
+              ></span>
+            </h6>
+            <div class="dropdown font-sans-serif btn-reveal-trigger">
+              <button
+                class="btn btn-link text-600 btn-sm dropdown-toggle dropdown-caret-none btn-reveal"
+                type="button"
+                id="dropdown-session-by-browser"
+                data-bs-toggle="dropdown"
+                data-boundary="viewport"
+                aria-haspopup="true"
+                aria-expanded="false"
+              >
+                <span class="fas fa-ellipsis-h fs--2"></span>
+              </button>
+              <div
+                class="dropdown-menu dropdown-menu-end border py-2"
+                aria-labelledby="dropdown-session-by-browser"
+              >
+                <button class="dropdown-item" id="report_count_download">
+                  下载
+                </button>
+              </div>
+            </div>
+          </div>
+          <div
+            class="card-body p-2 scrollbar py-3"
+            id="media_count_list"
+            style="max-height: 360px"
+          >
+            <img
+              id="mediaLoading"
+              src="./assets/img/loading.gif"
+              width="42px"
+              alt=""
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row mb-3 g-3">
+      <div class="col ps-md-2">
+        <div class="card">
+          <div class="card-header d-flex flex-between-center bg-light py-2">
+            <h5 class="mb-0">
+              <span id="mediaChoice">请选择媒体</span>
+              <span id="reportClassNum" class="badge badge-soft-success"></span>
+            </h5>
+
+            <!-- 下载按钮 -->
+            <div class="dropdown font-sans-serif btn-reveal-trigger">
+              <button
+                class="btn btn-link text-600 btn-sm dropdown-toggle dropdown-caret-none btn-reveal"
+                type="button"
+                id="dropdown-session-by-browser"
+                data-bs-toggle="dropdown"
+                data-boundary="viewport"
+                aria-haspopup="true"
+                aria-expanded="false"
+              >
+                <span class="fas fa-ellipsis-h fs--2"></span>
+              </button>
+              <div
+                class="dropdown-menu dropdown-menu-end border py-2"
+                aria-labelledby="dropdown-session-by-browser"
+              >
+                <button class="dropdown-item" id="report_count_list">
+                  下载
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-body px-0 py-0">
+            <!-- 某媒体详细列表 -->
+            <div id="hacker-list">
+              <div class="table-responsive scrollbar">
+                <table class="table table-bordered table-striped fs--1 mb-0">
+                  <thead class="bg-200 text-900">
+                    <tr>
+                      <th data-sort="news">新闻标题</th>
+                      <th data-sort="count">报道数量</th>
+                      <th data-sort="platform">平台来源</th>
+                    </tr>
+                  </thead>
+                  <tbody class="list"></tbody>
+                </table>
+                <!-- 占位符 -->
+                <div class="" id="newsplace">
+                  <div
+                    class="row border-bottom border-200 hover-actions-trigger hover-shadow py-2 px-1 mx-0 bg-white dark__bg-dark"
+                  >
+                    <div class="col col-md-9 col-xxl-10">
+                      <div class="row">
+                        <!-- 中间部分 -->
+                        <div class="col">
+                          <p class="placeholder-glow">
+                            <span class="placeholder col-12"></span>
+                            <!-- <span class="placeholder col-12"></span> -->
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                        <div
+                      class="col-1 ms-0 d-flex flex-column justify-content-between d-none d-md-block"
+                        >
+                      <p class="placeholder-glow">
+                        <span class="placeholder col-12"></span>
+                      </p>
+                            </div>
+                    <div
+                      class="col-1 ms-0 d-flex flex-column justify-content-between d-none d-md-block"
+                    >
+                              <p class="placeholder-glow">
+                        <span class="placeholder col-12"></span>
+                              </p>
+                            </div>
+                          </div>
+                  <div
+                    class="row border-bottom border-200 hover-actions-trigger hover-shadow py-2 px-1 mx-0 bg-white dark__bg-dark"
+                  >
+                    <div class="col col-md-9 col-xxl-10">
+                      <div class="row">
+                        <!-- 中间部分 -->
+                        <div class="col">
+                          <p class="placeholder-glow">
+                            <span class="placeholder col-12"></span>
+                            <!-- <span class="placeholder col-12"></span> -->
+                          </p>
+                          </div>
+                        </div>
+                      </div>
+                    <div
+                      class="col-1 ms-0 d-flex flex-column justify-content-between d-none d-md-block"
+                    >
+                      <p class="placeholder-glow">
+                        <span class="placeholder col-12"></span>
+                      </p>
+                    </div>
+                    <div
+                      class="col-1 ms-0 d-flex flex-column justify-content-between d-none d-md-block"
+                    >
+                      <p class="placeholder-glow">
+                        <span class="placeholder col-12"></span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===============================================-->
+    <!--    End of Main Content-->
+    <!-- ===============================================-->
+
+    <!-- ===============================================-->
+    <!--    JavaScripts-->
+    <!-- ===============================================-->
+
+    <div class="outscript1">
+      <script src="assets/js/theme.js"></script>
+      <script src="assets/js/moment.js"></script>
+      <script src="assets/js/flatpickr.js"></script>
+      <script src="vendors/dayjs/dayjs.min.js"></script>
+      <script src="vendors/list.js/list.min.js"></script>
+      <script src="assets/analysis/js/report_function.js"></script>
+      <script src="assets/analysis/js/report_count.js"></script>
+      <script>
+        // 点击事件：当日媒体报道量下载
+        document.querySelectorAll("#report_count_download").forEach((item) => {
+          item.onclick = () => {
+            console.log("report_count_download");
+            downloadFromLocal();
+          };
+        });
+
+        // 点击事件：当日媒体新闻列表下载
+        document.getElementById("report_count_list").onclick = () => {
+          console.log("report_count_list");
+          downloadFromLocal_newsList();
+        };
+      </script>
+    </div>
+  </body>
+</html>

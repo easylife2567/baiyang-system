@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>白杨舆情系统</title>
+</head>
+
+
+<body>
+        <!-- 日期选择 -->
+        <div class="card mb-3">
+          <div class="col">
+            <div class="card bg-100 shadow-none border">
+              <div class="row gx-0 flex-between-center">
+                <div class="col-sm-auto d-flex align-items-center">
+                  <img class="ms-n2 d-none d-lg-block" src="assets/img/illustrations/crm-bar-chart.png" alt="" width="90" />
+                  <div>
+                    <!-- <h6 class="text-primary fs--1 mb-0">Welcome to </h6> -->
+                    <h4 class="text-primary fw-bold mb-0 ms-3 mt-3 ms-lg-0 mt-md-0">总体趋势分析
+                        
+                    </h4>
+                  </div>
+                  <img class="ms-n4 d-none d-lg-block" src="assets/img/illustrations/crm-line-chart.png" alt="" width="150" />
+                </div>
+                <div class="col-md-auto p-3">
+                  <form class="row align-items-center g-3">
+                    <div class="col-auto">
+                      <h6 class="text-700 mb-0">选择日期:</h6>
+                    </div>
+                    <div class="col-md-auto position-relative">
+                      <input
+                        class="form-control form-control-sm datetimepicker ps-4"
+                        id="CRMDateRange" type="text"
+                        data-options="{&quot;mode&quot;:&quot;range&quot;,&quot;dateFormat&quot;:&quot;M d&quot;,&quot;disableMobile&quot;:true , &quot;defaultDate&quot;: [&quot;Nov 22&quot;, &quot;Nov 29&quot;] }" />
+                      <span class="fas fa-calendar-alt text-primary position-absolute top-50 translate-middle-y ms-2"></span>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+
+        <!--数量总览  -->
+        <div class="col-xxl-12 col-lg-12">
+          <div class="card h-100 mb-3">
+            <div class="bg-holder bg-card" style="background-image:url(assets/img/icons/spot-illustrations/corner-3.png);">
+            </div>
+            <!--/.bg-holder-->
+
+            <div class="card-body z-index-1">
+              <div class="row g-2 h-100 align-items-end">
+                <div class="col-sm-6 col-md-3">
+                  <div class="d-flex position-relative">
+                    <div class="avatar avatar-xl align-self-center m-3">
+                      <!-- logo -->
+                      <img  src="assets/img/ico/信息总量.svg" alt="">
+                    </div>
+                    <div class="flex-1 align-self-center"><a class="stretched-link" href="#!">
+                        <p class="mb-0 fs--5 text-500">信息总量</p>
+                      </a>
+                      <h4 id="dataOverview_total" class="text-800 mb-0 ">null</h4>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-6 col-md-3">
+                  <div class="d-flex position-relative">
+                    <div class="avatar avatar-xl align-self-center m-3">
+                      <!-- logo -->
+                      <img  src="assets/img/ico/正面信息.svg" alt="">
+                    </div>
+                    <div class="flex-1 align-self-center"><a class="stretched-link" href="#!">
+                        <p class="mb-0 fs--5 text-500">正面信息</p>
+                      </a>
+                      <h4 id="dataOverview_positiveTotal" class="text-800 mb-0 ">null</h4>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-6 col-md-3">
+                  <div class="d-flex position-relative">
+                    <div class="avatar avatar-xl align-self-center m-3">
+                      <!-- logo -->
+                      <img  src="assets/img/ico/中性信息.svg" alt="">
+                    </div>
+                    <div class="flex-1 align-self-center"><a class="stretched-link" href="#!">
+                        <p class="mb-0 fs--5 text-500">中性信息</p>
+                      </a>
+                      <h4 id="dataOverview_neutralTotal" class="text-800 mb-0 ">null</h4>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-6 col-md-3">
+                  <div class="d-flex position-relative">
+                    <div class="avatar avatar-xl align-self-center m-3">
+                      <!-- logo -->
+                      <img  src="assets/img/ico/负面信息.svg" alt="">
+                    </div>
+                    <div class="flex-1 align-self-center"><a class="stretched-link" href="#!">
+                        <p class="mb-0 fs--5 text-500">负面信息</p>
+                      </a>
+                      <h4 id="dataOverview_negativeTotal" class="text-800 mb-0 ">null</h4>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 折线图1 总量趋势-->
+        <div class="col-xxl-12">
+          <div class="card h-100 mb-3">
+            <div class="card-header d-flex flex-between-center py-2">
+              <h6 class="mb-0">总量趋势</h6>
+              <div class="col-auto">
+                <a class="btn btn-falcon-primary btn-sm" href="../../../app/email/compose.html"><span class="fas fa-download me-1" data-fa-transform="shrink-3"></span>下载</a>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <div class="dataSummaryZongliang" style="width:100%;height:300px;"></div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- 折线图2 分平台趋势-->
+        <div class="col-xxl-12">
+          <div class="card h-100 mb-3">
+            <div class="card-header d-flex flex-between-center py-2">
+              <h6 class="mb-0">分平台趋势</h6>
+              <div class="col-auto">
+                <a class="btn btn-falcon-primary btn-sm" href="app/email/compose.html"><span class="fas fa-download me-1" data-fa-transform="shrink-3"></span>下载</a>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <div class="dataSummaryFenpingtai" style="width:100%;height:300px;" data-echart-responsive="true"></div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- 折线图3 -->
+        <div class="row g-0">
+          <!-- 折线图3-1 情感走势-->
+          <div class="col-lg-6 pe-lg-2 mb-3">
+            <div class="card h-lg-100 overflow-hidden">
+              <div class="card-header bg-light">
+                <div class="row align-items-center">
+                  <div class="col">
+                    <h6 class="mb-0">情感走势</h6>
+                  </div>
+                  <div class="col-auto">
+                    <a class="btn btn-falcon-primary btn-sm" href="app/email/compose.html"><span class="fas fa-download me-1" data-fa-transform="shrink-3"></span>下载</a>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body p-0">
+                <div class="emotionalTrendQinggan"  style="width:100%;height:300px;"></div>
+              </div>
+              
+            </div>
+          </div>
+          <!-- 折线图3-2 -->
+          <div class="col-lg-6 ps-lg-2 mb-3">
+            <div class="card h-lg-100">
+              <div class="card-header">
+                <div class="row flex-between-center">
+                  <div class="col-auto">
+                    <h6 class="mb-0">情绪走势</h6>
+                  </div>
+                  <div class="col-auto">
+                    <a class="btn btn-falcon-primary btn-sm" href="app/email/compose.html"><span class="fas fa-download me-1" data-fa-transform="shrink-3"></span>下载</a>
+                  </div>
+                  
+                </div>
+              </div>
+              <div class="card-body h-100 p-0">
+                <div class="card-body p-0">
+                  <div id="emotional trend" style="width:100%;height:300px;"></div>
+                    <script type="text/javascript">
+                      // 基于准备好的dom，初始化echarts实例
+                      var myChart = echarts.init(document.getElementById('emotional trend'));
+    
+                      // 指定图表的配置项和数据
+                      option = {
+                        grid:{
+                          x:80,
+                          y:20,
+                        },
+                      tooltip: {
+                        trigger: 'axis',
+                        axisPointer: {
+                          animation: false
+                        }
+                      },
+                      legend: {
+                        left: 'center',
+                        bottom: 'bottom',
+                        type:'scroll',
+                      },
+                      xAxis: {
+                        type: 'category',
+                        data: ['01-10', '01-11', '01-12', '01-13', '01-14', '01-15', '01-16']
+                      },
+                      yAxis: {
+                        type: 'value'
+                      },
+                      series: [
+                        {
+                          name: '悲伤',
+                          data: [1553, 1546, 1247, 1266, 1341, 1033, 1024],
+                          type: 'line',
+                          smooth: true
+                        },
+                        {
+                          name: '恐惧',
+                          data: [133, 224, 165, 156, 241, 133, 222],
+                          type: 'line',
+                          smooth: true
+                        },
+                        {
+                          name: '喜悦',
+                          data: [953, 546, 847, 686, 964, 888, 896],
+                          type: 'line',
+                          smooth: true
+                        },
+                        {
+                          name: '愤怒',
+                          data: [253, 146, 247, 286, 264, 488, 396],
+                          type: 'line',
+                          smooth: true
+                        },
+                        {
+                          name: '厌恶',
+                          data: [200, 503, 701, 306, 502, 300, 200],
+                          type: 'line',
+                          smooth: true
+                        },
+                        {
+                          name: '赞扬',
+                          data: [2020, 2302, 2001, 2304, 2290, 2330, 2320],
+                          type: 'line',
+                          smooth: true
+                        },
+                      ]
+                    };
+                      // 使用刚指定的配置项和数据显示图表。
+                      myChart.setOption(option);
+                      window.addEventListener("resize", function () {
+                          myChart.resize();
+                      });
+                    </script>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+  <!-- ===============================================-->
+  <!--    End of Main Content-->
+  <!-- ===============================================-->
+
+
+
+
+
+  <!-- ===============================================-->
+  <!--    JavaScripts-->
+  <!-- ===============================================-->
+    <script src="assets/js/theme.js"></script>
+    <script src="assets/js/moment.js"></script>
+    <script src="vendors/dayjs/dayjs.min.js"></script>
+    <script src="vendors/choices/choices.min.js"></script>
+    <script src="assets/js/flatpickr.js"></script>
+    <script src="assets/allTrend/js/allTrend_function.js"></script>
+    <script src="assets/allTrend/js/allTrend.js"></script>
+    
+</body>
+
+</html>

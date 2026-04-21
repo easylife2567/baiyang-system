@@ -1,0 +1,35 @@
+{
+    "bigEvent":[
+          {
+          	"keyword": "中国传媒大学",
+          	"unit": "中国传媒大学",
+          	"includeKeywords": "学院，学生，中传，梆子井，大学，传媒，读书，学习",
+          	"excludeKeywords": "中传来，中传出，中传到，中传声"
+          },
+         {
+         	"keyword": "中传",
+         	"unit": "中国传媒大学",
+         	"includeKeywords": "学院，学生，中传，梆子井，大学，传媒，读书，学习",
+         	"excludeKeywords": "中传来，中传出，中传到，中传声，回传，前传,中传开,实战中传,中传递,口中传,中传了,传中传,中传给，中传唱，中传了，中传得,中传着，中传射，手中传,心中传，曲中传,中传上来,中传遍"
+         },
+		 {
+		 	"keyword": "北广",
+		 	"unit": "中国传媒大学",
+		 	"includeKeywords": "中国传媒大学,中传,北广,广院",
+		 	"excludeKeywords": "中国传媒大学,中传,北广,广院"
+		 },
+		 {
+		 	"keyword": "北京广播学院",
+		 	"unit": "中国传媒大学",
+		 	"includeKeywords": "北广上,北广深,北广文资,北广场",
+		 	"excludeKeywords": "北广上,北广深,北广文资,北广场"
+		 },
+		 {
+		 	"keyword": "梆子井",
+		 	"unit": "中国传媒大学",
+		 	"includeKeywords": "中国传媒大学,中传,北广,广院,北京广播学院",
+		 	"excludeKeywords": "中国传媒大学,中传,北广,广院,北京广播学院"
+		 }
+    ]
+   
+}

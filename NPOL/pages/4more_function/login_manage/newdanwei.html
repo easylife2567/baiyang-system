@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+  <!-- ===============================================-->
+  <!--    Document Title-->
+  <!-- ===============================================-->
+  <title>白杨舆情系统</title>
+  <!-- <script src="../../../assets/js/bootstrap-table.js"></script>
+	<script src="../../../assets/js/bootstrap-table-zh-CN.js"></script> -->
+
+
+
+  <!-- ===============================================-->
+  <!--    Stylesheets-->
+  <!-- ===============================================-->
+</head>
+
+
+<body>
+  <!-- ===============================================-->
+  <!--    Main Content-->
+  <!-- ===============================================-->
+  <!-- 标题 -->
+  <div class="card mb-3">
+    <div class="col">
+      <div class="card bg-100 shadow-none border">
+        <div class="row gx-0 flex-between-center">
+          <div class="col-sm-auto d-flex align-items-center">
+            <img class="ms-n2 d-none d-lg-block" src="assets/img/illustrations/crm-bar-chart.png" alt="" width="90" />
+            <div>
+              <!-- <h6 class="text-primary fs--1 mb-0">Welcome to </h6> -->
+              <h4 class="text-primary fw-bold mb-0 ms-3 mt-3 ms-lg-0 mt-md-0">单位管理
+
+              </h4>
+            </div>
+            <img class="ms-n4 d-none d-lg-block" src="assets/img/illustrations/crm-line-chart.png" alt="" width="150" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- 主体 -->
+  <div class="card h-lg-100 overflow-hidden">
+    <div class="card-body p-0">
+      <div class="table-responsive scrollbar">
+        <div id="toolbar">
+
+          <button class="btn btn-falcon-primary position-relative me-1 ms-3 mb-3 mt-3" type="button"
+            data-bs-toggle="modal" data-bs-target="#add-modalDanwei" id="addDanweiButton">
+            <span class="fas fa-plus me-1" data-fa-transform="shrink-3"></span>
+            添加单位
+          </button>
+
+          <button class="btn btn-falcon-primary position-relative ms-3 fenpage" type="button" id="changeUserButton">
+						分页显示
+					</button>
+
+        </div>
+        <table class="table table-striped overflow-hidden mb-0 fs--1 border-200" id="danweiTable">
+
+        </table>
+        <!-- 加载动画 -->
+        <img class="center-block" id="loading_danwei" src="./assets/img/loading.gif" width="100px" alt="" />
+        <!-- <div class="loadinguser">
+					<img class="center-block" id="loading_user" src="./assets/img/loading.gif"
+						width="100px" alt="" />
+				</div> -->
+        <!-- 加载动画结束 -->
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ---------------------- -->
+
+
+  <!-- 新增单位 -->
+  <div class="col-6">
+    <!-- 新增弹窗 -->
+    <div class="modal fade" id="add-modalDanwei" tabindex="-1" role="dialog" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 500px">
+        <div class="modal-content position-relative">
+          <div class="position-absolute top-0 end-0 mt-2 me-2 z-index-1">
+            <button class="btn-close btn btn-sm btn-circle d-flex flex-center transition-base" data-bs-dismiss="modal"
+              aria-label="Close"></button>
+          </div>
+          <div class="modal-body p-0">
+            <div class="rounded-top-lg py-3 ps-4 pe-6 bg-light">
+              <h4 class="mb-1" id="modalExampleDemoLabel">新增单位</h4>
+            </div>
+            <div class="p-4 pb-0">
+              <form>
+                <div class="mb-3">
+                  <label class="col-form-label" for="recipient-name">单位名称:</label>
+                  <input class="form-control" id="addDanweiName" type="text" placeholder="单位名称" />
+                </div>
+                <div class="mb-3">
+                  <label class="col-form-label" for="recipient-name">服务器IP:</label>
+                  <input class="form-control" id="addServerIP" type="text" placeholder="serverIP" />
+                </div>
+                <div class="mb-3">
+                  <label class="col-form-label" for="recipient-name">数据库名称:</label>
+                  <input class="form-control" id="addCorpus" type="text" placeholder="corpus" />
+                </div>
+                <div class="mb-3">
+                  <label class="col-form-label" for="recipient-name">用户名:</label>
+                  <input class="form-control" id="addDanweiUserName" type="text" placeholder="用户名" />
+                </div>
+                <div class="mb-3">
+                  <label class="col-form-label" for="recipient-name">密码:</label>
+                  <input class="form-control" id="addDanweiPsw" type="password" placeholder="密码" />
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" type="button" data-bs-dismiss="modal">关闭</button>
+            <button class="btn btn-primary" type="button" id="addDanweisave">保存</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+   <!--删除单位-->
+	<div class="modal fade" id="deldanwei-modal" tabindex="-1" role="dialog" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 500px">
+			<div class="modal-content position-relative">
+				<div class="position-absolute top-0 end-0 mt-2 me-2 z-index-1">
+					<button class="btn-close btn btn-sm btn-circle d-flex flex-center transition-base" data-bs-dismiss="modal"
+						aria-label="Close"></button>
+				</div>
+				<div class="modal-body p-0">
+					<div class="rounded-top-lg py-3 ps-4 pe-6 bg-light">
+						<h4 class="mb-1" id="modalExampleDemoLabel">删除用户</h4>
+					</div>
+					<div class="p-4 pb-0">
+						<div class="mb-3">
+							<label class="col-form-label" for="recipient-name">单位：</label>
+							<input class="form-control" type="text" id="delDanwei" disabled="true" />
+						</div>
+						<div class="mb-3">
+							<label class="col-form-label" for="recipient-name">数据库名称：</label>
+							<input class="form-control" type="text" id="delCorpus" disabled="true" />
+						</div>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<button class="btn btn-secondary" type="button" data-bs-dismiss="modal">
+						取消
+					</button>
+					<button class="btn btn-primary" type="button" id="delDanweiBtn">
+						删除
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+  <!--修改弹窗-->
+  <div class="modal fade" id="modifydanwei-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 500px">
+      <div class="modal-content position-relative">
+        <div class="position-absolute top-0 end-0 mt-2 me-2 z-index-1">
+          <button class="btn-close btn btn-sm btn-circle d-flex flex-center transition-base" data-bs-dismiss="modal"
+            aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-0">
+          <div class="rounded-top-lg py-3 ps-4 pe-6 bg-light">
+            <h4 class="mb-1" id="modalExampleDemoLabel">修改信息</h4>
+          </div>
+          <div class="p-4 pb-0">
+            <form>
+              <div class="mb-3">
+                <label class="col-form-label" for="recipient-name">单位名：</label>
+                <input class="form-control" type="text" id="modifyDanweiName" />
+              </div>
+              <div class="mb-3">
+                <label class="col-form-label" for="recipient-name">服务器IP：</label>
+                <input class="form-control" type="text" id="modifyServerIP" />
+              </div>
+              <div class="mb-3">
+                <label class="col-form-label" for="recipient-name">数据库：</label>
+                <input class="form-control" type="text" id="modifyCorpus" />
+              </div>
+              <div class="mb-3">
+                <label class="col-form-label" for="recipient-name">数据库用户名：</label>
+                <input class="form-control" type="text" id="modifyDBUsername" />
+              </div>
+              <div class="mb-3">
+                <label class="col-form-label" for="recipient-name">数据库密码：</label>
+                <input class="form-control" type="password" id="modifyDBPsw" />
+              </div>
+            </form>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" type="button" data-bs-dismiss="modal">关闭</button>
+          <button class="btn btn-primary" type="button" id="danweiInfoSave">保存 </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+  <!-- ===============================================-->
+  <!--    End of Main Content-->
+  <!-- ===============================================-->
+
+
+  <!-- ===============================================-->
+  <!--    JavaScripts-->
+  <!-- ===============================================-->
+  <div class="outscript1">
+    <script src="assets/js/bootstrap-table.js"></script>
+    <script src="assets/js/bootstrap-table-zh-CN.js"></script>
+    <script src="assets/moreFunction/js/danwei_new.js"></script>
+    <!-- <script src="assets/moreFunction/js/danwei_new .js"></script> -->
+  </div>
+</body>
+<style>
+  #userDanwei {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .danwei {
+    flex: 1;
+    min-width: calc((100% - 10px) / 2);
+  }
+
+  #loading_user {
+    display: block;
+    position: relative;
+    margin: 0 auto;
+  }
+</style>
+
+</html>

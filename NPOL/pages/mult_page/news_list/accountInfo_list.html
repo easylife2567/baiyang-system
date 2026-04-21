@@ -1,0 +1,234 @@
+<html>
+
+<head>
+  <meta name="referrer" content="no-referrer" />
+
+
+  <!-- ===============================================-->
+  <!--    Stylesheets-->
+  <!-- ===============================================-->
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link
+    href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,500,600,700%7cPoppins:300,400,500,600,700,800,900&amp;display=swap"
+    rel="stylesheet">
+  <link href="vendors/overlayscrollbars/OverlayScrollbars.min.css" rel="stylesheet">
+  <!-- <link href="assets/css/theme-rtl.min.css" rel="stylesheet" id="style-rtl"> -->
+  <link href="assets/css/theme.min.css" rel="stylesheet" id="style-default">
+  <link href="assets/css/user-rtl.min.css" rel="stylesheet" id="user-style-rtl">
+  <link href="assets/css/user.min.css" rel="stylesheet" id="user-style-default">
+  <link href="vendors/choices/choices.min.css" rel="stylesheet" />
+  <link href="vendors/flatpickr/flatpickr.min.css" rel="stylesheet" />
+  <link href="vendors/glightbox/glightbox.min.css" rel="stylesheet" />
+</head>
+
+<body>
+  <div class="card mb-3">
+    <!-- 顶部 -->
+
+    <div class="card-header">
+      <h6 class="mb-0">最近发布</h6>
+    </div>
+
+
+
+
+
+    <div class="card-body fs--1 border-top border-200 p-0" id="newslists">
+      <!-- 分割栏 -->
+
+
+
+
+
+
+    </div>
+
+    <!-- 底部 -->
+    <div class="card-footer d-flex justify-content-between align-items-center"><small><span
+          class="d-none d-sm-inline-block"> </span></small>
+      <div>
+        <small id="totalNums"></small><small id="nowPageRange"></small>
+        <button id="previousPage" class="btn btn-falcon-default btn-sm ms-1 ms-sm-2" type="button"
+          disabled="disabled"><svg class="svg-inline--fa fa-chevron-left fa-w-10" aria-hidden="true" focusable="false"
+            data-prefix="fas" data-icon="chevron-left" role="img" xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 320 512" data-fa-i2svg="">
+            <path fill="currentColor"
+              d="M34.52 239.03L228.87 44.69c9.37-9.37 24.57-9.37 33.94 0l22.67 22.67c9.36 9.36 9.37 24.52.04 33.9L131.49 256l154.02 154.75c9.34 9.38 9.32 24.54-.04 33.9l-22.67 22.67c-9.37 9.37-24.57 9.37-33.94 0L34.52 272.97c-9.37-9.37-9.37-24.57 0-33.94z">
+            </path>
+          </svg><!-- <span class="fas fa-chevron-left"></span> Font Awesome fontawesome.com --></button>
+        <button id="nextPage" class="btn btn-falcon-default btn-sm ms-1 ms-sm-2" type="button"><svg
+            class="svg-inline--fa fa-chevron-right fa-w-10" aria-hidden="true" focusable="false" data-prefix="fas"
+            data-icon="chevron-right" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"
+            data-fa-i2svg="">
+            <path fill="currentColor"
+              d="M285.476 272.971L91.132 467.314c-9.373 9.373-24.569 9.373-33.941 0l-22.667-22.667c-9.357-9.357-9.375-24.522-.04-33.901L188.505 256 34.484 101.255c-9.335-9.379-9.317-24.544.04-33.901l22.667-22.667c9.373-9.373 24.569-9.373 33.941 0L285.475 239.03c9.373 9.372 9.373 24.568.001 33.941z">
+            </path>
+          </svg><!-- <span class="fas fa-chevron-right"></span> Font Awesome fontawesome.com --></button>
+      </div>
+    </div>
+  </div>
+
+
+
+
+  <div class="modal fade" tabindex="-1" role="dialog" aria-labelledby="kanban-modal-label-1" aria-hidden="true"
+    id="newsDetail-kanban">
+    <div class="modal-dialog modal-lg mt-6" role="document">
+      <div class="modal-content border-0">
+        <div class="position-absolute top-0 end-0 mt-3 me-3 z-index-1">
+          <button class="btn-close btn btn-sm btn-circle d-flex flex-center transition-base" data-bs-dismiss="modal"
+            aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-0">
+          <div class="bg-light rounded-top-lg py-3 ps-4 pe-6">
+
+            <div class="d-flex align-items-center position-relative">
+              <div class="avatar avatar-2xl status-online"><img id="titlefacepng" class="rounded-circle"
+                  src="assets/img/allFacePng/mengyang_weibo.png" alt=""></div>
+              <div class="flex-1 ms-3">
+                <div class="d-flex position-relative">
+                  <div class="avatar avatar-s "><img id="titleMedia" class="rounded-soft mt-1 me-2" style="width: 32px" src="assets/img/ico/微博.svg" alt="">
+                  </div>
+                  <div class="flex-1 ms-3">
+                    <h3 id="titleUserName">asdasdasd</h3>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <h4 class="mb-1" id="kanban-modal-label-1">这个是文章的标题</h4>
+          </div>
+          <div class="p-4">
+            <div class="row">
+              <div class="col-lg-9">
+                <div class="d-flex"><span class="fa-stack ms-n1 me-3"><i
+                      class="fas fa-circle fa-stack-2x text-200"></i><i
+                      class="fa-inverse fa-stack-1x text-primary fas fa-align-left"
+                      data-fa-transform="shrink-2"></i></span>
+                  <div class="flex-1">
+                    <h5 class="mb-2 fs-0">摘要</h5>
+                    <p class="text-word-break fs--1" id="newsInfoText">这是文字文本信息，可能是推文，可能是摘要，也可能是视频简介
+                    </p>
+                    <p class="text-word-break fs--1" id="newsInfoTextLong">
+                    </p>
+                    <p class="text-word-break fs--1">原文链接：<a id="newsInfoUrl"
+                        href="https://prium.github.io/falcon/v3.5.1/index.html"
+                        target="_blank">https://prium.github.io/falcon/v3.5.1/index.html</a></p>
+                    <hr class="my-4" />
+                  </div>
+                </div>
+                <div class="d-flex"><span class="fa-stack ms-n1 me-3"><i
+                      class="fas fa-circle fa-stack-2x text-200"></i><i
+                      class="fa-inverse fa-stack-1x text-primary fas fa-user" data-fa-transform="shrink-2"></i></span>
+                  <div class="flex-1">
+                    <h5 class="mb-2 fs-0">信息</h5>
+                    <div class="row">
+                      <div class="col-md-6">
+
+                        <div class="d-flex position-relative">
+                          <p class="text-word-break fs--1 mb-2">发布平台：</p>
+                          <!-- 媒体 -->
+                          <div class="avatar avatar-s">
+                            <!-- logo -->
+                            <img class="rounded-soft" id="newsInfoPlatformLogo" src="assets/img/ico/微博.svg" alt="">
+                          </div>
+                          <!-- 媒体名 -->
+                          <a class="fs--1 ms-1 mb-2" id="newsInfoPlatform">微博</a>
+
+                        </div>
+                        <div class="d-flex position-relative">
+                          <p class="text-word-break fs--1 mb-2">发布账号：</p>
+                          <p class="text-word-break fs--1 mb-2" id="newsInfoAccount">这是发布的账号</p>
+                        </div>
+                        <div class="d-flex position-relative">
+                          <p class="text-word-break fs--1 mb-2">发布时间：</p>
+                          <p class="text-word-break fs--1 mb-2" id="newsInfoTime">3-21 03:21</p>
+                        </div>
+
+                      </div>
+                      <div class="col-md-6">
+                        <div class="d-flex position-relative">
+                          <p class="text-word-break fs--1 mb-2">账户归属：</p>
+                          <span class="badge badge bg-primary badge-pill mb-2" id="newsInfoRealName">一级关键词</span>
+                        </div>
+                        <div class="d-flex position-relative">
+                          <p class="text-word-break fs--1 mb-2">情感倾向：</p>
+                          <span class="badge badge-soft-success badge-pill mb-2" id="newsInfoEmotion"
+                            data-bs-toggle="tooltip" data-bs-placement="right" title="情感">正面</span>
+                        </div>
+                        <div class="d-flex position-relative">
+                          <p class="text-word-break fs--1 mb-2">风险预警：</p>
+                          <span class="badge bg-success badge-pill mb-2">无预警风险</span>
+                        </div>
+
+                      </div>
+                    </div>
+
+                    <hr class="my-4" />
+                  </div>
+                </div>
+
+                <div class="d-flex"> <span class="fa-stack ms-n1 me-3"><i
+                      class="fas fa-circle fa-stack-2x text-200"></i><i
+                      class="fa-inverse fa-stack-1x text-primary fas fa-paperclip"
+                      data-fa-transform="shrink-2"></i></span>
+                  <div class="flex-1">
+                    <div class="d-flex justify-content-between mb-2">
+                      <h5 class="mb-0 fs-0">图片/视频</h5>
+
+                    </div>
+                    <div class="row  mb-3">
+                      <div id="newsInfoPic" class="col-6 p-1">
+
+                      </div>
+                      <div id="newsInfoVed" class="col-12 p-1">
+
+                      </div>
+                    </div>
+
+
+                  </div>
+                </div>
+
+              </div>
+              <div class="col-lg-3">
+                <h6 class="mt-5 mt-lg-0">操作</h6>
+                <ul class="nav flex-lg-column fs--1">
+                  <li class="nav-item me-2 me-lg-0"><a id="sourceUrl"
+                      class="nav-link nav-link-card-details text-100 bg-primary" href="" target="_blank"> <span
+                        class="fas fa-arrow-right me-2"></span>阅读原文</a></li>
+                  <li class="nav-item me-2 me-lg-0"><a class="nav-link nav-link-card-details" href="#!"> <span
+                        class="far fa-copy me-2"> </span>复制信息</a></li>
+                  <li class="nav-item me-2 me-lg-0"><a class="nav-link nav-link-card-details" href="#!"> <span
+                        class="fas fa-check me-2"></span>下载</a></li>
+                </ul>
+
+                <!-- <h6 class="mt-3">添加</h6>
+                <ul class="options nav flex-lg-column fs--1">
+
+                  <li class="nav-item me-2 me-lg-0"><a class="nav-link nav-link-card-details" href="#!"> <span
+                        class="fas fa-user me-2"></span>关注发布账户</a></li>
+                  <li class="nav-item me-2 me-lg-0"><a id="panel-collect" class="nav-link nav-link-card-details"
+                      href="#!" tag="1"><span class="fas fa-star me-2"></span><span id="collected-word">收藏</span></a>
+                  </li>
+                  <li class="nav-item me-2 me-lg-0"><a id="panel-track" class="nav-link nav-link-card-details" href="#!"
+                      tag="1"> <span class="fab fa-hubspot me-2"></span id="tracked-word">追踪</a></li>
+                  <li class="nav-item me-2 me-lg-0"><a id="panel-issue" class="nav-link nav-link-card-details" href="#!"
+                      tag="1"> <span class="fas fa-paperclip me-2"></span id="issue-word">议题</a></li>
+
+                </ul> -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</body>
+
+</html>
+
+<div class="outscript2">
+
+</div>

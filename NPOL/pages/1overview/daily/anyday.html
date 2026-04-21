@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        <!-- ===============================================-->
+        <!--    Document Title-->
+        <!-- ===============================================-->
+        <title>白杨舆情系统</title>
+
+        <!-- ===============================================-->
+        <!--    Favicons-->
+        <!-- ===============================================-->
+
+        <!-- <link rel="manifest" href="assets/img/favicons/manifest.json"> -->
+        <meta name="theme-color" content="#ffffff" />
+
+        <!-- ===============================================-->
+        <!--    Stylesheets-->
+        <!-- ===============================================-->
+        <!-- <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link
+    href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,500,600,700%7cPoppins:300,400,500,600,700,800,900&amp;display=swap"
+    rel="stylesheet">
+  <link href="vendors/overlayscrollbars/OverlayScrollbars.min.css" rel="stylesheet">
+  <link href="assets/css/theme.min.css" rel="stylesheet" id="style-default">
+  <link href="assets/css/user-rtl.min.css" rel="stylesheet" id="user-style-rtl">
+  <link href="assets/css/user.min.css" rel="stylesheet" id="user-style-default">
+  <link href="vendors/choices/choices.min.css" rel="stylesheet" />
+  <link href="vendors/flatpickr/flatpickr.min.css" rel="stylesheet" /> -->
+    </head>
+
+    <body>
+        <!-- ===============================================-->
+        <!--    Main Content-->
+        <!-- ===============================================-->
+        <!-- 下 -->
+        <!-- 导航日期部分 -->
+        <div class="card mb-3">
+            <div class="col">
+                <div class="card bg-100 shadow-none border">
+                    <div class="row gx-0 flex-between-center">
+                        <div class="col-sm-auto d-flex align-items-center">
+                            <img
+                                class="ms-n2 d-none d-lg-block"
+                                src="assets/img/illustrations/crm-bar-chart.png"
+                                alt=""
+                                width="90"
+                            />
+                            <div>
+                                <!-- <h6 class="text-primary fs--1 mb-0">Welcome to </h6> -->
+                                <h4 class="text-primary fw-bold mb-0 ms-3 mt-3 ms-lg-0 mt-md-0">
+                                    任意时间段舆情
+                                </h4>
+                            </div>
+                            <img
+                                class="ms-n4 d-none d-lg-block"
+                                src="assets/img/illustrations/crm-line-chart.png"
+                                alt=""
+                                width="150"
+                            />
+                        </div>
+                        <div class="col-md-auto p-3">
+                            <form class="row align-items-center g-3">
+                                <div class="col-auto">
+                                    <h6 class="text-700 mb-0">选择日期:</h6>
+                                </div>
+                                <div class="col-md-auto position-relative">
+                                    <input
+                                        class="form-control form-control-sm datetimepicker ps-4"
+                                        id="CRMDateRange"
+                                        type="text"
+                                        data-options='{"mode":"range","dateFormat":"M d","disableMobile":true , "defaultDate": ["Nov 22", "Nov 29"] }'
+                                    />
+                                    <span
+                                        class="fas fa-calendar-alt text-primary position-absolute top-50 translate-middle-y ms-2"
+                                    ></span>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 折线图1 -->
+        <div class="col-xxl-12">
+            <div class="card h-100 mb-3">
+                <div class="card-header d-flex flex-between-center py-2">
+                    <h6 class="mb-0">数据汇总</h6>
+                    <div class="col-auto">
+                        <a class="btn btn-falcon-primary btn-sm" id="anyday-data-download"
+                            ><span class="fas fa-download me-1" data-fa-transform="shrink-3"></span
+                            >下载</a
+                        >
+                    </div>
+                </div>
+                <div class="card-body bg-light">
+                    <div class="tab-content">
+                        <div
+                            class="tab-pane preview-tab-pane active"
+                            role="tabpanel"
+                            aria-labelledby="tab-dom-90169c61-12f3-4003-aabe-fba0f5ad8819"
+                            id="dom-90169c61-12f3-4003-aabe-fba0f5ad8819"
+                        >
+                            <!-- Find the JS file for the following chart at: src/js/charts/echarts/examples/line-share-dataset-chart.js-->
+                            <!-- If you are not using gulp based workflow, you can find the transpiled code at: public/assets/js/echarts-example.js-->
+                            <div
+                                class="echart-line-share-daily"
+                                style="min-height: 500px"
+                                data-echart-responsive="true"
+                            >
+                                <div
+                                    class="d-flex justify-content-center align-items-center"
+                                    style="height: 500px"
+                                >
+                                    <img src="./assets/img/loading.gif" width="42px" alt="" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 新闻列表 -->
+        <div id="newsList"></div>
+
+        <!-- ===============================================-->
+        <!--    JavaScripts-->
+        <!-- ===============================================-->
+        <div class="outscript1">
+            <script src="assets/js/theme.js"></script>
+            <script src="assets/js/moment.js"></script>
+            <!-- <script src="assets/js/flatpickr.js"></script> -->
+            <!-- <script src="assets/overView/js/public_var.js"></script> -->
+            <script src="assets/overView/js/daily_function.js"></script>
+            <script src="assets/overView/js/anyday.js"></script>
+            <!-- <script src="assets/overView/js/echarts-anyday.js" ></script> -->
+        </div>
+    </body>
+</html>

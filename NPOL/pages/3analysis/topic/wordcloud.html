@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        input {
+
+            border: 0;
+            outline: none;
+            background-color: rgba(0, 0, 0, 0);
+        }
+
+        /* 定义滚动条样式 */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+            background-color: rgba(240, 240, 240, 1);
+        }
+
+        /*定义滚动条轨道 内阴影+圆角*/
+        ::-webkit-scrollbar-track {
+            box-shadow: inset 0 0 0px rgba(240, 240, 240, .5);
+            border-radius: 10px;
+            background-color: rgba(240, 240, 240, .5);
+        }
+
+        /*定义滑块 内阴影+圆角*/
+        ::-webkit-scrollbar-thumb {
+            border-radius: 10px;
+            box-shadow: inset 0 0 0px rgba(156, 156, 156, 0.5);
+            background-color: rgba(156, 156, 156, 0.5);
+        }
+    </style>
+
+    <!-- ===============================================-->
+    <!--    Document Title-->
+    <!-- ===============================================-->
+    <title>白杨舆情系统</title>
+
+
+
+    <link rel="manifest" href="assets/img/favicons/manifest.json">
+
+
+
+</head>
+
+
+<body>
+    <!-- ===============================================-->
+    <!--    Main Content-->
+    <!-- ===============================================-->
+    <!-- 主体 -->
+    <!-- 上 -->
+
+    <!-- 搜索栏 -->
+
+
+    <div id="search_mod">
+
+    </div>
+
+
+    <div class="card mb-2" id="wordCloud-card">
+
+        <div class="card-body pt-0">
+
+            <div class="echart-wordcloud" id="wordCloud" style="min-height: 700px" data-echart-responsive="true"
+                style="position: relative;">
+
+
+                <div id="search_loading">
+                    <img class="spinnerLoading" id="wordcloud-loading" src="./assets/img/loading.gif" width="100px"
+                        height="100px" alt=""
+                        style="display: none; position:absolute; top: 30%; left: 50%; transform: translate(-50%,-50%);" />
+                </div>
+            </div>
+            <!--添加tabs组件-->
+            <!-- <ul id="myTab" class="nav nav-tabs">
+                <li class="active"><a href="#wordcloud_freq" data-toggle="tab">修改词频</a></li>
+                <li><a href="#wordcloud_style" data-toggle="tab">修改样式</a></li>
+            </ul> -->
+
+            <ul class="nav nav-pills" id="pill-myTab" role="tablist">
+                <li class="nav-item"><a class="nav-link active" id="pill-home-tab" data-bs-toggle="tab"
+                        href="#pill-tab-home" role="tab" aria-controls="pill-tab-home" aria-selected="true">修改词频</a>
+                </li>
+                <li class="nav-item"><a class="nav-link" id="pill-profile-tab" data-bs-toggle="tab"
+                        href="#pill-tab-profile" role="tab" aria-controls="pill-tab-profile"
+                        aria-selected="false">修改样式</a></li>
+            </ul>
+
+            <div class="tab-content border p-3 mt-3" id="pill-myTabContent">
+                <div class="tab-pane fade show active" id="pill-tab-home" role="tabpanel" aria-labelledby="home-tab">
+                    <div class="card-body pt-0" id="wordcloud_freq"
+                        style="overflow-x: hidden;overflow-y: auto; height:400px;">
+                        <div>
+                            <table
+                                class="table mb-0 table-borderless fs--2 border-200 overflow-hidden table-running-project">
+                                <thead class="bg-light">
+                                    <tr class="text-800">
+                                        <th class="sort " data-sort="nums">序号</th>
+                                        <th class="sort " data-sort="word">单词</th>
+                                        <th class="sort " data-sort="frequency">词频</th>
+                                        <th class="sort " data-sort="delete"> </th>
+                                    </tr>
+                                </thead>
+                                <tbody class="rewrite">
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="pill-tab-profile" role="tabpanel" aria-labelledby="profile-tab">
+                    <div class="m-3 row">
+                        <div class="col-4">
+
+                            <label class="col-sm-4 col-form-label" for="staticEmail">字体间距</label>
+
+
+                            <input class="form-control" id="wordcloud-gridSize" type="number" value="0" />
+
+
+                        </div>
+                        <div class="col-4">
+
+                            <label class="col-sm-4 col-form-label" for="staticEmail">词语大小范围</label>
+
+                            <div class="input-group mb-3">
+                                <span class="input-group-text" id="basic-addon1">最小</span>
+                                <input class="form-control" id="wordcloud-size-min" type="number" value="15" />
+                                <span class="input-group-text" id="basic-addon1">最大</span>
+                                <input class="form-control" id="wordcloud-size-max" type="number" value="150" />
+                            </div>
+
+                        </div>
+                        <div class="col-4">
+
+                            <label class="col-sm-4 col-form-label" for="staticEmail">词语旋转范围</label>
+
+                            <div class="input-group mb-3">
+                                <span class="input-group-text" id="basic-addon1">最小</span>
+                                <input class="form-control" id="wordcloud-rotation-min" type="number" value="0" />
+                                <span class="input-group-text" id="basic-addon1">最大</span>
+                                <input class="form-control" id="wordcloud-rotation-max" type="number" value="0" />
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="m-3 row">
+                        <div class="col-6">
+                            <label class="col-sm-4 col-form-label" for="staticEmail">颜色选择</label>
+                            <div class="input-group mb-3">
+                                <input type="color" class="form-control form-control-color" id="exampleColorInput"
+                                    value="#2c7be5" title="Choose your color">
+                                <span class="input-group-text" id="basic-addon1">R</span>
+                                <input class="colorset form-control" id="wordcloud-color-R" type="number" value="0" />
+                                <span class="input-group-text" id="basic-addon1">G</span>
+                                <input class="colorset form-control" id="wordcloud-color-G" type="number" value="0" />
+                                <span class="input-group-text" id="basic-addon1">B</span>
+                                <input class="colorset form-control" id="wordcloud-color-B" type="number" value="0" />
+                            </div>
+                        </div>
+
+
+                        <div class="col-6">
+                            <label class="col-sm-4 col-form-label" id="wordcloud-shake">颜色抖动范围</label>
+                            <div class="input-group mb-3">
+                                <span class="input-group-text" id="basic-addon1">R</span>
+                                <input class="colorset form-control" id="wordcloud-colorShake-R" type="number"
+                                    value="0" />
+                                <span class="input-group-text" id="basic-addon1">G</span>
+                                <input class="colorset form-control" id="wordcloud-colorShake-G" type="number"
+                                    value="0" />
+                                <span class="input-group-text" id="basic-addon1">B</span>
+                                <input class="colorset form-control" id="wordcloud-colorShake-B" type="number"
+                                    value="0" />
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="m-3 row">
+                        <div class="col-4">
+                            <label class="col-sm-4 col-form-label" id="wordcloud-shake">字体选择</label>
+                            <select id="fontFamily" class="form-select" aria-label="Default select example">
+                                <option selected="" value="SimHei">黑体</option>
+                                <option value="SimSun">宋体</option>
+                                <option value="Microsoft YaHei">微软雅黑</option>
+                                <option value="Microsoft JhengHei">微软正黑体</option>
+                                <option value="NSimSun">新宋体</option>
+                                <option value="PMingLiU">新细明体</option>
+                                <option value="MingLiU">细明体</option>
+                                <option value="DFKai-SB">标楷体</option>
+                                <option value="FangSong">仿宋</option>
+                                <option value="KaiTi">楷体</option>
+                            </select>
+                        </div>
+                        <div class="col-4">
+                            <label class="col-sm-4 col-form-label" id="wordcloud-shake">字体粗细</label>
+                            <select id="fontWeight" class="form-select" aria-label="Default select example">
+
+                                <option value="lighter">lighter</option>
+                                <option value="normal">normal</option>
+                                <option selected="" value="bold">bold</option>
+                                <option value="bolder">bolder</option>
+                            </select>
+                        </div>
+                        <div class="col-4">
+                            <label class="col-sm-4 col-form-label" id="wordcloud-shake">词云形状</label>
+                            <select id="wordcloudShape" class="form-select" aria-label="Default select example">
+
+                                <option value="circle ">圆形</option>
+                                <option value="star">五角星</option>
+                                <option value="pentagon">五边形</option>
+                                <option selected="" value="square">方形</option>
+                                <option value="triangle-forward">三角形</option>
+                                <option value="triangle">等边三角</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 mt-3">
+                    <button class="col-12 btn btn-primary me-1 mb-1" id="wordcloud-reload" type="button">重新加载
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===============================================-->
+    <!--    JavaScripts-->
+    <!-- ===============================================-->
+
+
+    <div class="outscript1">
+        <script src="assets/js/theme.js"></script>
+        <script src="assets/js/moment.js"></script>
+        <script src="vendors/dayjs/dayjs.min.js"></script>
+        <script src="vendors/choices/choices.min.js"></script>
+        <script src="assets/js/flatpickr.js"></script>
+        <script src="vendors/echarts/echarts.min.js"></script>
+        <script src="vendors/echarts/echarts-wordcloud.min.js"></script>
+        <script src="assets/analysis/js/wordcloud_function.js"></script>
+        <script src="assets/analysis/js/wordcloud.js"></script>
+
+    </div>
+
+</body>
+
+</html>

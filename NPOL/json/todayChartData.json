@@ -1,0 +1,77 @@
+{
+  "todayChartData": [
+    ["X-time", "2:00", "4:00", "6:00", "8:00", "10:00", "12:00", "14:00", "16:00", "18:00", "20:00", "22:00", "24:00"],
+    ["微博", 560, 820, 880, 900, 1533, 1851, 2050, 2144, 2287, 2597, 2600, 2751],
+    ["微信", 510, 514, 551, 593, 738, 887, 1000, 1101, 1233, 1487, 1620, 1740],
+    ["知乎", 401, 622, 695, 864, 952, 999, 1102, 1230, 1301, 1487, 1654, 1846],
+    ["豆瓣", 252, 371, 412, 518, 639, 791, 870, 965, 1140, 1520, 1630, 1850],
+    ["百家号", 653, 0, 546, 0, 247, 0, 286, 0, 964, 0, 888, 496],
+    ["今日头条", 348, 655, 0, 675, 0, 332, 0, 542, 0, 329, 0, 1488],
+    ["抖音", 123, 230, 675, 700, 832, 900, 1042, 1100, 1329, 0, 488, 348]
+  ],
+  "listNews": [
+    {
+      "platform": "微博",
+      "hotValue": "213",
+      "emoValue": "1",
+      "keyWord": "台湾",
+      "risk": false,
+      "bigEvent":true,
+      "title": "台湾停电了",
+      "text": "蔡英文接见蓬佩奥，然后停电了。",
+      "userName": "新华社",
+      "topicList": [
+        "台湾",
+        "民族"
+      ],
+      "picUrl": "https://gimg2.baidu.com/image_search/src=http%3A%2F%2Fp4.itc.cn%2Fimages01%2F20210710%2Ff086d78fadc544d38a923680065ae17c.png&refer=http%3A%2F%2Fp4.itc.cn&app=2002&size=f9999,10000&q=a80&n=0&g=0n&fmt=jpeg?sec=1648978872&t=562bbe5444077e58c19f90162d0d6a06",
+      "vedioUrl": "https://video.weibo.com/show?fid=1034:4748518255165524",
+      "isCollected": true,
+      "isTrack": true,
+      "isJoinIssue": true,
+      "pubTime": "2022.01.21 13:45"
+    },
+    {
+      "platform": "微博",
+      "hotValue": "213",
+      "emoValue": "1",
+      "keyWord": "台湾",
+      "risk": true,
+      "bigEvent":false,
+      "title": "台湾停电了",
+      "text": "蔡英文接见蓬佩奥，然后停电了。",
+      "userName": "新华社",
+      "topicList": [
+        "台湾",
+        "民族"
+      ],
+      "picUrl": "",
+      "vedioUrl": "",
+      "isCollected": false,
+      "isTrack": false,
+      "isJoinIssue": true,
+      "pubTime": "2022.01.21 13:45"
+    },
+    {
+      "platform": "微博",
+      "hotValue": "213",
+      "emoValue": "1",
+      "keyWord": "台湾",
+      "risk": true,
+      "bigEvent":true,
+      "title": "台湾停电了",
+      "text": "蔡英文接见蓬佩奥，然后停电了。",
+      "userName": "新华社",
+      "topicList": [
+        "台湾",
+        "民族"
+      ],
+      "picUrl": "https://wx1.sinaimg.cn/mw690/7a839800ly1gzwwy8rn1zj22a136vx6p.jpg",
+      "vedioUrl": "www.picture.com",
+      "isCollected": true,
+      "isTrack": true,
+      "isJoinIssue": false,
+      "pubTime": "2022.01.22 13:45"
+    }
+  ]
+}
