@@ -1,0 +1,36 @@
+.row.g-3.align-items-stretch
+  .col-xl-8
+    .row.g-3
+      .col-md-6
+        article.card.npol-region-card
+          .card-body
+            .d-flex.justify-content-between.align-items-center.mb-3
+              h2.h6.mb-0 预警总览
+              span.text-500.fs--2 短信 / 常态 / 专项
+            .npol-warning-list(data-overview-warnings='true')
+      .col-md-6
+        article.card.npol-region-card
+          .card-body
+            .d-flex.justify-content-between.align-items-center.mb-3
+              h2.h6.mb-0 数据趋势
+              .text-500.fs--2
+                span.me-3(data-trend-today='true')
+                span(data-trend-yesterday='true')
+            .npol-chart-shell(data-chart='trend')
+      .col-md-6
+        article.card.npol-region-card
+          .card-body
+            h2.h6.mb-3 平台占比
+            .row.g-0.align-items-center
+              .col-6
+                .npol-legend-list(data-platform-legend='true')
+              .col-6
+                .npol-chart-shell(data-chart='platform-share')
+      .col-md-6
+        article.card.npol-region-card
+          .card-body
+            .d-flex.justify-content-between.align-items-center.mb-3
+              h2.h6.mb-0 话题趋势
+              span.text-500.fs--2 按时间趋势展示
+            .npol-tag-list(data-topic-tags='true')
+            .npol-chart-shell(data-chart='topic-trend')
