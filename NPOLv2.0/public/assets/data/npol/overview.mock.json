@@ -1,0 +1,166 @@
+{
+  "kpis": [
+    {
+      "id": "today-total",
+      "title": "今日数据总量",
+      "helper": "较昨日 +12",
+      "value": 61,
+      "accent": "primary"
+    },
+    {
+      "id": "week-total",
+      "title": "过去一周数据",
+      "helper": "近 7 日累计",
+      "value": 966,
+      "accent": "info"
+    },
+    {
+      "id": "warning-total",
+      "title": "数据预警",
+      "helper": "异常事件",
+      "value": 23,
+      "accent": "success"
+    },
+    {
+      "id": "heat-ratio",
+      "title": "舆情热度分布",
+      "helper": "视频热点占比最高",
+      "value": 42,
+      "unit": "%",
+      "accent": "warning"
+    }
+  ],
+  "warnings": [
+    {
+      "id": "sms",
+      "label": "短信预警",
+      "pendingLabel": "0 条待处理",
+      "total": 0,
+      "accent": "info"
+    },
+    {
+      "id": "normal",
+      "label": "常态预警",
+      "pendingLabel": "1 条待处理",
+      "total": 1,
+      "accent": "warning"
+    },
+    {
+      "id": "special",
+      "label": "专项预警",
+      "pendingLabel": "0 条待处理",
+      "total": 0,
+      "accent": "danger"
+    }
+  ],
+  "trend": {
+    "today": 61,
+    "yesterday": 86,
+    "points": [18, 20, 28, 44, 53, 53, 61],
+    "labels": ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00"]
+  },
+  "platformShare": [
+    { "id": "google-news", "label": "谷歌新闻", "value": 29, "color": "#2A7BE4" },
+    { "id": "twitter", "label": "Twitter", "value": 18, "color": "#5BC0FF" },
+    { "id": "google-web", "label": "谷歌全网", "value": 13, "color": "#F5803E" },
+    { "id": "youtube", "label": "Youtube", "value": 1, "color": "#00D27A" }
+  ],
+  "topicTrend": {
+    "tags": ["北京", "高校", "舆情", "预警"],
+    "points": [1, 1, 2, 3, 5, 8, 8]
+  },
+  "liveFeed": [
+    {
+      "id": "feed-1",
+      "source": "谷歌全网",
+      "timestamp": "2026/06/09 15:08:30",
+      "title": "At Beijing's humanoid robot half marathon, a viral moment ..."
+    },
+    {
+      "id": "feed-2",
+      "source": "谷歌新闻",
+      "timestamp": "2026/06/09 14:15:00",
+      "title": "Sommerpalast Peking: Imperial Gardens of Beijing"
+    },
+    {
+      "id": "feed-3",
+      "source": "Youtube",
+      "timestamp": "2026/06/09 14:20:41",
+      "title": "Will Beijing Release Jimmy Lai? 北京会否放生黎智英?"
+    },
+    {
+      "id": "feed-4",
+      "source": "Twitter",
+      "timestamp": "2026/06/09 15:08:24",
+      "title": "ทำไมลูกแม่ไม่ไปปักกิ่งล่ะ (มือยูจริงมั้ย)"
+    }
+  ],
+  "mapDistribution": {
+    "choroplethMax": 100000,
+    "tableRows": [
+      {
+        "country": "Bahrain",
+        "users": "900",
+        "revenue": "$3997",
+        "status": "Unavailable"
+      },
+      {
+        "country": "Bangladesh",
+        "users": "123k",
+        "revenue": "$6700",
+        "status": "Early beta"
+      },
+      {
+        "country": "Belgium",
+        "users": "27k",
+        "revenue": "$73000",
+        "status": "Available"
+      }
+    ]
+  },
+  "sentiment": [
+    {
+      "id": "sentiment-google-news",
+      "label": "谷歌新闻",
+      "negative": 67,
+      "neutral": 23,
+      "positive": 10
+    },
+    {
+      "id": "sentiment-jrtt",
+      "label": "今日头条",
+      "negative": 52,
+      "neutral": 6,
+      "positive": 42
+    },
+    {
+      "id": "sentiment-douyin",
+      "label": "抖音账户",
+      "negative": 57,
+      "neutral": 10,
+      "positive": 33
+    },
+    {
+      "id": "sentiment-bilibili",
+      "label": "B站账户",
+      "negative": 49,
+      "neutral": 7,
+      "positive": 24
+    },
+    {
+      "id": "sentiment-weibo",
+      "label": "微博账户",
+      "negative": 41,
+      "neutral": 5,
+      "positive": 12
+    }
+  ],
+  "mediaCategory": [
+    { "id": "media-google-news", "label": "谷歌新闻", "value": 29, "color": "#2A7BE4" },
+    { "id": "media-twitter", "label": "Twitter", "value": 18, "color": "#5BC0FF" },
+    { "id": "media-google-web", "label": "谷歌全网", "value": 13, "color": "#F5803E" },
+    { "id": "media-youtube", "label": "Youtube", "value": 1, "color": "#E63757" },
+    { "id": "media-baidu-news", "label": "百度新闻", "value": 0, "color": "#00D27A" },
+    { "id": "media-weibo", "label": "微博", "value": 0, "color": "#D8E2EE" }
+  ]
+}
