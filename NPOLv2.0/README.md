@@ -4,14 +4,20 @@ NPOL v2.0 rebuilds the current project on top of Falcon's official `gulp + src` 
 
 ## What this workspace contains
 
+- `src/pug/npol/layouts/NpolAppLayout.pug`
+  Shared NPOLv2.0 application shell for the top nav, left nav, and page content frame.
 - `src/pug/npol/overview.pug`
-  The first migrated sample page. This is the baseline template for future page upgrades.
-- `src/pug/npol/partials/overview-body.html`
-  The current validated overview content extracted from the legacy page.
+  The Figma-aligned overview entry page built from NPOL partials and the shared app shell.
+- `src/pug/npol/partials/overview/*.pug`
+  Regional overview sections for KPI strip, chart cards, live feed, world map, and right rail panels.
 - `src/scss/npol/_overview.scss`
-  Overview-specific styling layered on top of Falcon's theme.
-- `src/js/npol/*`
-  NPOL compatibility scripts and overview logic.
+  Overview-specific styling layered on top of Falcon's theme and the NPOL shell.
+- `src/js/npol/app-shell.js`
+  Shell runtime for reusable navigation behavior.
+- `src/js/npol/overview-data.js`, `src/js/npol/overview-adapter.js`, `src/js/npol/overview-page.js`
+  Mock-contract loading, normalization, and page rendering for the rebuilt overview.
+- `public/assets/data/npol/overview.mock.json`
+  The current front-end mock contract shaped for future API integration.
 - `public/assets/img`, `public/assets/overView`, `public/assets/data`
   Static resources required by the migrated pages.
 
@@ -35,10 +41,21 @@ NPOL v2.0 rebuilds the current project on top of Falcon's official `gulp + src` 
 
 ## Current page set
 
-- `npol/overview.html` — full business page
+- `npol/overview.html` — Figma-aligned overview implementation
 - `npol/daily-brief.html` — shell page
+- `npol/sentiment.html` — shell page
 - `npol/search.html` — shell page
+- `npol/media-classification.html` — shell page
+- `npol/region-distribution.html` — shell page
 - `npol/media-analysis.html` — shell page
+- `npol/topic-analysis.html` — shell page
+- `npol/trend-insight.html` — shell page
+- `npol/account-analysis.html` — shell page
+- `npol/major-events.html` — shell page
+- `npol/warning-center.html` — shell page
+- `npol/data-download.html` — shell page
+- `npol/keyword-maintenance.html` — shell page
+- `npol/admin.html` — shell page
 
 ## Verification
 
@@ -50,8 +67,9 @@ NPOL v2.0 rebuilds the current project on top of Falcon's official `gulp + src` 
 
 All future NPOL page upgrades should follow the same pattern:
 
-1. Build page structure in `src/pug/npol/<page>.pug`
-2. Reuse Falcon layout and card rhythm
+1. Build page structure in `src/pug/npol/<page>.pug` on top of `NpolAppLayout`
+2. Reuse the shared top nav and left nav baseline before introducing page-local structure
 3. Keep page-specific styles in `src/scss/npol/_<page>.scss`
 4. Keep page-specific logic in `src/js/npol/<page>.js`
-5. Treat `overview` as the visual and structural baseline
+5. Shape mock data around the future API contract before wiring real endpoints
+6. Treat `overview` as the visual and structural baseline

@@ -5,21 +5,30 @@
       "title": "今日数据总量",
       "helper": "较昨日 +12",
       "value": 61,
-      "accent": "primary"
+      "accent": "primary",
+      "color": "#2A7BE4",
+      "areaColor": "rgba(42, 123, 228, 0.08)",
+      "sparkline": [72, 64, 66, 69, 54, 51, 61]
     },
     {
       "id": "week-total",
       "title": "过去一周数据",
       "helper": "近 7 日累计",
       "value": 966,
-      "accent": "info"
+      "accent": "info",
+      "color": "#2C7BE5",
+      "areaColor": "rgba(44, 123, 229, 0.08)",
+      "sparkline": [412, 501, 468, 602, 559, 676, 966]
     },
     {
       "id": "warning-total",
       "title": "数据预警",
       "helper": "异常事件",
       "value": 23,
-      "accent": "success"
+      "accent": "success",
+      "color": "#00D27A",
+      "areaColor": "rgba(0, 210, 122, 0.08)",
+      "sparkline": [41, 34, 33, 27, 26, 22, 23]
     },
     {
       "id": "heat-ratio",
@@ -27,7 +36,10 @@
       "helper": "视频热点占比最高",
       "value": 42,
       "unit": "%",
-      "accent": "warning"
+      "accent": "warning",
+      "color": "#F5803E",
+      "areaColor": "rgba(245, 128, 62, 0.08)",
+      "sparkline": [18, 20, 24, 28, 29, 38, 42]
     }
   ],
   "warnings": [
@@ -57,6 +69,7 @@
     "today": 61,
     "yesterday": 86,
     "points": [18, 20, 28, 44, 53, 53, 61],
+    "comparisonPoints": [17, 19, 37, 39, 46, 51, 54],
     "labels": ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00"]
   },
   "platformShare": [
@@ -67,6 +80,8 @@
   ],
   "topicTrend": {
     "tags": ["北京", "高校", "舆情", "预警"],
+    "activeTag": "北京",
+    "labels": ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00"],
     "points": [1, 1, 2, 3, 5, 8, 8]
   },
   "liveFeed": [
@@ -97,6 +112,18 @@
   ],
   "mapDistribution": {
     "choroplethMax": 100000,
+    "series": [
+      { "name": "United States", "value": 92000 },
+      { "name": "China", "value": 88000 },
+      { "name": "India", "value": 81000 },
+      { "name": "Russia", "value": 76000 },
+      { "name": "Australia", "value": 69000 },
+      { "name": "Brazil", "value": 54000 },
+      { "name": "United Kingdom", "value": 47000 },
+      { "name": "France", "value": 43000 },
+      { "name": "Saudi Arabia", "value": 35000 },
+      { "name": "Argentina", "value": 22000 }
+    ],
     "tableRows": [
       {
         "country": "Bahrain",
@@ -111,9 +138,21 @@
         "status": "Early beta"
       },
       {
+        "country": "Belarus",
+        "users": "6.5k",
+        "revenue": "$5949",
+        "status": "Unavailable"
+      },
+      {
         "country": "Belgium",
         "users": "27k",
         "revenue": "$73000",
+        "status": "Available"
+      },
+      {
+        "country": "Canada",
+        "users": "19k",
+        "revenue": "$21400",
         "status": "Available"
       }
     ]

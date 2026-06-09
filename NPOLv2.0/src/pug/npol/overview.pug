@@ -3,31 +3,19 @@ extends ./layouts/NpolAppLayout
 append variables
   - var title = '白杨舆情系统 | 舆情总览';
 
-append styles
-  link(href=`${CWD}vendors/flatpickr/flatpickr.min.css`, rel='stylesheet')
-
 prepend scripts
-  script(src=`${CWD}vendors/jquery/jquery.min.js`)
   script(src=`${CWD}vendors/echarts/echarts.min.js`)
-  script(src=`${CWD}vendors/dayjs/dayjs.min.js`)
-  script(src=`${CWD}vendors/choices/choices.min.js`)
-  script(src=`${CWD}vendors/legacy/moment/moment.js`)
-  script(src=`${CWD}vendors/legacy/json-export-excel/JsonExportExcel.min.js`)
-  script(src=`${CWD}assets/js/echarts-example.js`)
-  script(src=`${CWD}assets/js/flatpickr.js`)
-
-block npolPageHeader
-  +NpolPageHeader({ title: '舆情总览', subtitle: 'Figma 对齐后的新版主界面将在这里承载。' })
+  script(src=`${CWD}vendors/echarts-countries-js/map/world.js`)
 
 block npolContent
-  include ./partials/overview/kpi-strip.pug
-  include ./partials/overview/analysis-matrix.pug
-  include ./partials/overview/realtime-feed.pug
-  include ./partials/overview/map-panel.pug
-  include ./partials/overview/right-rail.pug
+  .npol-overview-page(data-npol-overview='true')
+    include ./partials/overview/kpi-strip.pug
+    include ./partials/overview/analysis-matrix.pug
+    include ./partials/overview/realtime-feed.pug
+    include ./partials/overview/map-panel.pug
+    include ./partials/overview/right-rail.pug
 
 append scripts
-  script(src=`${CWD}assets/js/npol/public-var.js`)
-  script(src=`${CWD}assets/js/npol/china.js`)
-  script(src=`${CWD}assets/js/npol/overview-function.js`)
-  script(src=`${CWD}assets/js/npol/overview.js`)
+  script(src=`${CWD}assets/js/npol/overview-data.js`)
+  script(src=`${CWD}assets/js/npol/overview-adapter.js`)
+  script(src=`${CWD}assets/js/npol/overview-page.js`)

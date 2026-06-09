@@ -102,6 +102,11 @@
   margin-bottom: 1.25rem;
 }
 
+.npol-app-shell ~ .setting-toggle,
+#settings-offcanvas {
+  display: none !important;
+}
+
 @media (max-width: 1199.98px) {
   .npol-app-shell {
     grid-template-columns: 1fr;

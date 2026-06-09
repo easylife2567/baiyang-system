@@ -1,19 +1,38 @@
 (function attachOverviewAdapter(global) {
+  const cloneList = (items) => (Array.isArray(items) ? items.map((item) => ({ ...item })) : []);
+
   const adaptOverviewData = (raw) => ({
     kpis: raw.kpis.map((item) => ({
       ...item,
-      metricText: `${item.value}${item.unit || ''}`
+      metricText: `${item.value}${item.unit || ''}`,
+      sparkline: Array.isArray(item.sparkline) ? item.sparkline.slice() : []
     })),
-    warnings: raw.warnings.map((item) => ({ ...item })),
-    trend: { ...raw.trend },
+    warnings: cloneList(raw.warnings),
+    trend: {
+      ...raw.trend,
+      labels: Array.isArray(raw.trend.labels) ? raw.trend.labels.slice() : [],
+      points: Array.isArray(raw.trend.points) ? raw.trend.points.slice() : [],
+      comparisonPoints: Array.isArray(raw.trend.comparisonPoints)
+        ? raw.trend.comparisonPoints.slice()
+        : []
+    },
     platformShare: raw.platformShare.map((item) => ({
       ...item,
       valueText: `${item.value}`
     })),
-    topicTrend: { ...raw.topicTrend },
-    liveFeed: raw.liveFeed.map((item) => ({ ...item })),
-    mapDistribution: { ...raw.mapDistribution },
-    sentiment: raw.sentiment.map((item) => ({ ...item })),
+    topicTrend: {
+      ...raw.topicTrend,
+      tags: Array.isArray(raw.topicTrend.tags) ? raw.topicTrend.tags.slice() : [],
+      labels: Array.isArray(raw.topicTrend.labels) ? raw.topicTrend.labels.slice() : [],
+      points: Array.isArray(raw.topicTrend.points) ? raw.topicTrend.points.slice() : []
+    },
+    liveFeed: cloneList(raw.liveFeed),
+    mapDistribution: {
+      ...raw.mapDistribution,
+      series: cloneList(raw.mapDistribution.series),
+      tableRows: cloneList(raw.mapDistribution.tableRows)
+    },
+    sentiment: cloneList(raw.sentiment),
     mediaCategory: raw.mediaCategory.map((item) => ({
       ...item,
       valueText: `${item.value} 条`

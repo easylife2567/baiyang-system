@@ -14,7 +14,7 @@
   };
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { readOverviewDataUrl };
+    module.exports = { fetchOverviewData, readOverviewDataUrl };
   }
 
   global.npolOverviewData = { fetchOverviewData, readOverviewDataUrl };

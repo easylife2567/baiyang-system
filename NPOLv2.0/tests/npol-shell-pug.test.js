@@ -11,6 +11,7 @@ test('NpolAppLayout composes the shared shell mixins', () => {
 
   assert.match(source, /include ..\/mixins\/NpolTopNav/);
   assert.match(source, /include ..\/mixins\/NpolSideNav/);
+  assert.match(source, /showSettingsPanel = false/);
   assert.match(source, /block npolContent/);
 });
 

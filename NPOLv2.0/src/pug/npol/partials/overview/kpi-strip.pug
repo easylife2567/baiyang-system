@@ -1,13 +1,14 @@
-.row.g-3.mb-3
-  each card in ['today-total', 'week-total', 'warning-total', 'heat-ratio']
-    .col-xl-3.col-md-6
-      article.card.npol-kpi-card(
-        data-kpi-card=card
-        data-kpi-value=card
-      )
-        .card-body
-          .npol-kpi-card__head
-            .npol-kpi-card__eyebrow(data-kpi-title=card)
-            .npol-kpi-card__metric(data-kpi-metric=card)
-          .npol-kpi-card__helper(data-kpi-helper=card)
-          .npol-kpi-card__spark(data-kpi-spark=card)
+section.npol-overview-kpis.mb-3
+  article.card.npol-overview-kpis__board
+    .card-body.p-0
+      .npol-overview-kpis__grid
+        each card in ['today-total', 'week-total', 'warning-total', 'heat-ratio']
+          .npol-kpi-tile(data-kpi-card=card)
+            .npol-kpi-tile__lead
+              .npol-kpi-tile__icon-shell(data-kpi-icon=card)
+              .npol-kpi-tile__copy
+                h2.npol-kpi-tile__title(data-kpi-title=card)
+                .npol-kpi-tile__summary
+                  .npol-kpi-tile__metric(data-kpi-metric=card)
+                  .npol-kpi-tile__helper(data-kpi-helper=card)
+            .npol-kpi-tile__spark(data-kpi-spark=card)
