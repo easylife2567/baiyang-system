@@ -6,6 +6,9 @@ include ../mixins/NpolPageHeader
 append variables
   - var footer = false;
 
+append scripts
+  script(src=`${CWD}assets/js/npol/app-shell.js`)
+
 block mainContent
   .npol-app-shell(data-npol-shell='true')
     +NpolSideNav({ sections: npolNavigation.sections })

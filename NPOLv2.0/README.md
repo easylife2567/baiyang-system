@@ -33,6 +33,19 @@ NPOL v2.0 rebuilds the current project on top of Falcon's official `gulp + src` 
 - Compiled page: `public/npol/overview.html`
 - Production preview page: `build/npol/overview.html`
 
+## Current page set
+
+- `npol/overview.html` — full business page
+- `npol/daily-brief.html` — shell page
+- `npol/search.html` — shell page
+- `npol/media-analysis.html` — shell page
+
+## Verification
+
+1. `npm test`
+2. `npm run build`
+3. `npm run serve:build`
+
 ## Migration rule for future pages
 
 All future NPOL page upgrades should follow the same pattern:
