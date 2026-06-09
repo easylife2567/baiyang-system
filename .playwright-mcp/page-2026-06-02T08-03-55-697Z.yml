@@ -1,0 +1,290 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e3]:
+      - navigation [ref=e4]:
+        - generic [ref=e5]:
+          - button "Toggle Navigation" [ref=e7] [cursor=pointer]
+          - link "falcon" [ref=e8] [cursor=pointer]:
+            - /url: index.html
+            - generic [ref=e10]: falcon
+        - generic [ref=e12]:
+          - list [ref=e13]:
+            - listitem [ref=e14]:
+              - button "Dashboard" [expanded] [ref=e15] [cursor=pointer]:
+                - generic:
+                  - generic:
+                    - img
+                  - generic: Dashboard
+              - list [ref=e16]:
+                - listitem [ref=e17]:
+                  - link "Default" [ref=e18] [cursor=pointer]:
+                    - /url: index.html
+                    - generic [ref=e20]: Default
+                - listitem [ref=e21]:
+                  - link "Analytics" [ref=e22] [cursor=pointer]:
+                    - /url: dashboard/analytics.html
+                    - generic [ref=e24]: Analytics
+                - listitem [ref=e25]:
+                  - link "CRM" [ref=e26] [cursor=pointer]:
+                    - /url: dashboard/crm.html
+                    - generic [ref=e28]: CRM
+                - listitem [ref=e29]:
+                  - link "E commerce" [ref=e30] [cursor=pointer]:
+                    - /url: dashboard/e-commerce.html
+                    - generic [ref=e32]: E commerce
+                - listitem [ref=e33]:
+                  - link "LMS New" [ref=e34] [cursor=pointer]:
+                    - /url: dashboard/lms.html
+                    - generic [ref=e35]:
+                      - generic [ref=e36]: LMS
+                      - generic [ref=e37]: New
+                - listitem [ref=e38]:
+                  - link "Management" [ref=e39] [cursor=pointer]:
+                    - /url: dashboard/project-management.html
+                    - generic [ref=e41]: Management
+                - listitem [ref=e42]:
+                  - link "SaaS" [ref=e43] [cursor=pointer]:
+                    - /url: dashboard/saas.html
+                    - generic [ref=e45]: SaaS
+                - listitem [ref=e46]:
+                  - link "Support desk New" [ref=e47] [cursor=pointer]:
+                    - /url: dashboard/support-desk.html
+                    - generic [ref=e48]:
+                      - generic [ref=e49]: Support desk
+                      - generic [ref=e50]: New
+            - listitem [ref=e51]:
+              - generic [ref=e52]:
+                - generic [ref=e53]: App
+                - separator [ref=e55]
+              - button "Calendar" [ref=e56] [cursor=pointer]:
+                - generic [ref=e57]:
+                  - img [ref=e59]
+                  - generic [ref=e61]: Calendar
+              - button "Chat" [ref=e62] [cursor=pointer]:
+                - generic [ref=e63]:
+                  - img [ref=e65]
+                  - generic [ref=e67]: Chat
+              - button "Email" [ref=e68] [cursor=pointer]:
+                - generic:
+                  - generic:
+                    - img
+                  - generic: Email
+              - button "Events" [ref=e69] [cursor=pointer]:
+                - generic:
+                  - generic:
+                    - img
+                  - generic: Events
+              - button "E commerce" [ref=e70] [cursor=pointer]:
+                - generic:
+                  - generic:
+                    - img
+                  - generic: E commerce
+              - button "E learning New" [ref=e71] [cursor=pointer]:
+                - generic:
+                  - generic:
+                    - img
+                  - generic: E learning
+                  - generic: New
+              - button "Kanban" [ref=e72] [cursor=pointer]:
+                - generic [ref=e73]:
+                  - img [ref=e75]
+                  - generic [ref=e77]: Kanban
+              - button "Social" [ref=e78] [cursor=pointer]:
+                - generic:
+                  - generic:
+                    - img
+                  - generic: Social
+              - button "Support desk" [ref=e79] [cursor=pointer]:
+                - generic:
+                  - generic:
+                    - img
+                  - generic: Support desk
+            - listitem [ref=e80]:
+              - generic [ref=e81]:
+                - generic [ref=e82]: Pages
+                - separator [ref=e84]
+              - button "Starter" [ref=e85] [cursor=pointer]:
+                - generic [ref=e86]:
+                  - img [ref=e88]
+                  - generic [ref=e90]: Starter
+              - button "Landing" [ref=e91] [cursor=pointer]:
+                - generic [ref=e92]:
+                  - img [ref=e94]
+                  - generic [ref=e96]: Landing
+              - button "Authentication" [ref=e97] [cursor=pointer]:
+                - generic:
+                  - generic:
+                    - img
+                  - generic: Authentication
+              - button "User" [ref=e98] [cursor=pointer]:
+                - generic:
+                  - generic:
+                    - img
+                  - generic: User
+              - button "Pricing" [ref=e99] [cursor=pointer]:
+                - generic:
+                  - generic:
+                    - img
+                  - generic: Pricing
+              - button "Faq" [ref=e100] [cursor=pointer]:
+                - generic:
+                  - generic:
+                    - img
+                  - generic: Faq
+              - button "Errors" [ref=e101] [cursor=pointer]:
+                - generic:
+                  - generic:
+                    - img
+                  - generic: Errors
+              - button "Miscellaneous" [ref=e102] [cursor=pointer]:
+                - generic:
+                  - generic:
+                    - img
+                  - generic: Miscellaneous
+              - button "Layouts" [ref=e103] [cursor=pointer]:
+                - generic:
+                  - generic:
+                    - img
+                  - generic: Layouts
+            - listitem [ref=e104]:
+              - generic [ref=e105]:
+                - generic [ref=e106]: Modules
+                - separator [ref=e108]
+              - button "Forms" [ref=e109] [cursor=pointer]:
+                - generic:
+                  - generic:
+                    - img
+                  - generic: Forms
+              - button "Tables" [ref=e110] [cursor=pointer]:
+                - generic:
+                  - generic:
+                    - img
+                  - generic: Tables
+              - button "Charts" [ref=e111] [cursor=pointer]:
+                - generic:
+                  - generic:
+                    - img
+                  - generic: Charts
+              - button "Icons" [ref=e112] [cursor=pointer]:
+                - generic:
+                  - generic:
+                    - img
+                  - generic: Icons
+              - button "Maps" [ref=e113] [cursor=pointer]:
+                - generic:
+                  - generic:
+                    - img
+                  - generic: Maps
+              - button "Components" [ref=e114] [cursor=pointer]:
+                - generic:
+                  - generic:
+                    - img
+                  - generic: Components
+              - button "Utilities" [ref=e115] [cursor=pointer]:
+                - generic:
+                  - generic:
+                    - img
+                  - generic: Utilities
+              - button "Widgets" [ref=e116] [cursor=pointer]:
+                - generic [ref=e117]:
+                  - img [ref=e119]
+                  - generic [ref=e121]: Widgets
+              - button "Multi level" [ref=e122] [cursor=pointer]:
+                - generic:
+                  - generic:
+                    - img
+                  - generic: Multi level
+            - listitem [ref=e123]:
+              - generic [ref=e124]:
+                - generic [ref=e125]: Documentation
+                - separator [ref=e127]
+              - button "Getting started" [ref=e128] [cursor=pointer]:
+                - generic [ref=e129]:
+                  - img [ref=e131]
+                  - generic [ref=e133]: Getting started
+              - button "Customization" [ref=e134] [cursor=pointer]:
+                - generic:
+                  - generic:
+                    - img
+                  - generic: Customization
+              - button "Faq" [ref=e135] [cursor=pointer]:
+                - generic [ref=e136]:
+                  - img [ref=e138]
+                  - generic [ref=e140]: Faq
+              - button "Gulp" [ref=e141] [cursor=pointer]:
+                - generic [ref=e142]:
+                  - img [ref=e144]
+                  - generic [ref=e146]: Gulp
+              - button "Design file" [ref=e147] [cursor=pointer]:
+                - generic [ref=e148]:
+                  - img [ref=e150]
+                  - generic [ref=e152]: Design file
+              - button "Changelog" [ref=e153] [cursor=pointer]:
+                - generic [ref=e154]:
+                  - img [ref=e156]
+                  - generic [ref=e158]: Changelog
+          - alert [ref=e161]:
+            - button "Close" [ref=e163] [cursor=pointer]
+            - generic [ref=e164]:
+              - paragraph [ref=e165]:
+                - text: Loving what you see?
+                - text: Get your copy of
+                - link "Falcon" [ref=e166] [cursor=pointer]:
+                  - /url: "#!"
+              - link "Purchase" [ref=e168] [cursor=pointer]:
+                - /url: https://themes.getbootstrap.com/product/falcon-admin-dashboard-webapp-template/
+      - generic [ref=e169]:
+        - navigation [ref=e170]:
+          - list [ref=e171]:
+            - listitem [ref=e172]:
+              - generic [ref=e174]:
+                - searchbox "Search" [ref=e175]
+                - img [ref=e176]
+          - list [ref=e178]:
+            - listitem [ref=e179]:
+              - generic [ref=e180]:
+                - generic "Switch to light theme" [ref=e181] [cursor=pointer]:
+                  - img
+                - generic "Switch to dark theme" [ref=e182] [cursor=pointer]:
+                  - img
+            - listitem [ref=e183]:
+              - link "1" [ref=e184] [cursor=pointer]:
+                - /url: app/e-commerce/shopping-cart.html
+                - img [ref=e185]
+                - generic [ref=e189]: "1"
+            - listitem [ref=e190]:
+              - button [ref=e191] [cursor=pointer]:
+                - img [ref=e192]
+            - listitem [ref=e196]:
+              - button [ref=e197] [cursor=pointer]:
+                - img [ref=e198]
+            - listitem [ref=e208]:
+              - button [ref=e209] [cursor=pointer]
+        - generic [ref=e214]:
+          - heading "NPOL v2.0 Source Workspace" [level=2] [ref=e215]
+          - paragraph [ref=e216]:
+            - text: This workspace rebuilds NPOL on Falcon's
+            - code [ref=e217]: gulp + src
+            - text: architecture. The first migrated sample page is the overview dashboard.
+          - generic [ref=e218]:
+            - link "Open Overview Sample" [ref=e219] [cursor=pointer]:
+              - /url: npol/overview.html
+            - link "Falcon Build Reference" [ref=e220] [cursor=pointer]:
+              - /url: documentation/getting-started.html
+        - generic [ref=e222]:
+          - paragraph [ref=e224]:
+            - text: Thank you for creating with Npol v2
+            - generic [ref=e225]: "|"
+            - text: 2026 ©
+            - link "Themewagon" [ref=e226] [cursor=pointer]:
+              - /url: https://themewagon.com
+          - paragraph [ref=e228]: v2.0.0
+  - option "Vertical" [selected]
+  - option "Top"
+  - option "Combo"
+  - option "Double Top"
+  - link "customize" [ref=e229] [cursor=pointer]:
+    - /url: "#settings-offcanvas"
+    - generic [ref=e230]:
+      - img [ref=e236]
+      - generic [ref=e238]: customize

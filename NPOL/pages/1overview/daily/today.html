@@ -1,174 +1,287 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>白杨舆情系统</title>
+</head>
+<body>
 
-        <!-- ===============================================-->
-        <!--    Document Title-->
-        <!-- ===============================================-->
-        <title>白杨舆情系统</title>
+<!-- page-specific CSS — 完全重写KPI比例，不依赖user.css -->
+<style>
+    /* KPI卡片整体 — 紧凑布局 */
+    .overview-dashboard-falcon .overview-kpi-card {
+        min-height: auto;
+    }
+    .overview-dashboard-falcon .overview-kpi-card .card-header {
+        padding: .6rem .9rem 0 !important;
+    }
+    .overview-dashboard-falcon .overview-kpi-card .card-body {
+        padding: .4rem .9rem .7rem !important;
+    }
 
-        <!-- <link rel="manifest" href="assets/img/favicons/manifest.json">
-  <meta name="theme-color" content="#ffffff">
-  <script src="vendors/overlayscrollbars/OverlayScrollbars.min.js"></script>
-  <script src="assets/js/echarts.js"></script> -->
+    /* KPI头部 — 左右布局 */
+    .overview-dashboard-falcon .overview-kpi-head {
+        padding-right: 3.6rem !important;
+    }
 
-        <!-- ===============================================-->
-        <!--    Stylesheets-->
-        <!-- ===============================================-->
-        <!-- <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link
-    href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,500,600,700%7cPoppins:300,400,500,600,700,800,900&amp;display=swap"
-    rel="stylesheet">
-  <link href="vendors/overlayscrollbars/OverlayScrollbars.min.css" rel="stylesheet">
-  <link href="assets/css/theme.min.css" rel="stylesheet" id="style-default">
-  <link href="assets/css/user-rtl.min.css" rel="stylesheet" id="user-style-rtl">
-  <link href="assets/css/user.min.css" rel="stylesheet" id="user-style-default">
-  <link href="vendors/choices/choices.min.css" rel="stylesheet" />
-  <link href="vendors/flatpickr/flatpickr.min.css" rel="stylesheet" />
-  <link href="vendors/glightbox/glightbox.min.css" rel="stylesheet" /> -->
-    </head>
+    /* 图标 — 缩小 */
+    .overview-dashboard-falcon .overview-stat-icon {
+        width: 1.8rem !important;
+        height: 1.8rem !important;
+        font-size: .8rem !important;
+        border-radius: .45rem !important;
+    }
 
-    <body>
-        <!-- ===============================================-->
-        <!--    Main Content-->
-        <!-- ===============================================-->
-        <!-- 下 -->
-        <!-- 导航日期部分 -->
-        <div class="card mb-3">
-            <div class="col">
-                <div class="card bg-100 shadow-none border">
-                    <div class="row gx-0 flex-between-center">
-                        <div class="col-sm-auto d-flex align-items-center">
-                            <img
-                                class="ms-n2 d-none d-lg-block"
-                                src="assets/img/illustrations/crm-bar-chart.png"
-                                alt=""
-                                width="90"
-                            />
+    /* 标题 */
+    .overview-dashboard-falcon .overview-kpi-title-group h6 {
+        font-size: .8rem !important;
+        font-weight: 600 !important;
+        margin-bottom: .1rem !important;
+    }
+    .overview-dashboard-falcon .overview-kpi-title-group p {
+        font-size: .68rem !important;
+        line-height: 1.3 !important;
+    }
+
+    /* 数值 — 核心字号修复 */
+    .overview-dashboard-falcon .overview-kpi-total {
+        font-size: 1.35rem !important;
+        font-weight: 500 !important;
+        line-height: 1 !important;
+        text-align: right !important;
+        position: absolute !important;
+        top: 0 !important;
+        right: 0 !important;
+        min-width: auto !important;
+        letter-spacing: -.02em !important;
+    }
+
+    /* ID级别的数值元素（防止被通用规则覆盖） */
+    #todayTotalCount,
+    #todayTopPlatform,
+    #todayTrendChange {
+        display: inline !important;
+        font-size: 1.35rem !important;
+        font-weight: 500 !important;
+        position: absolute !important;
+        top: 0 !important;
+        right: .9rem !important;
+    }
+
+    /* 右侧companion紧凑化 */
+    .overview-dashboard-falcon .overview-live-feed-tall {
+        min-height: 24rem !important;
+    }
+    .overview-dashboard-falcon .overview-live-panel {
+        max-height: none !important;
+    }
+
+    /* feed item紧凑 */
+    .overview-dashboard-falcon .overview-feed-item {
+        padding: .18rem 0 !important;
+    }
+    .overview-dashboard-falcon .overview-feed-item-label {
+        font-size: .7rem !important;
+    }
+    .overview-dashboard-falcon .overview-feed-item-value {
+        font-size: .72rem !important;
+    }
+
+    /* filter strip */
+    .overview-dashboard-falcon .overview-filter-shell .card-body {
+        padding: .4rem 1rem !important;
+    }
+</style>
+
+<!-- ============================================================
+     今日舆情 — Falcon 风格仪表盘
+     数据源: getTrendByTime → 趋势数据 + KPI 派生
+              getEachMediaNumber → 媒体计数
+              getSpanTimeMediaInfo → 新闻列表
+     依赖 JS: daily_function.js, today.js
+     保留锚点: #inlineRadio1/2/3, #TodayEcharts, #today-data-download,
+              .echart-line-share-daily, #newsList
+============================================================ -->
+
+<div class="overview-dashboard overview-dashboard-falcon">
+
+    <!-- ============================================================
+         ROW 1: KPI 摘要卡片
+         数据从 getTrendByTime 的 eachMediaNumber 派生
+    ============================================================ -->
+    <div class="row g-3 mb-3">
+        <div class="col-md-4">
+            <article class="card h-100 overview-kpi-card">
+                <div class="card-header pb-0 border-0">
+                    <div class="overview-kpi-head">
+                        <div class="overview-kpi-title-group">
+                            <div class="overview-stat-icon bg-primary-subtle text-primary">
+                                <span class="fas fa-chart-bar"></span>
+                            </div>
                             <div>
-                                <!-- <h6 class="text-primary fs--1 mb-0">Welcome to </h6> -->
-                                <h4 class="text-primary fw-bold mb-0 ms-3 mt-3 ms-lg-0 mt-md-0">
-                                    今日舆情
-                                </h4>
+                                <h6 class="mb-1">今日数据总量</h6>
+                                <p class="mb-0 text-500 fs--2">当前监测区间汇总</p>
                             </div>
-                            <img
-                                class="ms-n4 d-none d-lg-block"
-                                src="assets/img/illustrations/crm-line-chart.png"
-                                alt=""
-                                width="150"
-                            />
                         </div>
-                        <div class="col-md-6 col-xl-5 col-xxl-4 p-3">
-                            <div class="row mt-3">
-                                <div class="col-md-auto col-12 pe-3 mt-1">
-                                    <h6 class="text-700">时间范围:</h6>
+                        <div id="todayTotalCount" class="overview-kpi-total text-primary">
+                            <div class="spinner-border text-primary spinner-border-sm" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body pt-2">
+                    <div class="overview-kpi-list scrollbar">
+                        <p class="text-500 fs--2 mb-0">数据加载中...</p>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div class="col-md-4">
+            <article class="card h-100 overview-kpi-card">
+                <div class="card-header pb-0 border-0">
+                    <div class="overview-kpi-head">
+                        <div class="overview-kpi-title-group">
+                            <div class="overview-stat-icon bg-success-subtle text-success">
+                                <span class="fas fa-trophy"></span>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">最高来源平台</h6>
+                                <p class="mb-0 text-500 fs--2">当前时段数据峰值</p>
+                            </div>
+                        </div>
+                        <div id="todayTopPlatform" class="overview-kpi-total text-success">
+                            <div class="spinner-border text-success spinner-border-sm" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body pt-2">
+                    <div id="todayTopPlatformValue" class="overview-kpi-list scrollbar">
+                        <p class="text-500 fs--2 mb-0">数据加载中...</p>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div class="col-md-4">
+            <article class="card h-100 overview-kpi-card overview-kpi-card-warning">
+                <div class="card-header pb-0 border-0">
+                    <div class="overview-kpi-head">
+                        <div class="overview-kpi-title-group">
+                            <div class="overview-stat-icon bg-warning-subtle text-warning">
+                                <span class="fas fa-chart-line"></span>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">变化趋势</h6>
+                                <p class="mb-0 text-500 fs--2">相较前一时段</p>
+                            </div>
+                        </div>
+                        <div id="todayTrendChange" class="overview-kpi-total text-warning">
+                            <div class="spinner-border text-warning spinner-border-sm" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body pt-2">
+                    <div id="todayTrendDetail" class="overview-kpi-list scrollbar">
+                        <p class="text-500 fs--2 mb-0">数据加载中...</p>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         ROW 2: 时间范围筛选条
+    ============================================================ -->
+    <div class="row g-3 mb-3">
+        <div class="col-12">
+            <article class="card overview-filter-shell">
+                <div class="card-body py-2">
+                    <div class="row g-3 align-items-center">
+                        <div class="col-auto">
+                            <h6 class="mb-0 d-flex align-items-center">
+                                <span class="fas fa-filter text-primary me-2"></span>时间范围
+                            </h6>
+                        </div>
+                        <div class="col">
+                            <div class="d-flex flex-wrap gap-3 overview-filter-options">
+                                <div class="form-check mb-0">
+                                    <input class="form-check-input" id="inlineRadio1" type="radio" name="inlineRadioOptions" value="option1" />
+                                    <label class="form-check-label mb-0" for="inlineRadio1">6小时</label>
                                 </div>
-                                <div
-                                    class="col-auto pe-0 form-check form-check-inline ms-3 ms-sm-0"
-                                >
-                                    <input
-                                        class="form-check-input"
-                                        id="inlineRadio1"
-                                        type="radio"
-                                        name="inlineRadioOptions"
-                                        value="option1"
-                                    />
-                                    <label class="form-check-label" for="inlineRadio1">6小时</label>
+                                <div class="form-check mb-0">
+                                    <input class="form-check-input" id="inlineRadio2" type="radio" name="inlineRadioOptions" value="option2" checked="true" />
+                                    <label class="form-check-label mb-0" for="inlineRadio2">12小时</label>
                                 </div>
-                                <div class="col-auto pe-0 form-check form-check-inline">
-                                    <input
-                                        class="form-check-input"
-                                        id="inlineRadio2"
-                                        type="radio"
-                                        name="inlineRadioOptions"
-                                        value="option2"
-                                        checked="true"
-                                    />
-                                    <label class="form-check-label" for="inlineRadio2"
-                                        >12小时</label
-                                    >
-                                </div>
-                                <div class="col-auto pe-0 form-check form-check-inline">
-                                    <input
-                                        class="form-check-input"
-                                        id="inlineRadio3"
-                                        type="radio"
-                                        name="inlineRadioOptions"
-                                        value="option3"
-                                    />
-                                    <label class="form-check-label" for="inlineRadio3"
-                                        >24小时</label
-                                    >
+                                <div class="form-check mb-0">
+                                    <input class="form-check-input" id="inlineRadio3" type="radio" name="inlineRadioOptions" value="option3" />
+                                    <label class="form-check-label mb-0" for="inlineRadio3">24小时</label>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            </article>
         </div>
+    </div>
 
-        <!-- 折线图1 -->
-        <div class="col-xxl-12">
-            <div class="card h-100 mb-3">
+    <!-- ============================================================
+         ROW 3: 趋势图表 (左 2/3) + 实时快讯 (右 1/3)
+    ============================================================ -->
+    <div class="row g-3 mb-3">
+        <div class="col-xl-8">
+            <article class="card h-100">
                 <div class="card-header d-flex flex-between-center py-2">
-                    <h6 class="mb-0">数据汇总</h6>
-                    <div class="col-auto">
-                        <a class="btn btn-falcon-primary btn-sm" id="today-data-download"
-                            ><span class="fas fa-download me-1" data-fa-transform="shrink-3"></span
-                            >下载</a
-                        >
+                    <div class="d-flex align-items-center">
+                        <h6 class="mb-0">数据汇总</h6>
+                        <span class="text-400 fs--2 fw-semi-bold ms-2">按平台分列</span>
                     </div>
+                    <a class="btn btn-falcon-primary btn-sm" id="today-data-download">
+                        <span class="fas fa-download me-1" data-fa-transform="shrink-3"></span>下载
+                    </a>
                 </div>
-
-                <div class="card-body bg-light">
-                    <div class="tab-content">
-                        <div
-                            class="tab-pane preview-tab-pane active"
-                            role="tabpanel"
-                            aria-labelledby="tab-dom-90169c61-12f3-4003-aabe-fba0f5ad8819"
-                            id="dom-90169c61-12f3-4003-aabe-fba0f5ad8819"
-                        >
-                            <!-- Find the JS file for the following chart at: src/js/charts/echarts/examples/line-share-dataset-chart.js-->
-                            <!-- If you are not using gulp based workflow, you can find the transpiled code at: public/assets/js/echarts-example.js-->
-                            <div
-                                class="echart-line-share-daily"
-                                id="TodayEcharts"
-                                style="min-height: 500px"
-                                data-echart-responsive="true"
-                            >
-                                <div
-                                    class="d-flex justify-content-center align-items-center"
-                                    style="height: 500px"
-                                >
-                                    <img src="./assets/img/loading.gif" width="42px" alt="" />
-                                </div>
+                <div class="card-body">
+                    <div class="echart-line-share-daily" id="TodayEcharts" style="min-height: 460px" data-echart-responsive="true">
+                        <div class="overview-loading-state d-flex justify-content-center align-items-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            </article>
         </div>
 
-        <!-- 新闻列表 -->
-        <div id="newsList"></div>
-        <!-- ===============================================-->
-        <!--    End of Main Content-->
-        <!-- ===============================================-->
-
-        <!-- ===============================================-->
-        <!--    JavaScripts-->
-        <!-- ===============================================-->
-        <div class="outscript1">
-            <script src="assets/js/theme.js"></script>
-            <script src="assets/js/moment.js"></script>
-            <script src="assets/js/flatpickr.js"></script>
-            <!-- <script src="assets/overView/js/public_var.js"></script> -->
-            <script src="assets/overView/js/daily_function.js"></script>
-            <script src="assets/overView/js/today.js"></script>
-            <!-- <script src="assets/overView/js/echarts-today.js"></script> -->
+        <div class="col-xl-4">
+            <article class="card h-100 overview-live-panel">
+                <div class="card-header d-flex flex-between-center pb-0">
+                    <h6 class="mb-0">实时快讯</h6>
+                    <span class="text-400 fs--2 fw-semi-bold">最新动态</span>
+                </div>
+                <div id="newsList" class="card-body pt-2 scrollbar overview-live-feed overview-live-feed-tall"></div>
+            </article>
         </div>
-    </body>
+    </div>
+
+</div>
+
+<!-- ============================================================ -->
+<!--    JavaScripts                                               -->
+<!-- ============================================================ -->
+<div class="outscript1">
+    <script src="assets/js/theme.js"></script>
+    <script src="assets/js/moment.js"></script>
+    <script src="assets/js/flatpickr.js"></script>
+    <script src="assets/overView/js/daily_function.js"></script>
+    <script src="assets/overView/js/today.js"></script>
+</div>
+
+</body>
 </html>

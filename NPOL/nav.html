@@ -78,7 +78,7 @@
       </script>
 
       <!-- 左侧导航栏 -->
-      <nav class="navbar navbar-light navbar-vertical navbar-expand-xl">
+      <nav class="navbar navbar-light navbar-vertical navbar-expand-xl npol-shell-sidebar">
         <script>
           var navbarStyle = localStorage.getItem("navbarStyle");
           if (navbarStyle && navbarStyle !== 'transparent') {
@@ -94,9 +94,9 @@
               data-bs-placement="left" title="导航栏"><span class="navbar-toggle-icon"><span
                   class="toggle-line"></span></span></button>
 
-          </div><a class="navbar-brand">
+          </div><a class="navbar-brand npol-shell-sidebar-brand">
             <div class="d-flex align-items-center py-3"><img class="me-2" src="assets/img/logo.svg" alt=""
-                width="40" /><span class="font-sans-serif ">白杨舆情系统</span>
+                width="40" /><span class="font-sans-serif npol-shell-brand-text">白杨舆情系统</span>
               <span class="badge badge-soft-success p-1 ms-2 mt-1 systemName tooltip-toggle" data-bs-toggle="modal"
                 data-bs-target="#change-modal" style="cursor: pointer;" data-bs-placement="bottom" title="切换单位"></span>
             </div>
@@ -121,17 +121,17 @@
 
 
       <!-- 右侧主体内容 -->
-      <div class="content">
+      <div class="content npol-shell-content">
         <!-- 上方导航栏 -->
-        <nav class="navbar navbar-light navbar-glass navbar-top navbar-expand">
+        <nav class="navbar navbar-light navbar-glass navbar-top navbar-expand npol-shell-topbar">
           <button id="navButton" class="btn navbar-toggler-humburger-icon navbar-toggler me-1 me-sm-3" type="button"
             data-bs-toggle="collapse" data-bs-target="#navbarVerticalCollapse" aria-controls="navbarVerticalCollapse"
             aria-expanded="false" aria-label="导航栏"><span class="navbar-toggle-icon"><span
                 class="toggle-line"></span></span></button>
-          <a class="navbar-brand me-1 me-sm-3" href="nav.html">
+          <a class="navbar-brand me-1 me-sm-3 npol-shell-topbar-brand" href="nav.html">
             <div class="d-flex align-items-center"><img class="me-2" src="assets/img/logo.svg" alt="" width="40" />
-              <div class="d-flex flex-column align-items-start">
-                <span class="font-sans-serif fs--2 ms-1">白杨舆情系统</span>
+              <div class="d-flex flex-column align-items-start min-width-0">
+                <span class="font-sans-serif fs--2 ms-1 npol-shell-brand-text">白杨舆情系统</span>
                 <span class="badge bg-light text-dark border border-300 p-1 px-2 fs--2 systemName tooltip-toggle ms-1 mt-1 shadow-sm" data-bs-toggle="modal"
                   data-bs-target="#change-modal" style="cursor: pointer; transition: all 0.2s ease;" data-bs-placement="bottom"
                   title="切换单位"></span>
@@ -143,7 +143,7 @@
           <ul class="navbar-nav navbar-nav-icons ms-auto flex-row align-items-center">
 
             <!-- 搜索 -->
-            <li class="nav-item d-none d-lg-block px-3">
+            <li class="nav-item d-none d-lg-block px-3 npol-shell-search">
               <div class="search-box">
                 <form class="position-relative" data-bs-toggle="search" data-bs-display="static">
                   <input class="form-control search-input fuzzy-search" type="search" placeholder="搜索..."

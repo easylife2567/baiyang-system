@@ -1,0 +1,26 @@
+extends ../layouts/LayoutTheme
+
+append variables
+  - var title = '白杨舆情系统 | Overview';
+
+append styles
+  link(href=`${CWD}vendors/flatpickr/flatpickr.min.css`, rel='stylesheet')
+
+prepend scripts
+  script(src=`${CWD}vendors/jquery/jquery.min.js`)
+  script(src=`${CWD}vendors/echarts/echarts.min.js`)
+  script(src=`${CWD}vendors/dayjs/dayjs.min.js`)
+  script(src=`${CWD}vendors/choices/choices.min.js`)
+  script(src=`${CWD}vendors/legacy/moment/moment.js`)
+  script(src=`${CWD}vendors/legacy/json-export-excel/JsonExportExcel.min.js`)
+  script(src=`${CWD}assets/js/echarts-example.js`)
+  script(src=`${CWD}assets/js/flatpickr.js`)
+
+append scripts
+  script(src=`${CWD}assets/js/npol/public-var.js`)
+  script(src=`${CWD}assets/js/npol/china.js`)
+  script(src=`${CWD}assets/js/npol/overview-function.js`)
+  script(src=`${CWD}assets/js/npol/overview.js`)
+
+append content
+  include ./partials/overview-body.html

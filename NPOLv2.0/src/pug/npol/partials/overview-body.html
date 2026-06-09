@@ -1,0 +1,401 @@
+<div class="overview-dashboard overview-dashboard-falcon">
+            <div class="row g-3 mb-3">
+                <div class="col-xl-4">
+                    <article class="card h-100 overview-kpi-card overview-kpi-card-primary">
+                        <div class="card-header pb-0 border-0">
+                            <div class="overview-kpi-head">
+                                <div class="overview-kpi-title-group">
+                                    <div class="overview-stat-icon bg-primary-subtle text-primary">
+                                        <span class="fas fa-chart-bar"></span>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-1">今日数据总量</h6>
+                                        <p class="mb-0 text-500 fs--2">当前监测区间</p>
+                                    </div>
+                                </div>
+                                <div id="todayDataTotal" class="overview-kpi-total overview-kpi-total-metric text-primary">
+                                    <div class="spinner-border text-primary spinner-border-sm" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body pt-2">
+                            <div class="echart-overview-today-total overview-mini-chart" data-echart-responsive="true"></div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-xl-4">
+                    <article class="card h-100 overview-kpi-card overview-kpi-card-success">
+                        <div class="card-header pb-0 border-0">
+                            <div class="overview-kpi-head">
+                                <div class="overview-kpi-title-group">
+                                    <div class="overview-stat-icon bg-success-subtle text-success">
+                                        <span class="fas fa-calendar-alt"></span>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-1">过去一周数据</h6>
+                                        <p class="mb-0 text-500 fs--2">近 7 天累计趋势</p>
+                                    </div>
+                                </div>
+                                <div id="weekDataTotal" class="overview-kpi-total overview-kpi-total-metric text-success">
+                                    <div class="spinner-border text-success spinner-border-sm" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body pt-2">
+                            <div class="echart-overview-last-week overview-mini-chart" data-echart-responsive="true"></div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-xl-4">
+                    <article class="card h-100 overview-kpi-card overview-kpi-card-warning">
+                        <div class="card-header pb-0 border-0">
+                            <div class="overview-kpi-head">
+                                <div class="overview-kpi-title-group">
+                                    <div class="overview-stat-icon bg-danger-subtle text-danger">
+                                        <span class="fas fa-bell"></span>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-1">数据预警</h6>
+                                        <p class="mb-0 text-500 fs--2">重点来源快速概览</p>
+                                    </div>
+                                </div>
+                                <div id="dataWarning" class="overview-kpi-total overview-kpi-total-metric overview-kpi-total-warning text-danger">
+                                    <div class="spinner-border text-danger spinner-border-sm" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body pt-2">
+                            <div id="todayDate" class="overview-kpi-list scrollbar"></div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3 overview-focus-area">
+                <div class="col-xl-8">
+                    <div class="card mb-3 overview-filter-shell">
+                        <div class="card-body py-2">
+                            <div class="row g-3 align-items-center">
+                                <div class="col-xl-auto">
+                                    <h6 class="mb-0 d-flex align-items-center">
+                                        <span class="fas fa-filter text-primary me-2"></span>时间范围
+                                    </h6>
+                                </div>
+                                <div class="col">
+                                    <div id="timeRangeRadioOptions" class="d-flex flex-wrap gap-3 overview-filter-options">
+                                        <div class="form-check mb-0">
+                                            <input class="form-check-input" id="timeRange24h" type="radio" name="inlineRadioOptions" value="option1" checked="checked" />
+                                            <label class="form-check-label mb-0" for="timeRange24h">24小时</label>
+                                        </div>
+                                        <div class="form-check mb-0">
+                                            <input class="form-check-input" id="timeRange7d" type="radio" name="inlineRadioOptions" value="option2" />
+                                            <label class="form-check-label mb-0" for="timeRange7d">7天</label>
+                                        </div>
+                                        <div class="form-check mb-0">
+                                            <input class="form-check-input" id="timeRange15d" type="radio" name="inlineRadioOptions" value="option3" />
+                                            <label class="form-check-label mb-0" for="timeRange15d">15天</label>
+                                        </div>
+                                        <div class="form-check mb-0">
+                                            <input class="form-check-input" id="timeRange30d" type="radio" name="inlineRadioOptions" value="option4" />
+                                            <label class="form-check-label mb-0" for="timeRange30d">30天</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xl-auto">
+                                    <div class="position-relative">
+                                        <input class="form-control form-control-sm datetimepicker ps-4" id="SearchDateRange" type="text" placeholder="自定义时间" data-options='{"mode":"range","dateFormat":"y/m/d","disableMobile":true}' />
+                                        <span class="fas fa-calendar-alt position-absolute top-50 start-0 translate-middle-y ms-2 text-400"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 overview-left-matrix">
+                        <div class="col-xl-6">
+                            <article class="card h-100 overflow-hidden overview-warning-card">
+                                <div class="card-header bg-light">
+                                    <div class="row align-items-center">
+                                        <div class="col">
+                                            <h6 class="mb-0">预警总览</h6>
+                                        </div>
+                                        <div class="col-auto text-end">
+                                            <span class="text-400 fs--2 fw-semi-bold">短信 / 常态 / 专项</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-body p-0">
+                                    <div class="overview-warning-board">
+                                        <div class="overview-warning-board-row border-bottom border-200">
+                                            <div class="overview-warning-board-main">
+                                                <div class="d-flex align-items-center mb-2">
+                                                    <span class="fas fa-envelope text-info me-2"></span>
+                                                    <h6 class="mb-0" id="mesg-warning-going">短信预警</h6>
+                                                </div>
+                                                <div id="info-warning" class="overview-warning-feed-list"></div>
+                                            </div>
+                                            <div class="overview-warning-board-side overview-warning-board-side-count">
+                                                <div class="overview-warning-count-shell">
+                                                    <div id="info-warning-nums" class="overview-warning-board-total text-info"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="overview-warning-board-row border-bottom border-200">
+                                            <div class="overview-warning-board-main">
+                                                <div class="d-flex align-items-center mb-2">
+                                                    <span class="fas fa-info-circle text-warning me-2"></span>
+                                                    <h6 class="mb-0" id="normal-warning-going">常态预警</h6>
+                                                </div>
+                                                <div id="daily-warning" class="overview-warning-feed-list"></div>
+                                            </div>
+                                            <div class="overview-warning-board-side overview-warning-board-side-ring">
+                                                <div class="overview-warning-ring-shell">
+                                                    <div class="echart-overview-normal-warning overview-warning-ring"></div>
+                                                    <div id="daily-warning-total" class="overview-warning-ring-total"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="overview-warning-board-row">
+                                            <div class="overview-warning-board-main">
+                                                <div class="d-flex align-items-center mb-2">
+                                                    <span class="fas fa-bolt text-danger me-2"></span>
+                                                    <h6 class="mb-0" id="special-warning-going">专项预警</h6>
+                                                </div>
+                                                <div id="zhongda-warning" class="overview-warning-feed-list"></div>
+                                            </div>
+                                            <div class="overview-warning-board-side overview-warning-board-side-ring">
+                                                <div class="overview-warning-ring-shell">
+                                                    <div class="echart-overview-special-warning overview-warning-ring"></div>
+                                                    <div id="zhongda-warning-total" class="overview-warning-ring-total"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="col-xl-6">
+                            <article class="card h-100 overview-chart-card overview-chart-card-trend">
+                                <div class="card-header">
+                                    <div class="row flex-between-center">
+                                        <div class="col-auto">
+                                            <h6 class="mb-0">数据趋势</h6>
+                                        </div>
+                                        <div class="col-auto">
+                                            <div class="d-flex flex-wrap gap-3 overview-trend-switches">
+                                                <div class="form-check mb-0 d-flex align-items-center">
+                                                    <input class="form-check-input form-check-input-primary" id="ecommerceLastMonth" type="checkbox" checked="checked" />
+                                                    <label class="form-check-label ps-2 fs--2 text-600 mb-0" for="ecommerceLastMonth">今日当前数据量<span class="text-dark d-none d-md-inline" id="nowDataNum"></span></label>
+                                                </div>
+                                                <div class="form-check mb-0 d-flex align-items-center">
+                                                    <input class="form-check-input form-check-input-warning opacity-75" id="ecommercePrevYear" type="checkbox" checked="checked" />
+                                                    <label class="form-check-label ps-2 fs--2 text-600 mb-0" for="ecommercePrevYear">昨日数据量<span class="text-dark d-none d-md-inline" id="yesDataNum"></span></label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-body h-100">
+                                    <div class="echart-overview-data-line h-100" data-echart-responsive="true" data-options='{"optionOne":"ecommerceLastMonth","optionTwo":"ecommercePrevYear"}'>
+                                        <div class="overview-loading-state d-flex justify-content-center align-items-center">
+                                            <div class="spinner-border text-primary" role="status">
+                                                <span class="visually-hidden">Loading...</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="col-xl-6">
+                            <article class="card h-100 overview-chart-card overview-chart-card-share">
+                                <div class="card-body">
+                                    <div class="row h-100 justify-content-between g-0">
+                                        <div class="col-5 col-sm-6 pe-2">
+                                            <h6 class="mt-1">平台占比</h6>
+                                            <div class="fs--2 mt-3">
+                                                <div id="platformShareLegend" class="overview-market-share-legend">
+                                                    <div class="overview-loading-state d-flex justify-content-center align-items-center">
+                                                        <div class="spinner-border text-primary" role="status">
+                                                            <span class="visually-hidden">Loading...</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-auto position-relative">
+                                            <div class="echart-overview-today-public-opinion-chart overview-market-share-chart" data-echart-responsive="true">
+                                                <div class="overview-loading-state d-flex justify-content-center align-items-center">
+                                                    <div class="spinner-border text-primary" role="status">
+                                                        <span class="visually-hidden">Loading...</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="col-xl-6">
+                            <article class="card h-100 overview-chart-card overview-chart-card-topic">
+                                <div class="card-header">
+                                    <div class="row flex-between-center">
+                                        <div class="col-auto">
+                                            <h6 class="mb-0">话题趋势</h6>
+                                        </div>
+                                        <div class="col-auto">
+                                            <span class="text-400 fs--2 fw-semi-bold">按时间趋势展示</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-body h-100 pe-0">
+                                    <div class="echart-overview-today-topic-chart-example h-100" data-echart-responsive="true">
+                                        <div class="overview-loading-state d-flex justify-content-center align-items-center">
+                                            <div class="spinner-border text-primary" role="status">
+                                                <span class="visually-hidden">Loading...</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-4">
+                    <article class="card h-100 overview-live-panel">
+                        <div class="card-header d-flex flex-between-center pb-0">
+                            <h6 class="mb-0">实时信息</h6>
+                            <span class="text-400 fs--2 fw-semi-bold">最新 10 条</span>
+                        </div>
+                        <div id="timeNews10" class="card-body pt-2 scrollbar overview-live-feed overview-live-feed-tall">
+                            <div class="overview-loading-state d-flex justify-content-center align-items-center">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-xl-7">
+                    <article class="card h-100">
+                        <div class="card-header">
+                            <div class="row flex-between-center">
+                                <div class="col-auto">
+                                    <h6 class="mb-0">地区分布</h6>
+                                </div>
+                                <div class="col-auto">
+                                    <span class="text-400 fs--2 fw-semi-bold">地域热度分布</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body h-100 pe-0">
+                            <div id="overviewMap" class="h-100 overview-map-panel"></div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-xl-5">
+                    <article class="card h-100">
+                        <div class="card-header">
+                            <div class="row flex-between-center">
+                                <div class="col-auto">
+                                    <h6 class="mb-0">情感分析</h6>
+                                </div>
+                                <div class="col-auto">
+                                    <span class="text-400 fs--2 fw-semi-bold">按媒体与倾向展示</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body h-100 pe-0">
+                            <div class="echart-overview-feeling-chart h-100" data-echart-responsive="true">
+                                <div class="overview-loading-state d-flex justify-content-center align-items-center">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-xl-7">
+                    <article class="card h-100">
+                        <div class="card-header">
+                            <div class="row flex-between-center">
+                                <div class="col-auto">
+                                    <h6 class="mb-0">媒体分类</h6>
+                                </div>
+                                <div class="col-auto">
+                                    <span class="text-400 fs--2 fw-semi-bold">按数量排序</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="mediaClassify" class="card-body pt-2 scrollbar overview-media-list">
+                            <div class="overview-loading-state d-flex justify-content-center align-items-center">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-xl-5">
+                    <div class="row g-3 h-100 overview-summary-stack">
+                        <div class="col-md-4 col-xl-12">
+                            <article class="card h-100">
+                                <div class="card-body overview-summary-compact">
+                                    <div>
+                                        <h6 class="mb-1">重大舆情</h6>
+                                        <p class="mb-0 text-500 fs--2">高优先级专题</p>
+                                    </div>
+                                    <div class="overview-summary-number text-danger">3</div>
+                                    <a class="btn btn-link btn-sm p-0 overview-summary-link" href="javascript:void(0)" data-coming-soon="true">查看全部<span class="fas fa-chevron-right ms-1 fs--2"></span></a>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4 col-xl-12">
+                            <article class="card h-100">
+                                <div class="card-body overview-summary-compact">
+                                    <div>
+                                        <h6 class="mb-1">追踪收藏</h6>
+                                        <p class="mb-0 text-500 fs--2">持续监控对象</p>
+                                    </div>
+                                    <div class="overview-summary-number text-success">5</div>
+                                    <a class="btn btn-link btn-sm p-0 overview-summary-link" href="javascript:void(0)" data-coming-soon="true">查看全部<span class="fas fa-chevron-right ms-1 fs--2"></span></a>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-4 col-xl-12">
+                            <article class="card h-100">
+                                <div class="card-body overview-summary-compact">
+                                    <div>
+                                        <h6 class="mb-1">数据下载</h6>
+                                        <p class="mb-0 text-500 fs--2">导出与留档</p>
+                                    </div>
+                                    <div class="overview-summary-number text-info">-</div>
+                                    <a class="btn btn-link btn-sm p-0 overview-summary-link" href="javascript:void(0)" data-coming-soon="true">进入下载<span class="fas fa-chevron-right ms-1 fs--2"></span></a>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>

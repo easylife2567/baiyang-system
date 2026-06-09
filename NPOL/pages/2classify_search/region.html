@@ -1,151 +1,136 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-
-  <!-- ===============================================-->
-  <!--    Document Title-->
-  <!-- ===============================================-->
-  <title>白杨舆情系统</title>
-
-
-
-  <link rel="manifest" href="assets/img/favicons/manifest.json">
-
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>白杨舆情系统</title>
+    <link rel="manifest" href="assets/img/favicons/manifest.json" />
 </head>
-
-
 <body>
-  <!-- ===============================================-->
-  <!--    Main Content-->
-  <!-- ===============================================-->
-        <!-- 主体 -->
-        <!-- 上 -->
-        <div class="card mb-3 shadow-sm border-0">
-          <div class="card-header pb-0 bg-light border-bottom">
-            <div class="row gx-0 flex-between-center">
-              <div class="col-sm-auto d-flex align-items-center">
-                <img class="ms-n2 d-none d-lg-block" src="assets/img/illustrations/crm-bar-chart.png" alt="" width="90" />
-                <div>
-                  <h4 class="text-primary fw-bold mb-0 ms-3 mt-3 ms-lg-0 mt-md-0">地区分布</h4>
-                </div>
-                <img class="ms-n4 d-none d-lg-block" src="assets/img/illustrations/crm-line-chart.png" alt="" width="150" />
-              </div>
-            </div>
-          </div>
 
-          <div class="card-body pt-3 pb-3 bg-light">
-            <div class="row align-items-center mb-3">
-              <div class="col-md-2 col-lg-1">
-                <label class="form-label fw-bold mb-0" for="">关键词</label>
-              </div>
-              <!-- 搜索关键词、议题、话题 -->
-              <div class="col-md-10 col-lg-11">
-                <div class="input-group">
-                  <select class="form-select shadow-none" style="max-width: 150px;" aria-label=".form-select-sm example">
-                    <option selected>一级关键词</option>
-                    <option value="1">全部</option>
-                    <option value="2">高教</option>
-                    <option value="3">民族</option>
-                  </select>
-                  <input class="form-control shadow-none" id="" type="" placeholder="输入关键词" />
+<!-- ============================================================
+     地区分布 — 地图筛选页
+     保留锚点：#main, .echart-session-by-china-map, #newsList, filter inputs
+============================================================ -->
+
+<div class="overview-dashboard overview-dashboard-falcon">
+
+    <!-- 页面标题 & 筛选条件 -->
+    <div class="row g-3 mb-3">
+        <div class="col-12">
+            <article class="card overview-filter-shell">
+                <div class="card-header pb-0 border-0">
+                    <h5 class="text-primary fw-bold mb-0">地区分布</h5>
                 </div>
-              </div>
-            </div>
-            
-            <!-- 媒体选择 -->
-            <div class="row align-items-center mb-3">
-              <div class="col-md-2 col-lg-1"><label class="form-label fw-bold mb-0" for="organizerMultiple">媒体分类</label></div>
-              <div class="col-md-10 col-lg-11">
-                <select class="form-select js-choice border-0 shadow-none" id="organizerMultiple" multiple="multiple" size="2"
-                  name="organizerMultiple"
-                  data-options='{"removeItemButton":true,"placeholder":true,"shouldSort":false}'>
-                  <option value="">请选择媒体...</option>
-                  <option selected="true">微博</option>
-                  <option selected="true">百度全网</option>
-                  <option selected="true">百度新闻</option>
-                  <option selected="true">百家号</option>
-                  <option selected="true">知乎</option>
-                  <option selected="true">今日头条</option>
-                  <option selected="true">微信</option>
-                  <option selected="true">bilibli</option>
-                  <option selected="true">抖音</option>
-                  <option selected="true">快手</option>
-                  <option selected="true">小红书</option>
-                  <option selected="true">百度貼吧</option>
-                  <option selected="true">豆瓣</option>
-                  <option>谷歌全网</option>
-                  <option>谷歌新闻</option>
-                </select>
-              </div>
-            </div>
-            
-            <!-- 日期选择 -->
-            <div class="row align-items-center">
-              <div class="col-md-2 col-lg-1">
-                <label class="form-label fw-bold mb-0" for="">时间范围</label>
-              </div>
-              <div class="col-md-10 col-lg-11">
-                <div class="row align-items-center g-3">
-                  <div class="col-auto">
-                    <div class="form-check form-check-inline mb-0">
-                      <input class="form-check-input" id="inlineRadio1" type="radio" name="inlineRadioOptions" value="option1" />
-                      <label class="form-check-label" for="inlineRadio1">24小时</label>
+                <div class="card-body pt-2">
+                    <!-- 关键词 -->
+                    <div class="row align-items-center mb-3">
+                        <div class="col-md-2 col-lg-1">
+                            <label class="form-label fw-bold mb-0">关键词</label>
+                        </div>
+                        <div class="col-md-10 col-lg-11">
+                            <div class="input-group">
+                                <select class="form-select shadow-none" style="max-width: 150px;" aria-label="关键词级别">
+                                    <option selected>一级关键词</option>
+                                    <option value="1">全部</option>
+                                    <option value="2">高教</option>
+                                    <option value="3">民族</option>
+                                </select>
+                                <input class="form-control shadow-none" type="text" placeholder="输入关键词" />
+                            </div>
+                        </div>
                     </div>
-                    <div class="form-check form-check-inline mb-0">
-                      <input class="form-check-input" id="inlineRadio2" type="radio" name="inlineRadioOptions" value="option2" />
-                      <label class="form-check-label" for="inlineRadio2">3天</label>
+
+                    <!-- 媒体分类 -->
+                    <div class="row align-items-center mb-3">
+                        <div class="col-md-2 col-lg-1">
+                            <label class="form-label fw-bold mb-0" for="organizerMultiple">媒体分类</label>
+                        </div>
+                        <div class="col-md-10 col-lg-11">
+                            <select class="form-select js-choice border-0 shadow-none" id="organizerMultiple" multiple="multiple" size="2"
+                                name="organizerMultiple"
+                                data-options='{"removeItemButton":true,"placeholder":true,"shouldSort":false}'>
+                                <option value="">请选择媒体...</option>
+                                <option selected="true">微博</option>
+                                <option selected="true">百度全网</option>
+                                <option selected="true">百度新闻</option>
+                                <option selected="true">百家号</option>
+                                <option selected="true">知乎</option>
+                                <option selected="true">今日头条</option>
+                                <option selected="true">微信</option>
+                                <option selected="true">bilibli</option>
+                                <option selected="true">抖音</option>
+                                <option selected="true">快手</option>
+                                <option selected="true">小红书</option>
+                                <option selected="true">百度貼吧</option>
+                                <option selected="true">豆瓣</option>
+                                <option>谷歌全网</option>
+                                <option>谷歌新闻</option>
+                            </select>
+                        </div>
                     </div>
-                    <div class="form-check form-check-inline mb-0">
-                      <input class="form-check-input" id="inlineRadio3" type="radio" name="inlineRadioOptions" value="option3" />
-                      <label class="form-check-label" for="inlineRadio3">7天</label>
+
+                    <!-- 时间范围 -->
+                    <div class="row align-items-center">
+                        <div class="col-md-2 col-lg-1">
+                            <label class="form-label fw-bold mb-0">时间范围</label>
+                        </div>
+                        <div class="col-md-10 col-lg-11">
+                            <div class="row align-items-center g-3">
+                                <div class="col-auto">
+                                    <div class="d-flex flex-wrap gap-3 overview-filter-options">
+                                        <div class="form-check mb-0">
+                                            <input class="form-check-input" id="inlineRadio1" type="radio" name="inlineRadioOptions" value="option1" />
+                                            <label class="form-check-label mb-0" for="inlineRadio1">24小时</label>
+                                        </div>
+                                        <div class="form-check mb-0">
+                                            <input class="form-check-input" id="inlineRadio2" type="radio" name="inlineRadioOptions" value="option2" />
+                                            <label class="form-check-label mb-0" for="inlineRadio2">3天</label>
+                                        </div>
+                                        <div class="form-check mb-0">
+                                            <input class="form-check-input" id="inlineRadio3" type="radio" name="inlineRadioOptions" value="option3" />
+                                            <label class="form-check-label mb-0" for="inlineRadio3">7天</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col">
+                                    <input class="form-control datetimepicker shadow-none" id="timepicker2" type="text"
+                                        placeholder="自定义时间：年/月/日 到 年/月/日"
+                                        data-options='{"mode":"range","dateFormat":"y/m/d","disableMobile":true}' />
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                  </div>
-                  <div class="col">
-                    <input class="form-control datetimepicker shadow-none" id="timepicker2" type="text"
-                      placeholder="自定义时间：年/月/日 到 年/月/日"
-                      data-options='{"mode":"range","dateFormat":"y/m/d","disableMobile":true}' />
-                  </div>
                 </div>
-              </div>
-            </div>
-          </div>
+            </article>
         </div>
+    </div>
 
-        <div class="card mb-3 shadow-sm border-0">
-          <div class="card-header bg-light d-flex flex-between-center py-2">
-            <h6 class="mb-0 text-700"><span class="fas fa-map-marker-alt text-primary me-2"></span>全国声量分布图</h6>
-          </div>
-          <div class="card-body">
-            <div class="echart-session-by-china-map" id="main" style="min-height: 450px;" data-echart-responsive="true">
-                <div class="d-flex justify-content-center align-items-center h-100">
-                    <div class="spinner-border text-primary" role="status">
-                        <span class="visually-hidden">Loading...</span>
+    <!-- 全国声量分布图 -->
+    <div class="row g-3 mb-3">
+        <div class="col-12">
+            <article class="card">
+                <div class="card-header d-flex flex-between-center py-2">
+                    <h6 class="mb-0"><span class="fas fa-map-marker-alt text-primary me-2"></span>全国声量分布图</h6>
+                </div>
+                <div class="card-body">
+                    <div class="echart-session-by-china-map" id="main" style="min-height: 450px;" data-echart-responsive="true">
+                        <div class="d-flex justify-content-center align-items-center h-100">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
-          </div>
+            </article>
         </div>
-        
-                <!-- 新闻列表 -->
-                <div id="newsList">
+    </div>
 
-                </div>
+    <!-- 新闻列表 -->
+    <div id="newsList"></div>
 
-  <!-- ===============================================-->
-  <!--    End of Main Content-->
-  <!-- ===============================================-->
-
-
-  <!-- ===============================================-->
-  <!--    JavaScripts-->
-  <!-- ===============================================-->
-
+</div>
 
 </body>
-
 </html>

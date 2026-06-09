@@ -1,0 +1,19 @@
+extends ./layouts/LayoutTheme
+
+append variables
+  - var title = 'NPOL v2.0 | Source Workspace';
+
+append content
+  .row.g-3
+    .col-12
+      .card
+        .card-body.p-4.p-lg-5
+          h2.mb-3 NPOL v2.0 Source Workspace
+          p.text-600.mb-4
+            | This workspace rebuilds NPOL on Falcon's 
+            code gulp + src
+            |  architecture. The first migrated sample page is the overview dashboard.
+          .d-flex.flex-wrap.gap-3
+            a.btn.btn-falcon-primary(href=`${CWD}npol/overview.html`) Open Overview Sample
+            a.btn.btn-outline-primary(href=`${CWD}documentation/getting-started.html`) Falcon Build Reference
+

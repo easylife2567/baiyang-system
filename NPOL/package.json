@@ -1,8 +1,14 @@
 {
+  "scripts": {
+    "start": "node server.js",
+    "test:e2e": "playwright test",
+    "test:e2e:overview": "playwright test tests/e2e/overview-runtime.spec.js --project=chromium"
+  },
   "dependencies": {
     "express": "^4.17.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.59.1",
     "http-proxy-middleware": "^2.0.6",
     "prettier": "^2.7.1"
   }

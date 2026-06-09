@@ -1,67 +1,52 @@
+// ============================================================
+// 今日舆情页（任意天模式） — 页面编排器
+// ============================================================
 
-
-var dailyList;//传入图表的数据
-var legendData;
-
-
-
-
-// 初始化开始时间和结束时间，默认一周
-var rangeStar = moment().subtract(7, "days").format("YYYY-MM-DD");
-var rangeOff = moment().format("YYYY-MM-DD");
-
-// 记录时间初始化，用于reload功能
+// 默认时间范围：前 7 天
+var rangeStar = moment().subtract(7, 'days').format('YYYY-MM-DD');
+var rangeOff = moment().format('YYYY-MM-DD');
 var startRecord = rangeStar;
 var endRecord = rangeOff;
 
-//获取新闻列表的数据
-emotion = 2;//默认为2，全部
-media = "";//默认为空，全部
+// 新闻筛选默认值
+emotion = 2;  // 全部情感
+media = '';   // 全部媒体
 
-
-
-// 获取图表的数据
-var timeRangeType = "days";
+// 图表时间参数
+var timeRangeType = 'days';
 var timeSpanNumber = 1;
 
-//==============================
-// 页面初始化
-//==============================
+// 全局变量（供图表函数使用）
+var dailyList;
+var legendData;
 
-// 新闻列表容器初始化
+// ============================================================
+// 页面初始化
+// ============================================================
+
 newsListInit();
 
-
-
-// 设置时间选择器
-document.getElementById("CRMDateRange").flatpickr({
-    mode: "range",
+// 时间选择器
+document.getElementById('CRMDateRange').flatpickr({
+    mode: 'range',
     disableMobile: true,
     defaultDate: [rangeStar, rangeOff],
-    // 当时间选择器关闭时加载数据
-    onClose: function (dateObj, dateStr, instance) {
-        var rangeStar = dateStr.slice(0, 10);
-        var rangeOff = dateStr.slice(13,);
-        // 更新时间记录器，用于reload新闻数据
+    onClose: function (dateObj, dateStr) {
+        rangeStar = dateStr.slice(0, 10);
+        rangeOff = dateStr.slice(13);
         startRecord = rangeStar;
         endRecord = rangeOff;
         page = 1;
         getTimeAnyday(token, rangeStar, rangeOff, 2, 1);
         dataNewsList(token, rangeStar, rangeOff, emotion, media, page, newsNum);
     },
-})
+});
 
-// 图表和新闻列表初始化
+// 初始加载
 getTimeAnyday(token, rangeStar, rangeOff, 2, 1);
 dataNewsList(token, rangeStar, rangeOff, emotion, media, page, newsNum);
 
-// 今日舆情模块图表数据下载
-$("#anyday-data-download").click(() => {
-    console.log("out");
+// Excel 下载按钮
+$('#anyday-data-download').click(function () {
     anydayDownloadFromLocal();
 });
-
-
-//====================================
-// END
-//====================================

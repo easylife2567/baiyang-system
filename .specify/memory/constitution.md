@@ -1,50 +1,40 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Baiyang Public Opinion System Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Functional Parity First
+Frontend modernization MUST preserve current user-facing business capabilities and core workflows in NPOL. No page is considered successfully upgraded if it looks improved but loses access to key data, actions, or operational paths that users depend on today.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Incremental Migration Over Big-Bang Rewrite
+The system MUST be modernized page by page and module by module. Shared layout and reusable patterns should be established first, then applied to representative pages before wider rollout. Large rewrites without staged verification are not allowed.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Falcon as Reference, Not Product Copy
+`falcon-v3.17.0` MUST be treated as the visual and module reference for layout composition, spacing, card structure, navigation patterns, and responsive behavior. Falcon demo semantics, unrelated content, and business wording MUST NOT be copied directly into NPOL. All reused patterns must be adapted to NPOL's actual domain and workflows.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Reuse Before Duplication
+Repeated layout blocks, cards, chart containers, tables, filters, and other UI structures MUST be consolidated into reusable patterns whenever safe. New page work should not introduce copy-pasted structures when a shared pattern can support the use case.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Responsive Stability Is a Quality Gate
+Modernized pages MUST remain readable and structurally stable across common desktop and laptop viewport widths. Text overflow, clipped controls, overlapping blocks, broken chart containers, and inconsistent spacing are defects that must be addressed before a page is considered complete.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Implementation Constraints
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- NPOL's current business functionality must remain available throughout the migration process.
+- Legacy code may be removed only after equivalent behavior has been verified or the code is confirmed unused.
+- Shared structural foundations for navigation shell, page sections, cards, charts, and repeated content blocks should be established before broad visual restyling.
+- UI decisions must follow real NPOL business semantics rather than template-driven convenience.
+- Each migration step must clearly state which legacy page or module it upgrades and which Falcon source files inform the redesign.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Development Workflow & Quality Gates
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- Every modernization task must define functional acceptance criteria before implementation.
+- Every upgraded page must be checked against its legacy counterpart for core business block parity, critical interaction availability, and visible regression risk.
+- One representative page should validate a new shared pattern before the same pattern is rolled out to additional pages.
+- Cleanup is encouraged, but safety takes priority over aggressive deletion.
+- A change is acceptable only if it preserves or improves functional availability, responsive stability, and maintainability without increasing duplication.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes ad hoc frontend modernization choices in this repository. All future specs, plans, and implementation tasks related to NPOL frontend upgrades must demonstrate compliance with these principles. Amendments require documenting the rationale, updated constraints, and migration impact before they are adopted.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-04-21 | **Last Amended**: 2026-04-21
