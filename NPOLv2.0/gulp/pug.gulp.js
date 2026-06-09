@@ -12,6 +12,10 @@ const { v4: uuid } = require('uuid');
 
 const { name, version, paths, baseDir, isProd } = require('./utils.js');
 const cursor = ansi(process.stdout);
+const readJson = (relativePath) =>
+  JSON.parse(
+    fs.readFileSync(path.resolve(__dirname, '..', relativePath), 'utf8')
+  );
 
 const options = {
   pretty: !isProd,
@@ -23,6 +27,7 @@ const locals = {
   jsPretty: pretty,
   ENV: process.env.MODE || 'DEVELOPMENT',
   uuid,
+  npolNavigation: readJson('src/pug/npol/data/navigation.json'),
   flatSitemap(siteMap) {
     function flatInnter(pages) {
       let flat = [];
