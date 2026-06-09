@@ -1,0 +1,16 @@
+extends ../../layouts/LayoutTheme
+include ../mixins/NpolTopNav
+include ../mixins/NpolSideNav
+include ../mixins/NpolPageHeader
+
+append variables
+  - var footer = false;
+
+block mainContent
+  .npol-app-shell(data-npol-shell='true')
+    +NpolSideNav({ sections: npolNavigation.sections })
+    .npol-app-shell__main
+      +NpolTopNav({ focusOptions: npolNavigation.focusOptions })
+      main.npol-page-shell
+        block npolPageHeader
+        block npolContent

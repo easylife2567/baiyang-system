@@ -1,0 +1,16 @@
+mixin NpolTopNav(config)
+  nav.navbar.navbar-light.npol-top-nav
+    .npol-top-nav__left
+      button.btn.btn-link.p-0.me-3(type='button' data-npol-nav-toggle='true' aria-label='切换导航')
+        span.fas.fa-bars
+      a.npol-brand(href=`${CWD}npol/overview.html`)
+        span.npol-brand__mark f
+        span.npol-brand__text 白杨舆情系统
+    .npol-top-nav__right
+      .npol-focus-switcher
+        each option in config.focusOptions
+          button.btn.btn-sm.rounded-pill(
+            type='button'
+            class=option.active ? 'btn-primary' : 'btn-falcon-default'
+            data-npol-focus=option.id
+          )= option.label

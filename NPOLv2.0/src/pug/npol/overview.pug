@@ -1,7 +1,7 @@
-extends ../layouts/LayoutTheme
+extends ./layouts/NpolAppLayout
 
 append variables
-  - var title = '白杨舆情系统 | Overview';
+  - var title = '白杨舆情系统 | 舆情总览';
 
 append styles
   link(href=`${CWD}vendors/flatpickr/flatpickr.min.css`, rel='stylesheet')
@@ -16,11 +16,14 @@ prepend scripts
   script(src=`${CWD}assets/js/echarts-example.js`)
   script(src=`${CWD}assets/js/flatpickr.js`)
 
+block npolPageHeader
+  +NpolPageHeader({ title: '舆情总览', subtitle: 'Figma 对齐后的新版主界面将在这里承载。' })
+
+block npolContent
+  include ./partials/overview-body.html
+
 append scripts
   script(src=`${CWD}assets/js/npol/public-var.js`)
   script(src=`${CWD}assets/js/npol/china.js`)
   script(src=`${CWD}assets/js/npol/overview-function.js`)
   script(src=`${CWD}assets/js/npol/overview.js`)
-
-append content
-  include ./partials/overview-body.html

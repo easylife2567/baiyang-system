@@ -1,0 +1,20 @@
+mixin NpolSideNav(config)
+  aside.npol-side-nav(data-npol-side-nav='true')
+    each section in config.sections
+      section.npol-side-nav__section
+        .npol-side-nav__label= section.label
+        each item in section.items
+          if item.level === 1
+            a.npol-side-nav__link(
+              href=`${CWD}${item.path}.html`
+              class=item.path === pathName ? 'is-active' : ''
+              data-npol-page-id=item.id
+            )
+              if item.icon
+                span(class=item.icon)
+              span= item.label
+          else
+            a.npol-side-nav__link.npol-side-nav__link--child(
+              href=`${CWD}${item.path}.html`
+              data-npol-page-id=item.id
+            )= item.label
