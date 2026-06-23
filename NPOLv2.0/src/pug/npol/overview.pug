@@ -9,11 +9,18 @@ prepend scripts
 
 block npolContent
   .npol-overview-page(data-npol-overview='true')
-    include ./partials/overview/kpi-strip.pug
-    include ./partials/overview/analysis-matrix.pug
-    include ./partials/overview/realtime-feed.pug
-    include ./partials/overview/map-panel.pug
-    include ./partials/overview/right-rail.pug
+    .npol-overview-board(data-overview-board='true')
+      include ./partials/overview/kpi-strip.pug
+      .npol-overview-board__row.npol-overview-board__row--top
+        .npol-overview-board__main-grid
+          include ./partials/overview/analysis-matrix.pug
+        .npol-overview-board__side-stack
+          include ./partials/overview/realtime-feed.pug
+      .npol-overview-board__row.npol-overview-board__row--bottom
+        .npol-overview-board__map-stage
+          include ./partials/overview/map-panel.pug
+        .npol-overview-board__side-stack
+          include ./partials/overview/right-rail.pug
 
 append scripts
   script(src=`${CWD}assets/js/npol/overview-data.js`)

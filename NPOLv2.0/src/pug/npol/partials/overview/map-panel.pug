@@ -1,21 +1,27 @@
-.row.g-3.mt-0
-  .col-xl-8
-    article.card.npol-panel-card.npol-map-card
-      .card-body
-        .npol-panel-card__header
-          h2.npol-panel-card__title 世界地图
-          button.btn.btn-link.btn-sm.p-0(type='button')
-            span.fas.fa-ellipsis-h
-        .npol-map-shell#overviewMap(data-overview-map='true')
-        .npol-map-scale.d-flex.justify-content-between.fs--2.text-500
-          span less than 1k
-          span more than 100k
-        .table-responsive.mt-3
-          table.table.table-sm.mb-0
-            thead
-              tr
-                th Country
-                th User Count
-                th Revenue
-                th Native Language Support
-            tbody(data-map-table='true')
+article.card.npol-card.npol-map-card(data-overview-card='map')
+  .card-header.npol-map-card__header
+    h2.npol-panel-card__title 世界地图
+    button.npol-map-card__action(type='button' aria-label='更多')
+      span.fas.fa-ellipsis-h(aria-hidden='true')
+  .card-body.npol-map-card__body
+    .npol-map-card__viewport
+      .npol-map-controls
+        button.npol-map-controls__button(type='button' data-map-zoom='in' aria-label='放大') +
+        button.npol-map-controls__button(type='button' data-map-zoom='out' aria-label='缩小') -
+      .npol-map-shell#overviewMap(data-overview-map='true')
+    .npol-map-scale
+      span less than 1k
+      span more than 100k
+    .npol-map-table
+      table.table.table-sm.mb-0
+        thead
+          tr
+            th Country
+            th User Count
+            th Revenue
+            th Native Language Support
+        tbody(data-map-table='true')
+  .card-footer.npol-map-card__footer
+    a.npol-map-card__link(href='#!')
+      span View All
+      span.fas.fa-angle-right(aria-hidden='true')

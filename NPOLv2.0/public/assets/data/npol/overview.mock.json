@@ -13,7 +13,7 @@
     {
       "id": "week-total",
       "title": "过去一周数据",
-      "helper": "近 7 日累计",
+      "helper": "近 7 日汇总",
       "value": 966,
       "accent": "info",
       "color": "#2C7BE5",
@@ -23,7 +23,7 @@
     {
       "id": "warning-total",
       "title": "数据预警",
-      "helper": "异常事件",
+      "helper": "处异常舆情",
       "value": 23,
       "accent": "success",
       "color": "#00D27A",
@@ -33,7 +33,7 @@
     {
       "id": "heat-ratio",
       "title": "舆情热度分布",
-      "helper": "视频热点占比最高",
+      "helper": "视频热度占比最高",
       "value": 42,
       "unit": "%",
       "accent": "warning",
@@ -88,25 +88,25 @@
     {
       "id": "feed-1",
       "source": "谷歌全网",
-      "timestamp": "2026/06/09 15:08:30",
+      "timestamp": "2026/4/21 15:08:30",
       "title": "At Beijing's humanoid robot half marathon, a viral moment ..."
     },
     {
       "id": "feed-2",
       "source": "谷歌新闻",
-      "timestamp": "2026/06/09 14:15:00",
+      "timestamp": "2026/4/21 14:15:00",
       "title": "Sommerpalast Peking: Imperial Gardens of Beijing"
     },
     {
       "id": "feed-3",
       "source": "Youtube",
-      "timestamp": "2026/06/09 14:20:41",
+      "timestamp": "2026/4/21 14:20:41",
       "title": "Will Beijing Release Jimmy Lai? 北京会否放生黎智英?"
     },
     {
       "id": "feed-4",
       "source": "Twitter",
-      "timestamp": "2026/06/09 15:08:24",
+      "timestamp": "2026/4/21 15:08:24",
       "title": "ทำไมลูกแม่ไม่ไปปักกิ่งล่ะ (มือยูจริงมั้ย)"
     }
   ],

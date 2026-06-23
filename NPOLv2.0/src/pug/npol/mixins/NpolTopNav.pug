@@ -1,16 +1,30 @@
+include ../../mixins/navbars/NavbarTop
+
 mixin NpolTopNav(config)
-  nav.navbar.navbar-light.npol-top-nav
-    .npol-top-nav__left
-      button.btn.btn-link.p-0.me-3(type='button' data-npol-nav-toggle='true' aria-label='切换导航')
-        span.fas.fa-bars
-      a.npol-brand(href=`${CWD}npol/overview.html`)
-        span.npol-brand__mark f
-        span.npol-brand__text 白杨舆情系统
-    .npol-top-nav__right
-      .npol-focus-switcher
-        each option in config.focusOptions
-          button.btn.btn-sm.rounded-pill(
-            type='button'
-            class=option.active ? 'btn-primary' : 'btn-falcon-default'
-            data-npol-focus=option.id
-          )= option.label
+  +NavbarTop({
+    toggleID: 'navbarVerticalCollapse',
+    search: false,
+    links: false,
+    brand: {
+      href: `${CWD}npol/overview.html`,
+      imageSrc: `${CWD}assets/img/logo.png`,
+      imageAlt: '白杨舆情系统',
+      imageWidth: 40,
+      imageClass: 'npol-brand__logo',
+      text: '白杨舆情系统',
+      textClass: 'npol-brand__text'
+    }
+  }).navbar-expand.npol-navbar-top
+    ul.navbar-nav.navbar-nav-icons.ms-auto.flex-row.align-items-center
+      li.nav-item
+        .npol-focus-switcher
+          each option in config.focusOptions || []
+            input.btn-check(
+              type='radio'
+              name='npol-focus'
+              id=`npol-focus-${option.id}`
+              checked=option.active
+              autocomplete='off'
+              data-npol-focus=option.id
+            )
+            label.npol-focus-switcher__option(for=`npol-focus-${option.id}`)= option.label

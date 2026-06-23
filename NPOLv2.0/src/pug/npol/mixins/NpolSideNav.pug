@@ -1,20 +1,58 @@
+include ../../mixins/navbars/NavbarVertical
+
 mixin NpolSideNav(config)
-  aside.npol-side-nav(data-npol-side-nav='true')
-    each section in config.sections
-      section.npol-side-nav__section
-        .npol-side-nav__label= section.label
-        each item in section.items
-          if item.level === 1
-            a.npol-side-nav__link(
-              href=`${CWD}${item.path}.html`
-              class=item.path === pathName ? 'is-active' : ''
-              data-npol-page-id=item.id
-            )
-              if item.icon
-                span(class=item.icon)
-              span= item.label
-          else
-            a.npol-side-nav__link.npol-side-nav__link--child(
-              href=`${CWD}${item.path}.html`
-              data-npol-page-id=item.id
-            )= item.label
+  -
+    var sections = config.sections || [];
+    var npolSitemap = sections.map(function(section) {
+      var childrenByParent = {};
+
+      section.items.forEach(function(item) {
+        if (item.parentId) {
+          childrenByParent[item.parentId] = childrenByParent[item.parentId] || [];
+          childrenByParent[item.parentId].push(item);
+        }
+      });
+
+      return {
+        label: section.label,
+        pages: section.items.filter(function(item) {
+          return !item.parentId;
+        }).map(function(item) {
+          var page = {
+            name: item.label,
+            navId: item.id,
+            path: item.path,
+            icon: item.icon,
+            defaultExpanded: item.defaultExpanded
+          };
+          var children = childrenByParent[item.id] || [];
+
+          if (children.length) {
+            page.pages = children.map(function(child) {
+              return {
+                name: child.label,
+                navId: child.id,
+                path: child.path
+              };
+            });
+          }
+
+          return page;
+        })
+      };
+    });
+
+  +NavbarVertical({
+    sitemap: npolSitemap,
+    settings: false,
+    inheritStoredStyle: false,
+    brand: {
+      href: `${CWD}npol/overview.html`,
+      imageSrc: `${CWD}assets/img/logo.png`,
+      imageAlt: '白杨舆情系统',
+      imageWidth: 40,
+      imageClass: 'npol-brand__logo',
+      text: '白杨舆情系统',
+      textClass: 'npol-brand__text'
+    }
+  }).npol-navbar-vertical

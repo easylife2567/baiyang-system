@@ -1,0 +1,11 @@
+extends ./layouts/NpolAppLayout
+include ./mixins/NpolPlaceholderPage
+
+append variables
+  - var title = '白杨舆情系统 | 知识图谱';
+
+block npolPageHeader
+  +NpolPageHeader({ title: '知识图谱', subtitle: '共享壳层已经接入，业务模块将在后续迁移中填充。' })
+
+block npolContent
+  +NpolPlaceholderPage({ title: '知识图谱', description: '当前页面先用于验证导航、页头、内容壳层和路由命名。', chips: ['App Shell', 'Placeholder', 'Ready For Figma'] })

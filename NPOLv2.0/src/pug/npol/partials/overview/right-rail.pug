@@ -1,20 +1,24 @@
-.col-xl-4
-  .d-grid.gap-3
-    article.card.npol-panel-card
-      .card-body
-        .npol-panel-card__header
-          .npol-panel-card__title-group
-            .npol-panel-card__icon-shell(data-panel-icon='sentiment')
-            h2.npol-panel-card__title 情感分析
-        .npol-sentiment-legend.mb-3
-          span.badge.rounded-pill.bg-danger-subtle.text-danger 负面
-          span.badge.rounded-pill.bg-success-subtle.text-success 中立
-          span.badge.rounded-pill.bg-primary-subtle.text-primary 正面
-        .npol-sentiment-list(data-sentiment-list='true')
-    article.card.npol-panel-card
-      .card-body
-        .npol-panel-card__header
-          .npol-panel-card__title-group
-            .npol-panel-card__icon-shell(data-panel-icon='media')
-            h2.npol-panel-card__title 媒体分类
-        .npol-media-category-list(data-media-category='true')
+article.card.npol-card.npol-panel-card(data-overview-card='sentiment')
+  .card-header.npol-panel-card__header
+    .npol-panel-card__title-group
+      .npol-panel-card__icon-shell(data-panel-icon='sentiment')
+      h2.npol-panel-card__title 情感分析
+  .card-body.npol-panel-card__body
+    .npol-sentiment-legend
+      span.npol-sentiment-legend__item.is-negative
+        span.npol-sentiment-legend__dot
+        span 负面
+      span.npol-sentiment-legend__item.is-neutral
+        span.npol-sentiment-legend__dot
+        span 中立
+      span.npol-sentiment-legend__item.is-positive
+        span.npol-sentiment-legend__dot
+        span 正面
+    .npol-sentiment-list(data-sentiment-list='true')
+article.card.npol-card.npol-panel-card(data-overview-card='media')
+  .card-header.npol-panel-card__header
+    .npol-panel-card__title-group
+      .npol-panel-card__icon-shell(data-panel-icon='media')
+      h2.npol-panel-card__title 媒体分类
+  .card-body.npol-panel-card__body
+    .npol-media-category-list(data-media-category='true')

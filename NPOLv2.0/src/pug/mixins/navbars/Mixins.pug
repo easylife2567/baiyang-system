@@ -216,11 +216,20 @@ mixin NavbarSearch
       +Search('Search...')
 
 mixin NavbarBrand(config)
-  - var config = Object.assign({ image: true }, config)
-  a(href=`${CWD}${paths['default-dashboard']}`).navbar-brand&attributes(attributes)
+  - var config = Object.assign({ image: true, href: `${CWD}${paths['default-dashboard']}` }, config)
+  a(href=config.href).navbar-brand&attributes(attributes)
     if config.image
       .d-flex.align-items-center(class=config.wrapperClass)
-        +Logo('falcon')
+        if config.imageSrc
+          img.me-2(
+            src=config.imageSrc
+            alt=config.imageAlt || ''
+            width=config.imageWidth || 40
+            class=config.imageClass
+          )
+          span.font-sans-serif(class=config.textClass)= config.text
+        else
+          +Logo('falcon')
     else
       span(class=`${config.color}`) #{name}
 
@@ -283,4 +292,4 @@ mixin NavbarIcons
       a#navbarDropdownUser.nav-link.pe-0.ps-2(role='button' data-bs-toggle='dropdown' aria-haspopup='true' aria-expanded='false')
         +Avatar({img: 'team/3-thumb.png', size: 'xl', status: '', round: 'circle'})
       .dropdown-menu.dropdown-caret.dropdown-caret.dropdown-menu-end.py-0(aria-labelledby='navbarDropdownUser')
-        +CardUserPreferences 
+        +CardUserPreferences

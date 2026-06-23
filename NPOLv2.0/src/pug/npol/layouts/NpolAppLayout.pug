@@ -6,15 +6,25 @@ include ../mixins/NpolPageHeader
 append variables
   - var footer = false;
   - var showSettingsPanel = false;
+  - var inheritStoredLayoutPreferences = false;
+  - var attrsHtml = Object.assign({}, attrsHtml, { 'data-npol-app': 'true' });
+  - var attrsBody = Object.assign({}, attrsBody, { class: [attrsBody.class, 'npol-app'].filter(Boolean).join(' ') });
 
-append scripts
-  script(src=`${CWD}assets/js/npol/app-shell.js`)
+block navbarVertical
+  +NpolSideNav({ sections: npolNavigation.sections })
 
-block mainContent
-  .npol-app-shell(data-npol-shell='true')
-    +NpolSideNav({ sections: npolNavigation.sections })
-    .npol-app-shell__main
-      +NpolTopNav({ focusOptions: npolNavigation.focusOptions })
-      main.npol-page-shell
-        block npolPageHeader
-        block npolContent
+block navbarTop
+  +NpolTopNav({ focusOptions: npolNavigation.focusOptions }).navbar-expand
+
+block navbarScript
+  //- NPOL always uses Falcon's vertical + top navigation pair.
+
+block content
+  block npolPageHeader
+  block npolContent
+  footer.footer.npol-footer
+    .row.g-0.justify-content-between.fs--1.mt-4.mb-3
+      .col-12.col-sm-auto.text-center
+        p.mb-0.text-600 版权所有© 中国传媒大学国家舆情实验室
+      .col-12.col-sm-auto.text-center
+        p.mb-0.text-600 v2.0

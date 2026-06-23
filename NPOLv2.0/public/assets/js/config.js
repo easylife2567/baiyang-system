@@ -16,10 +16,13 @@ Object.keys(CONFIG).forEach(function (key) {
     localStorage.setItem(key, CONFIG[key]);
   }
 });
-if (JSON.parse(localStorage.getItem('isNavbarVerticalCollapsed'))) {
-  document.documentElement.classList.add('navbar-vertical-collapsed');
-}
-if (localStorage.getItem('theme') === 'dark') {
-  document.documentElement.setAttribute('data-bs-theme', 'dark');
+var inheritStoredLayoutPreferences = !document.documentElement.hasAttribute('data-npol-app');
+if (inheritStoredLayoutPreferences) {
+  if (JSON.parse(localStorage.getItem('isNavbarVerticalCollapsed'))) {
+    document.documentElement.classList.add('navbar-vertical-collapsed');
+  }
+  if (localStorage.getItem('theme') === 'dark') {
+    document.documentElement.setAttribute('data-bs-theme', 'dark');
+  }
 }
 //# sourceMappingURL=config.js.map

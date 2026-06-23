@@ -1,9 +1,8 @@
-.col-xl-4
-  article.card.npol-panel-card.npol-live-feed-card
-    .card-body
-      .npol-panel-card__header
-        .npol-panel-card__title-group
-          .npol-panel-card__icon-shell(data-panel-icon='live')
-          h2.npol-panel-card__title 实时信息
-        span.text-500.fs--2 最新 10 条
-      .npol-live-feed(data-live-feed='true')
+article.card.npol-card.npol-panel-card.npol-live-card(data-overview-card='live')
+  .card-header.npol-panel-card__header
+    .npol-panel-card__title-group
+      .npol-panel-card__icon-shell(data-panel-icon='live')
+      h2.npol-panel-card__title 实时信息
+    span.npol-panel-card__meta 最新 10 条
+  .card-body.npol-panel-card__body
+    .npol-live-feed(data-live-feed='true')

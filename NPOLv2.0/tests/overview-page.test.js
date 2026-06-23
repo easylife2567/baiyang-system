@@ -30,6 +30,20 @@ test('buildMapTableRowMarkup renders country, metrics, and status pill', () => {
   assert.match(html, /badge/);
 });
 
+test('buildWarningItemMarkup renders the summary row expected by the figma warning card', () => {
+  const { buildWarningItemMarkup } = require('../src/js/npol/overview-page.js');
+  const html = buildWarningItemMarkup({
+    label: '常态预警',
+    pendingLabel: '1 条待处理',
+    total: 1,
+    accent: 'warning'
+  });
+
+  assert.match(html, /常态预警/);
+  assert.match(html, /1 条待处理/);
+  assert.match(html, /npol-warning-list__total/);
+});
+
 test('buildLiveFeedItemMarkup escapes unsafe title content', () => {
   const { buildLiveFeedItemMarkup } = require('../src/js/npol/overview-page.js');
   const html = buildLiveFeedItemMarkup({

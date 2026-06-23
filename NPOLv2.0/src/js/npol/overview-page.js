@@ -1,6 +1,6 @@
 (function attachOverviewPage(global) {
   const KPI_ICON_MAP = {
-    'today-total': 'fas fa-clock',
+    'today-total': 'fas fa-phone',
     'week-total': 'fas fa-user',
     'warning-total': 'fas fa-bolt',
     'heat-ratio': 'fas fa-check'
@@ -8,12 +8,12 @@
 
   const PANEL_ICON_MAP = {
     warning: 'far fa-bell',
-    trend: 'fas fa-arrow-up',
+    trend: 'fas fa-chart-line',
     platform: 'far fa-clock',
-    topic: 'fas fa-arrow-up',
-    live: 'far fa-newspaper',
+    topic: 'fas fa-chart-line',
+    live: 'far fa-list-alt',
     sentiment: 'fas fa-heart',
-    media: 'far fa-newspaper'
+    media: 'far fa-list-alt'
   };
 
   const STATUS_TONE_MAP = {
@@ -23,13 +23,12 @@
   };
 
   const SOURCE_COLOR_MAP = {
-    '谷歌全网': '#d9e8fb',
-    '谷歌新闻': '#d3f6e1',
+    '谷歌全网': '#edf4ff',
+    '谷歌新闻': '#ddf7e8',
     Youtube: '#f8dbe2',
-    Twitter: '#dbe8ff'
+    Twitter: '#edf4ff'
   };
 
-  const TOPIC_TAG_DEFAULT = '北京';
   const chartInstances = [];
   let resizeBound = false;
 
@@ -49,20 +48,48 @@
   const normalizeNumberList = (items) =>
     Array.isArray(items) ? items.map((item) => Number(item) || 0) : [];
 
-  const getPanelIconMarkup = (name) =>
-    `<span class="npol-panel-card__icon-badge"><i class="${escapeHtml(
-      PANEL_ICON_MAP[name] || 'far fa-circle'
-    )}"></i></span>`;
+  const bindResize = () => {
+    if (resizeBound || typeof window === 'undefined') {
+      return;
+    }
+
+    window.addEventListener('resize', () => {
+      chartInstances.forEach((chart) => chart.resize());
+    });
+
+    resizeBound = true;
+  };
+
+  const setChartOption = (element, option) => {
+    if (!element || !global.echarts) {
+      return null;
+    }
+
+    const instance = global.echarts.getInstanceByDom(element) || global.echarts.init(element);
+    instance.setOption(option);
+
+    if (!chartInstances.includes(instance)) {
+      chartInstances.push(instance);
+    }
+
+    bindResize();
+    return instance;
+  };
 
   const getKpiIconMarkup = (id) =>
     `<span class="npol-kpi-tile__icon"><i class="${escapeHtml(
       KPI_ICON_MAP[id] || 'far fa-circle'
     )}"></i></span>`;
 
+  const getPanelIconMarkup = (id) =>
+    `<span class="npol-panel-card__icon-badge"><i class="${escapeHtml(
+      PANEL_ICON_MAP[id] || 'far fa-circle'
+    )}"></i></span>`;
+
   const buildWarningItemMarkup = (item) => `
     <div class="npol-warning-list__item">
       <div class="npol-warning-list__meta">
-        <span class="npol-dot npol-dot--${escapeHtml(item.accent || 'primary')}"></span>
+        <span class="npol-dot npol-dot--${escapeHtml(item.accent || 'info')}"></span>
         <span class="npol-warning-list__label">${escapeHtml(item.label)}</span>
         <span class="npol-warning-list__pending">${escapeHtml(item.pendingLabel)}</span>
       </div>
@@ -74,7 +101,7 @@
     <div class="npol-platform-legend__item">
       <div class="npol-platform-legend__label">
         <span class="npol-platform-legend__dot" style="background:${escapeHtml(
-          item.color || '#2A7BE4'
+          item.color || '#2a7be4'
         )}"></span>
         <span>${escapeHtml(item.label)}</span>
       </div>
@@ -82,12 +109,18 @@
     </div>
   `;
 
+  const buildTopicTagMarkup = (label, active) => `
+    <button class="npol-topic-tag${active ? ' is-active' : ''}" type="button">
+      ${escapeHtml(label)}
+    </button>
+  `;
+
   const buildLiveFeedItemMarkup = (item) => `
     <article class="npol-live-feed__item">
       <div class="npol-live-feed__meta">
         <div class="npol-live-feed__source">
           <span class="npol-live-feed__avatar" style="background:${escapeHtml(
-            SOURCE_COLOR_MAP[item.source] || '#d8e2ee'
+            SOURCE_COLOR_MAP[item.source] || '#edf4ff'
           )}"></span>
           <strong>${escapeHtml(item.source)}</strong>
         </div>
@@ -105,11 +138,9 @@
         <td><a href="#!">${escapeHtml(row.country)}</a></td>
         <td>${escapeHtml(row.users)}</td>
         <td>${escapeHtml(row.revenue)}</td>
-        <td>
-          <span class="badge rounded-pill bg-${tone}-subtle text-${tone}">
-            ${escapeHtml(row.status)}
-          </span>
-        </td>
+        <td><span class="badge npol-status-pill is-${escapeHtml(tone)}">${escapeHtml(
+          row.status
+        )}</span></td>
       </tr>
     `;
   };
@@ -135,7 +166,7 @@
     <div class="npol-media-category__item">
       <div class="npol-media-category__label">
         <span class="npol-platform-legend__dot" style="background:${escapeHtml(
-          item.color || '#2A7BE4'
+          item.color || '#2a7be4'
         )}"></span>
         <span>${escapeHtml(item.label)}</span>
       </div>
@@ -143,52 +174,72 @@
     </div>
   `;
 
-  const buildTopicTagMarkup = (label, active) => `
-    <button class="npol-topic-tag${active ? ' is-active' : ''}" type="button">
-      ${escapeHtml(label)}
-    </button>
-  `;
-
-  const buildChartOption = (points, color, areaColor, labels) => ({
+  const buildSparklineOption = (points, color) => ({
     animation: false,
-    grid: { top: 8, right: 6, bottom: 6, left: 6, containLabel: false },
+    grid: { top: 0, right: 0, bottom: 0, left: 0 },
     xAxis: {
       type: 'category',
       boundaryGap: false,
       show: false,
-      data: labels && labels.length ? labels : points.map((_, index) => `${index + 1}`)
+      data: points.map((_, index) => `${index + 1}`)
     },
     yAxis: { type: 'value', show: false },
     series: [
       {
         type: 'line',
-        smooth: true,
+        smooth: false,
         symbol: 'none',
         data: points,
-        lineStyle: { width: 3, color },
-        areaStyle: areaColor ? { color: areaColor } : undefined
+        lineStyle: { width: 2.5, color }
       }
     ]
   });
 
-  const setChartOption = (element, option) => {
-    if (!element || !global.echarts) {
-      return;
-    }
+  const buildLineChartBase = (labels, points, color, extra) => ({
+    animation: false,
+    grid: { top: 10, right: 0, bottom: 0, left: 0 },
+    xAxis: {
+      type: 'category',
+      boundaryGap: false,
+      data: labels,
+      axisLine: { show: false },
+      axisTick: { show: false },
+      axisLabel: { show: false }
+    },
+    yAxis: {
+      type: 'value',
+      axisLine: { show: false },
+      axisTick: { show: false },
+      axisLabel: { show: false },
+      splitLine: {
+        lineStyle: {
+          color: '#d8e2ee',
+          type: 'dashed'
+        }
+      }
+    },
+    series: [
+      {
+        type: 'line',
+        smooth: false,
+        symbol: 'circle',
+        symbolSize: 8,
+        data: points,
+        lineStyle: { width: 3, color },
+        itemStyle: {
+          color,
+          borderColor: '#fff',
+          borderWidth: 2
+        }
+      }
+    ],
+    ...extra
+  });
 
-    const instance = global.echarts.getInstanceByDom(element) || global.echarts.init(element);
-    instance.setOption(option);
-
-    if (!chartInstances.includes(instance)) {
-      chartInstances.push(instance);
-    }
-
-    if (!resizeBound && typeof window !== 'undefined') {
-      window.addEventListener('resize', () => {
-        chartInstances.forEach((chart) => chart.resize());
-      });
-      resizeBound = true;
-    }
+  const renderPanelIcons = (root) => {
+    root.querySelectorAll('[data-panel-icon]').forEach((element) => {
+      element.innerHTML = getPanelIconMarkup(element.dataset.panelIcon);
+    });
   };
 
   const renderKpis = (root, items) => {
@@ -200,6 +251,7 @@
       }
 
       tile.dataset.accent = item.accent || 'primary';
+
       const icon = tile.querySelector(`[data-kpi-icon="${item.id}"]`);
       const title = tile.querySelector(`[data-kpi-title="${item.id}"]`);
       const metric = tile.querySelector(`[data-kpi-metric="${item.id}"]`);
@@ -209,36 +261,34 @@
       if (icon) {
         icon.innerHTML = getKpiIconMarkup(item.id);
       }
+
       if (title) {
         title.textContent = item.title;
       }
+
       if (metric) {
         metric.textContent = item.metricText;
       }
+
       if (helper) {
         helper.textContent = item.helper;
       }
+
       if (spark) {
-        setChartOption(
-          spark,
-          buildChartOption(
-            normalizeNumberList(item.sparkline),
-            item.color || '#2A7BE4',
-            item.areaColor || 'rgba(42, 123, 228, 0.08)'
-          )
-        );
+        setChartOption(spark, buildSparklineOption(normalizeNumberList(item.sparkline), item.color));
       }
     });
   };
 
   const renderWarnings = (root, items) => {
     const container = root.querySelector('[data-overview-warnings="true"]');
+
     if (container) {
       container.innerHTML = items.map(buildWarningItemMarkup).join('');
     }
   };
 
-  const renderTrendSummary = (root, trend) => {
+  const renderTrend = (root, trend) => {
     const today = root.querySelector('[data-trend-today="true"]');
     const yesterday = root.querySelector('[data-trend-yesterday="true"]');
     const chart = root.querySelector('[data-chart="trend"]');
@@ -246,47 +296,34 @@
     if (today) {
       today.textContent = `今日当前数据:${trend.today}`;
     }
+
     if (yesterday) {
       yesterday.textContent = `昨日数据量:${trend.yesterday}`;
     }
+
     if (chart) {
       setChartOption(chart, {
-        animation: false,
-        color: ['#2A7BE4', '#F5803E'],
-        grid: { top: 16, left: 8, right: 8, bottom: 8, containLabel: false },
-        xAxis: {
-          type: 'category',
-          boundaryGap: false,
-          data: trend.labels,
-          axisLine: { show: false },
-          axisTick: { show: false },
-          axisLabel: { show: false }
-        },
-        yAxis: {
-          type: 'value',
-          splitLine: {
-            lineStyle: { color: '#d8e2ee', type: 'dashed' }
-          },
-          axisLine: { show: false },
-          axisTick: { show: false },
-          axisLabel: { show: false }
-        },
+        ...buildLineChartBase(trend.labels, normalizeNumberList(trend.points), '#2a7be4'),
         series: [
           {
             type: 'line',
-            smooth: true,
+            smooth: false,
             symbol: 'circle',
             symbolSize: 8,
             data: normalizeNumberList(trend.points),
-            lineStyle: { width: 3 },
-            itemStyle: { color: '#2A7BE4', borderColor: '#ffffff', borderWidth: 2 }
+            lineStyle: { width: 3, color: '#2a7be4' },
+            itemStyle: {
+              color: '#2a7be4',
+              borderColor: '#fff',
+              borderWidth: 2
+            }
           },
           {
             type: 'line',
-            smooth: true,
+            smooth: false,
             symbol: 'none',
             data: normalizeNumberList(trend.comparisonPoints),
-            lineStyle: { width: 2, color: '#F5803E' }
+            lineStyle: { width: 2, color: '#f7aa80' }
           }
         ]
       });
@@ -309,10 +346,15 @@
         series: [
           {
             type: 'pie',
-            radius: ['58%', '80%'],
+            radius: ['56%', '82%'],
             center: ['50%', '50%'],
             avoidLabelOverlap: false,
             label: { show: false },
+            labelLine: { show: false },
+            itemStyle: {
+              borderColor: '#fff',
+              borderWidth: 6
+            },
             data: items.map((item) => ({
               name: item.label,
               value: item.value
@@ -329,52 +371,49 @@
 
     if (tags) {
       tags.innerHTML = topicTrend.tags
-        .map((tag) => buildTopicTagMarkup(tag, tag === (topicTrend.activeTag || TOPIC_TAG_DEFAULT)))
+        .map((tag) => buildTopicTagMarkup(tag, tag === topicTrend.activeTag))
         .join('');
     }
 
     if (chart) {
-      setChartOption(chart, {
-        animation: false,
-        color: ['#2A7BE4'],
-        grid: { top: 16, left: 8, right: 8, bottom: 8, containLabel: false },
-        xAxis: {
-          type: 'category',
-          boundaryGap: false,
-          data: topicTrend.labels,
-          axisLine: { show: false },
-          axisTick: { show: false },
-          axisLabel: { show: false }
-        },
-        yAxis: {
-          type: 'value',
-          splitLine: {
-            lineStyle: { color: '#d8e2ee', type: 'dashed' }
-          },
-          axisLine: { show: false },
-          axisTick: { show: false },
-          axisLabel: { show: false }
-        },
-        series: [
-          {
-            type: 'line',
-            smooth: true,
-            symbol: 'circle',
-            symbolSize: 8,
-            data: normalizeNumberList(topicTrend.points),
-            lineStyle: { width: 3 },
-            itemStyle: { color: '#2A7BE4', borderColor: '#ffffff', borderWidth: 2 }
-          }
-        ]
-      });
+      setChartOption(
+        chart,
+        buildLineChartBase(topicTrend.labels, normalizeNumberList(topicTrend.points), '#2a7be4')
+      );
     }
   };
 
   const renderLiveFeed = (root, items) => {
     const container = root.querySelector('[data-live-feed="true"]');
+
     if (container) {
       container.innerHTML = items.map(buildLiveFeedItemMarkup).join('');
     }
+  };
+
+  const bindMapControls = (root, chart) => {
+    if (!chart) {
+      return;
+    }
+
+    root.querySelectorAll('[data-map-zoom]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const currentZoom = Number(chart.__npolZoom || 1.08);
+        const nextZoom =
+          button.dataset.mapZoom === 'in'
+            ? Math.min(currentZoom + 0.12, 2)
+            : Math.max(currentZoom - 0.12, 0.7);
+
+        chart.__npolZoom = nextZoom;
+        chart.setOption({
+          series: [
+            {
+              zoom: nextZoom
+            }
+          ]
+        });
+      });
+    });
   };
 
   const renderMap = (root, mapDistribution) => {
@@ -385,44 +424,55 @@
       table.innerHTML = mapDistribution.tableRows.map(buildMapTableRowMarkup).join('');
     }
 
-    if (map) {
-      setChartOption(map, {
-        animation: false,
-        tooltip: { trigger: 'item' },
-        visualMap: {
-          min: 0,
-          max: mapDistribution.choroplethMax,
-          show: false,
-          inRange: {
-            color: ['#d6e7ff', '#9bc3ff', '#2A7BE4']
-          }
-        },
-        series: [
-          {
-            type: 'map',
-            map: 'world',
-            roam: true,
-            zoom: 1.1,
-            top: 0,
-            bottom: 0,
-            itemStyle: {
-              borderColor: '#ffffff',
-              borderWidth: 1,
-              areaColor: '#dce8f8'
-            },
-            emphasis: {
-              label: { show: false },
-              itemStyle: { areaColor: '#5BC0FF' }
-            },
-            data: mapDistribution.series
-          }
-        ]
-      });
+    if (!map) {
+      return;
+    }
+
+    const chart = setChartOption(map, {
+      animation: false,
+      tooltip: { trigger: 'item' },
+      visualMap: {
+        min: 0,
+        max: mapDistribution.choroplethMax,
+        show: false,
+        inRange: {
+          color: ['#d6e7ff', '#9bc3ff', '#2a7be4']
+        }
+      },
+      series: [
+        {
+          type: 'map',
+          map: 'world',
+          roam: false,
+          zoom: 1.08,
+          left: 0,
+          right: 0,
+          top: 0,
+          bottom: 0,
+          itemStyle: {
+            borderColor: '#ffffff',
+            borderWidth: 1,
+            areaColor: '#dce8f8'
+          },
+          emphasis: {
+            label: { show: false },
+            itemStyle: { areaColor: '#5bc0ff' }
+          },
+          data: mapDistribution.series
+        }
+      ]
+    });
+
+    if (chart && !map.dataset.controlsBound) {
+      chart.__npolZoom = 1.08;
+      bindMapControls(root, chart);
+      map.dataset.controlsBound = 'true';
     }
   };
 
   const renderSentiment = (root, items) => {
     const container = root.querySelector('[data-sentiment-list="true"]');
+
     if (container) {
       container.innerHTML = items.map(buildSentimentRowMarkup).join('');
     }
@@ -430,22 +480,17 @@
 
   const renderMediaCategory = (root, items) => {
     const container = root.querySelector('[data-media-category="true"]');
+
     if (container) {
       container.innerHTML = items.map(buildMediaCategoryItemMarkup).join('');
     }
-  };
-
-  const renderPanelIcons = (root) => {
-    root.querySelectorAll('[data-panel-icon]').forEach((element) => {
-      element.innerHTML = getPanelIconMarkup(element.dataset.panelIcon);
-    });
   };
 
   const renderOverviewPage = (root, payload) => {
     renderPanelIcons(root);
     renderKpis(root, payload.kpis);
     renderWarnings(root, payload.warnings);
-    renderTrendSummary(root, payload.trend);
+    renderTrend(root, payload.trend);
     renderPlatformShare(root, payload.platformShare);
     renderTopicTrend(root, payload.topicTrend);
     renderLiveFeed(root, payload.liveFeed);
@@ -480,6 +525,7 @@
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
       escapeHtml,
+      buildWarningItemMarkup,
       buildLiveFeedItemMarkup,
       buildMapTableRowMarkup
     };
@@ -494,6 +540,7 @@
   }
 
   global.npolOverviewPage = {
+    buildWarningItemMarkup,
     buildLiveFeedItemMarkup,
     buildMapTableRowMarkup,
     initOverviewPage
