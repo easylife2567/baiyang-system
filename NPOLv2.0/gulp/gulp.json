@@ -43,7 +43,10 @@
       "all": "src/pug/**/*.pug",
       "pages": [
         "index.pug",
-        "npol/**/*.pug"
+        "npol/**/*.pug",
+        "!npol/layouts/**/*.pug",
+        "!npol/mixins/**/*.pug",
+        "!npol/partials/**/*.pug"
       ]
     },
     "dest": ""

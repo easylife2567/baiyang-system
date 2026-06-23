@@ -1,0 +1,30 @@
+include ../../mixins/navbars/NavbarTop
+
+mixin NpolTopNav(config)
+  +NavbarTop({
+    toggleID: 'navbarVerticalCollapse',
+    search: false,
+    links: false,
+    brand: {
+      href: `${CWD}npol/overview.html`,
+      imageSrc: `${CWD}assets/img/logo.png`,
+      imageAlt: '白杨舆情系统',
+      imageWidth: 40,
+      imageClass: 'npol-brand__logo',
+      text: '白杨舆情系统',
+      textClass: 'npol-brand__text'
+    }
+  }).navbar-expand.npol-navbar-top
+    ul.navbar-nav.navbar-nav-icons.ms-auto.flex-row.align-items-center
+      li.nav-item
+        .npol-focus-switcher
+          each option in config.focusOptions || []
+            input.btn-check(
+              type='radio'
+              name='npol-focus'
+              id=`npol-focus-${option.id}`
+              checked=option.active
+              autocomplete='off'
+              data-npol-focus=option.id
+            )
+            label.npol-focus-switcher__option(for=`npol-focus-${option.id}`)= option.label

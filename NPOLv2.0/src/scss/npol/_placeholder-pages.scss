@@ -1,0 +1,11 @@
+.npol-placeholder-card {
+  border: 0;
+  border-radius: 1rem;
+  box-shadow: var(--falcon-box-shadow);
+}
+
+.npol-placeholder-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}

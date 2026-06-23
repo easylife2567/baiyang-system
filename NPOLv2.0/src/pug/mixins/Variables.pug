@@ -25,6 +25,7 @@ append variables
   - var pageName = pathName.split('/').pop();
   - var CWD = pageTree.slice(1).map(() => '../').join('');
   - var hasTopNavOnly = false;
+  - var inheritStoredLayoutPreferences = typeof inheritStoredLayoutPreferences === 'undefined' ? true : inheritStoredLayoutPreferences;
 
   -
     var sitemap = [

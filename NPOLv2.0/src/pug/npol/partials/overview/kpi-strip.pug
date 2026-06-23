@@ -1,0 +1,14 @@
+.npol-kpi-strip
+  article.card.npol-card.npol-kpi-board(data-overview-card='kpis')
+    .card-body.p-0
+      .npol-kpi-board__grid
+        each card in ['today-total', 'week-total', 'warning-total', 'heat-ratio']
+          .npol-kpi-tile(data-kpi-card=card)
+            .npol-kpi-tile__copy
+              .npol-kpi-tile__heading
+                .npol-kpi-tile__icon-shell(data-kpi-icon=card)
+                h2.npol-kpi-tile__title(data-kpi-title=card)
+              .npol-kpi-tile__summary
+                .npol-kpi-tile__metric(data-kpi-metric=card)
+                .npol-kpi-tile__helper(data-kpi-helper=card)
+            .npol-kpi-tile__spark(data-kpi-spark=card)

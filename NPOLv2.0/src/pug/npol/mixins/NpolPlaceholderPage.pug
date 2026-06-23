@@ -1,0 +1,8 @@
+mixin NpolPlaceholderPage(config)
+  .card.npol-placeholder-card
+    .card-body
+      h2.h5.mb-2= config.title
+      p.text-700.mb-3= config.description
+      .npol-placeholder-card__chips
+        each chip in config.chips
+          span.badge.rounded-pill.bg-primary-subtle.text-primary= chip

@@ -31,12 +31,15 @@ mixin PageLooper(page,label, depth = 0)
       }
       return pages.some(checkLink)
     }
+    var pageNavId = page.navId || page.name
   if page.pages
-    ul.nav.collapse(class=`${ show(page.pages) ? 'show': ''}` id=page.name)
+    - var pageExpanded = Boolean(page.defaultExpanded || show(page.pages))
+    ul.nav.collapse(class=`${ pageExpanded ? 'show': ''}` id=pageNavId)
       each innerPage in page.pages
+        - var innerPageNavId = innerPage.navId || innerPage.name
         li.nav-item
           +LinkTopParent({
-            url: innerPage.pages ? `#${innerPage.name}`:`${innerPage.path}`,
+            url: innerPage.pages ? `#${innerPageNavId}`:`${innerPage.path}`,
             text: innerPage.name,
             targetBlank: innerPage.targetBlank,
             badge: innerPage.badge,
@@ -46,8 +49,8 @@ mixin PageLooper(page,label, depth = 0)
           })(
             class= innerPage.pages ? 'dropdown-indicator': ''
             data-bs-toggle=innerPage.pages? "collapse" : innerPage.name ==="modal" ? 'modal': false
-            aria-expanded=innerPage.pages ? show(innerPage.pages) ? 'true' : 'false' : false
-            aria-controls=innerPage.pages && page.name
+            aria-expanded=innerPage.pages ? innerPage.defaultExpanded || show(innerPage.pages) ? 'true' : 'false' : false
+            aria-controls=innerPage.pages && innerPageNavId
           )
           // more inner pages
           +PageLooper(innerPage,label, depth + 1)
@@ -76,9 +79,11 @@ mixin Looper(sitemap)
 
       if item.pages
         each page in item.pages
+          - var pageNavId = page.navId || page.name
+          - var pageExpanded = page.pages && Boolean(page.defaultExpanded || show(page.pages))
           // parent pages
           +LinkTopParent({
-            url: page.pages ? `#${page.name}`: `${page.path}`,
+            url: page.pages ? `#${pageNavId}`: `${page.path}`,
             icon: page.icon,
             targetBlank: page.targetBlank,
             text: `${page.name}`,
@@ -89,42 +94,45 @@ mixin Looper(sitemap)
             role="button"
             class= page.pages? 'dropdown-indicator': ''
             data-bs-toggle=page.pages? "collapse" : page.name ==="modal" ? 'modal': false
-            aria-expanded=page.pages ? show(page.pages) ? 'true' : 'false' : false
-            aria-controls=page.pages && page.name
+            aria-expanded=page.pages ? pageExpanded ? 'true' : 'false' : false
+            aria-controls=page.pages && pageNavId
           )
           //- data-bs-target=page.name==="modal" && "#authentication-modal"
           +PageLooper(page,item.label)
 
 
 mixin NavbarVertical(config)
-  - var config = Object.assign({comboNav: false}, config)
+  - var config = Object.assign({comboNav: false, settings: true, inheritStoredStyle: true}, config)
+  - var navbarSitemap = config.sitemap || sitemap
   nav.navbar.navbar-light.navbar-vertical.navbar-expand-xl&attributes(attributes)
-    script.
-      var navbarStyle = localStorage.getItem("navbarStyle");
-      if (navbarStyle && navbarStyle !== 'transparent') {
-        document.querySelector('.navbar-vertical').classList.add(`navbar-${navbarStyle}`);
-      }
+    if config.inheritStoredStyle
+      script.
+        var navbarStyle = localStorage.getItem("navbarStyle");
+        if (navbarStyle && navbarStyle !== 'transparent') {
+          document.querySelector('.navbar-vertical').classList.add(`navbar-${navbarStyle}`);
+        }
 
     .d-flex.align-items-center
       .toggle-icon-wrapper
         +NavbarToggleIcon.navbar-vertical-toggle(data-bs-toggle="tooltip" data-bs-placement="left" title="Toggle Navigation")
-      +NavbarBrand({ wrapperClass: 'py-3'})
+      +NavbarBrand(Object.assign({ wrapperClass: 'py-3' }, config.brand))
     #navbarVerticalCollapse.collapse.navbar-collapse
       .navbar-vertical-content.scrollbar
         ul.navbar-nav.flex-column.mb-3#navbarVerticalNav
-          +Looper(sitemap)
+          +Looper(navbarSitemap)
 
-        .settings.mb-3
-          .card.shadow-none
-            .card-body.alert.mb-0(role="alert")
-              .btn-close-falcon-container
-                button.btn.btn-link.btn-close-falcon.p-0(aria-label="Close" data-bs-dismiss="alert")
-              .text-center
-                img(src=`${CWD}assets/img/icons/spot-illustrations/navbar-vertical.png`, alt="" width=80)
-                p.fs--2.mt-2 Loving what you see? 
-                  br 
-                  | Get your copy of 
-                  a(href="#!") Falcon
-                .d-grid
-                  a(href=`https://themes.getbootstrap.com/product/falcon-admin-dashboard-webapp-template/` target="_blank").btn.btn-sm.btn-purchase
-                    | Purchase
+        if config.settings
+          .settings.mb-3
+            .card.shadow-none
+              .card-body.alert.mb-0(role="alert")
+                .btn-close-falcon-container
+                  button.btn.btn-link.btn-close-falcon.p-0(aria-label="Close" data-bs-dismiss="alert")
+                .text-center
+                  img(src=`${CWD}assets/img/icons/spot-illustrations/navbar-vertical.png`, alt="" width=80)
+                  p.fs--2.mt-2 Loving what you see?
+                    br
+                    | Get your copy of
+                    a(href="#!") Falcon
+                  .d-grid
+                    a(href=`https://themes.getbootstrap.com/product/falcon-admin-dashboard-webapp-template/` target="_blank").btn.btn-sm.btn-purchase
+                      | Purchase

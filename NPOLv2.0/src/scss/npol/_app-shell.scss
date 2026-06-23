@@ -1,0 +1,132 @@
+.npol-app {
+  --npol-font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC",
+    sans-serif;
+  background: #edf2f9;
+  color: #344050;
+  font-family: var(--npol-font-family);
+
+  .npol-navbar-vertical {
+    background: transparent !important;
+    box-shadow: none !important;
+    font-family: var(--npol-font-family);
+
+    .navbar-vertical-label {
+      color: #9da9bb;
+      font-size: 11px;
+    }
+
+    .nav-link {
+      color: #5d6e82;
+      font-size: 14px;
+    }
+
+    .nav .nav-link {
+      font-size: 12px;
+    }
+
+    .nav-link.active {
+      color: var(--falcon-primary);
+    }
+  }
+
+  .npol-navbar-top {
+    font-family: var(--npol-font-family);
+  }
+
+  .npol-brand__logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+  }
+
+  .npol-brand__text {
+    color: #00bde3;
+    font-family: var(--npol-font-family);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .npol-focus-switcher {
+    display: flex;
+    align-items: center;
+    width: 218px;
+    height: 45px;
+    gap: 6px;
+    padding: 4px;
+    border: 1px solid var(--falcon-gray-300);
+    border-radius: 999px;
+    background: var(--falcon-gray-white);
+  }
+
+  .npol-focus-switcher__option {
+    display: inline-flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    height: 37px;
+    margin: 0;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--falcon-gray-700);
+    font-family: var(--npol-font-family);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 21px;
+    letter-spacing: 0;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .npol-focus-switcher__option:hover,
+  .npol-focus-switcher__option:focus-visible {
+    color: var(--falcon-primary);
+  }
+
+  .npol-focus-switcher .btn-check:checked + .npol-focus-switcher__option {
+    background: var(--falcon-primary-bg-subtle);
+    color: var(--falcon-primary);
+  }
+
+  .npol-page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .npol-footer {
+    font-family: var(--npol-font-family);
+  }
+
+  #settings-offcanvas,
+  .setting-toggle {
+    display: none !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .npol-app {
+    .npol-brand__text {
+      font-size: 20px;
+    }
+
+    .npol-focus-switcher {
+      width: auto;
+      max-width: 218px;
+      height: 39px;
+      gap: 2px;
+      padding: 3px;
+    }
+
+    .npol-focus-switcher__option {
+      height: 31px;
+      padding-inline: 8px;
+      font-size: 12px;
+    }
+  }
+}

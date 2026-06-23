@@ -1,0 +1,217 @@
+{
+  "focusOptions": [
+    { "id": "beijing", "label": "北京", "active": true },
+    { "id": "major-project", "label": "重大专项", "active": false },
+    { "id": "ideology-course", "label": "思政课", "active": false }
+  ],
+  "sections": [
+    {
+      "id": "overview-suite",
+      "label": "舆情速览",
+      "items": [
+        {
+          "id": "overview",
+          "label": "舆情总览",
+          "path": "npol/overview",
+          "icon": "fas fa-calendar-alt",
+          "disclosure": false,
+          "implemented": true,
+          "level": 1
+        },
+        {
+          "id": "daily-brief",
+          "label": "每日舆情",
+          "path": "npol/daily-brief",
+          "icon": "fas fa-comment-dots",
+          "disclosure": true,
+          "defaultExpanded": true,
+          "implemented": false,
+          "level": 1
+        },
+        {
+          "id": "positive-negative",
+          "label": "正负面舆情",
+          "path": "npol/sentiment",
+          "implemented": false,
+          "level": 2,
+          "disclosure": true,
+          "parentId": "daily-brief",
+          "navOnly": true
+        },
+        {
+          "id": "daily-trend",
+          "label": "每日舆情",
+          "path": "npol/daily-brief",
+          "implemented": false,
+          "level": 2,
+          "disclosure": true,
+          "parentId": "daily-brief",
+          "navOnly": true
+        },
+        {
+          "id": "trend-share",
+          "label": "趋势与占比",
+          "path": "npol/trend-insight",
+          "implemented": false,
+          "level": 2,
+          "disclosure": true,
+          "parentId": "daily-brief",
+          "navOnly": true
+        },
+        {
+          "id": "sentiment",
+          "label": "情感倾向",
+          "path": "npol/sentiment",
+          "icon": "fas fa-heart",
+          "disclosure": false,
+          "implemented": false,
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "query-suite",
+      "label": "分类查询",
+      "items": [
+        {
+          "id": "search",
+          "label": "舆情搜索",
+          "path": "npol/search",
+          "icon": "fas fa-flag",
+          "disclosure": false,
+          "implemented": false,
+          "level": 1
+        },
+        {
+          "id": "media-classification",
+          "label": "媒体分类",
+          "path": "npol/media-classification",
+          "icon": "fas fa-globe",
+          "disclosure": false,
+          "implemented": false,
+          "level": 1
+        },
+        {
+          "id": "region-distribution",
+          "label": "地区分布",
+          "path": "npol/region-distribution",
+          "icon": "fas fa-map-marked-alt",
+          "disclosure": true,
+          "implemented": false,
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "analysis-suite",
+      "label": "舆情分析",
+      "items": [
+        {
+          "id": "media-analysis",
+          "label": "媒体分析",
+          "path": "npol/media-analysis",
+          "icon": "fas fa-file-alt",
+          "disclosure": true,
+          "implemented": false,
+          "level": 1
+        },
+        {
+          "id": "topic-analysis",
+          "label": "话题分析",
+          "path": "npol/topic-analysis",
+          "icon": "fas fa-table",
+          "disclosure": true,
+          "implemented": false,
+          "level": 1
+        },
+        {
+          "id": "trend-insight",
+          "label": "态势感知",
+          "path": "npol/trend-insight",
+          "icon": "fas fa-chart-line",
+          "disclosure": true,
+          "implemented": false,
+          "level": 1
+        },
+        {
+          "id": "knowledge-graph",
+          "label": "知识图谱",
+          "path": "npol/knowledge-graph",
+          "icon": "fas fa-project-diagram",
+          "disclosure": true,
+          "implemented": false,
+          "level": 1
+        },
+        {
+          "id": "account-analysis",
+          "label": "账号分析",
+          "path": "npol/account-analysis",
+          "icon": "fas fa-users",
+          "disclosure": true,
+          "implemented": false,
+          "level": 1
+        },
+        {
+          "id": "major-events",
+          "label": "重大舆情",
+          "path": "npol/major-events",
+          "icon": "fas fa-bullhorn",
+          "disclosure": true,
+          "implemented": false,
+          "level": 1
+        },
+        {
+          "id": "warning-center",
+          "label": "舆情预警",
+          "path": "npol/warning-center",
+          "icon": "fas fa-fire-alt",
+          "disclosure": true,
+          "implemented": false,
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "tools-suite",
+      "label": "更多功能",
+      "items": [
+        {
+          "id": "data-download",
+          "label": "数据下载",
+          "path": "npol/data-download",
+          "icon": "fas fa-download",
+          "disclosure": false,
+          "implemented": false,
+          "level": 1
+        },
+        {
+          "id": "tracking-collection",
+          "label": "追踪收藏",
+          "path": "npol/tracking-collection",
+          "icon": "fas fa-wrench",
+          "disclosure": true,
+          "implemented": false,
+          "level": 1
+        },
+        {
+          "id": "keyword-maintenance",
+          "label": "关键词维护",
+          "path": "npol/keyword-maintenance",
+          "icon": "fas fa-key",
+          "disclosure": false,
+          "implemented": false,
+          "level": 1
+        },
+        {
+          "id": "admin",
+          "label": "管理",
+          "path": "npol/admin",
+          "icon": "fas fa-cog",
+          "disclosure": false,
+          "implemented": false,
+          "level": 1
+        }
+      ]
+    }
+  ]
+}

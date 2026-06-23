@@ -1,0 +1,37 @@
+.npol-overview-matrix(data-overview-section='matrix')
+  article.card.npol-card.npol-panel-card(data-overview-card='warnings')
+    .card-header.npol-panel-card__header
+      .npol-panel-card__title-group
+        .npol-panel-card__icon-shell(data-panel-icon='warning')
+        h2.npol-panel-card__title 预警总览
+      span.npol-panel-card__meta 短信 / 常态 / 专项
+    .card-body.npol-panel-card__body
+      .npol-warning-list(data-overview-warnings='true')
+  article.card.npol-card.npol-panel-card(data-overview-card='trend')
+    .card-header.npol-panel-card__header
+      .npol-panel-card__title-group
+        .npol-panel-card__icon-shell(data-panel-icon='trend')
+        h2.npol-panel-card__title 数据趋势
+      .npol-panel-card__summary
+        span(data-trend-today='true')
+        span(data-trend-yesterday='true')
+    .card-body.npol-panel-card__body
+      .npol-chart-shell.npol-chart-shell--trend(data-chart='trend')
+  article.card.npol-card.npol-panel-card(data-overview-card='platform')
+    .card-header.npol-panel-card__header
+      .npol-panel-card__title-group
+        .npol-panel-card__icon-shell(data-panel-icon='platform')
+        h2.npol-panel-card__title 平台占比
+    .card-body.npol-panel-card__body
+      .npol-platform-card__body
+        .npol-platform-legend(data-platform-legend='true')
+        .npol-chart-shell.npol-chart-shell--donut(data-chart='platform-share')
+  article.card.npol-card.npol-panel-card(data-overview-card='topic')
+    .card-header.npol-panel-card__header
+      .npol-panel-card__title-group
+        .npol-panel-card__icon-shell(data-panel-icon='topic')
+        h2.npol-panel-card__title 话题趋势
+      span.npol-panel-card__meta 按时间趋势展示
+    .card-body.npol-panel-card__body
+      .npol-tag-list(data-topic-tags='true')
+      .npol-chart-shell.npol-chart-shell--topic(data-chart='topic-trend')

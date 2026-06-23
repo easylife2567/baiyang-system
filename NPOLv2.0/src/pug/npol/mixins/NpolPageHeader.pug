@@ -1,0 +1,8 @@
+mixin NpolPageHeader(config)
+  header.npol-page-header
+    .npol-page-header__copy
+      h1.h4.mb-1= config.title
+      if config.subtitle
+        p.text-700.mb-0= config.subtitle
+    if config.meta
+      .npol-page-header__meta= config.meta
